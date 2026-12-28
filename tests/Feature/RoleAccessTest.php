@@ -89,15 +89,8 @@ class RoleAccessTest extends TestCase
         $this->actingAs($admin)->get('/admin/dashboard')->assertOk();
         $this->actingAs($admin)->get('/admin/products')->assertOk();
         $this->actingAs($admin)->get('/admin/users')->assertOk();
-        $this->actingAs($admin)->get('/chat')->assertOk();
-
-        // Saat pos_enabled=false (default TA), rute POS & transaksi terblokir
-        $this->actingAs($admin)->get('/admin/pos')->assertForbidden();
-        $this->actingAs($admin)->get('/admin/transactions')->assertForbidden();
-
-        // Saat pos_enabled=true, admin kembali dapat membuka POS & transaksi
-        config(['catcare.pos_enabled' => true]);
         $this->actingAs($admin)->get('/admin/pos')->assertOk();
         $this->actingAs($admin)->get('/admin/transactions')->assertOk();
+        $this->actingAs($admin)->get('/chat')->assertOk();
     }
 }

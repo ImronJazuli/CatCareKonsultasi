@@ -1,5 +1,5 @@
 <x-admin-layout>
-  <x-slot name="title">Kasir POS — Cat Care Konsultasi</x-slot>
+  <x-slot name="title">Kasir POS — BCR Petcare</x-slot>
 
   <x-slot name="header">
     <div class="flex items-start gap-3.5">

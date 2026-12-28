@@ -32,6 +32,7 @@ import {
   Check,
   ClipboardList,
   Clock,
+  FileText,
   Home,
   Info,
   LayoutDashboard,
@@ -48,6 +49,7 @@ import {
   Sparkles,
   Stethoscope,
   Sun,
+  Trash2,
   TriangleAlert,
   UserCheck,
   X,
@@ -57,8 +59,64 @@ import {
 export type CorbelPalette = "catcare" | "pastel" | "mono" | "ocean" | "sage";
 export type CorbelTheme = "light" | "dark";
 export type UserRole = "admin" | "dokter";
-export type TabId = "dashboard" | "queue" | "screenings" | "doctors";
+export type TabId = "dashboard" | "queue" | "screenings" | "doctors" | "records";
 export type View = TabId | "settings";
+
+export interface DoctorPetOption {
+  id: number;
+  name: string;
+  species: string;
+  breed: string | null;
+  ageLabel: string;
+  weightKg: number | null;
+  ownerName: string;
+  allergies: string | null;
+}
+
+export interface DoctorReservationItem {
+  id: number;
+  reservationCode: string;
+  customerName: string;
+  petId: number;
+  petName: string;
+  petSpecies: string;
+  petAvatarUrl?: string;
+  scheduledAtLabel: string;
+  complaintSummary: string | null;
+  status: string;
+  statusLabel: string;
+}
+
+export interface PrescriptionEntry {
+  id: number;
+  medicineName: string;
+  dosage: string;
+  frequency: string | null;
+  duration: string | null;
+  instructions: string | null;
+}
+
+export interface MedicalRecordEntry {
+  id: number;
+  recordCode: string;
+  consultationId: number | null;
+  reservationId: number | null;
+  reservationCode: string | null;
+  petId: number;
+  petName: string;
+  petSpecies: string;
+  petAvatarUrl?: string;
+  ownerName: string;
+  doctorId: number;
+  doctorName: string;
+  examinationNotes: string;
+  diagnosis: string;
+  treatmentAction: string;
+  weightKg: number | null;
+  temperatureC: number | null;
+  recordedAtLabel: string;
+  prescriptions: PrescriptionEntry[];
+}
 
 export interface DoctorProfileInfo {
   title: string;
@@ -86,6 +144,21 @@ export interface DoctorDirectoryEntry {
   hue: number;
 }
 
+export interface PracticeScheduleSlot {
+  id: number;
+  doctorId: number;
+  doctorName: string;
+  dayOfWeek: number;
+  dayLabel: string;
+  startTime: string;
+  endTime: string;
+  timeRangeLabel: string;
+  roomName: string;
+  quota: number;
+  isActive: boolean;
+  notes: string | null;
+}
+
 export interface DoctorProductOption {
   id: number;
   name: string;
@@ -94,15 +167,28 @@ export interface DoctorProductOption {
   stock: number;
 }
 
+export interface ConsultationMessageEntry {
+  id: number;
+  consultationId: number;
+  senderId: number | null;
+  senderRole: "customer" | "dokter" | string;
+  senderName: string;
+  message: string;
+  readAt: string | null;
+  timeLabel: string;
+}
+
 export interface DoctorConsultationItem {
   id: number;
   queueCode: string;
   customerId: number | null;
+  petId?: number | null;
   doctorId: number | null;
   customerName: string;
   doctorName: string;
   petName: string;
   petType: string;
+  petAvatarUrl?: string;
   petAge: string | null;
   urgency: "DARURAT" | "SEGERA" | "PANTAU" | string;
   status: "menunggu" | "ditangani" | "dijadwalkan" | "selesai" | string;
@@ -117,6 +203,8 @@ export interface DoctorConsultationItem {
   recommendedProductPrice: number | null;
   recommendedDosage: string | null;
   handledAtLabel: string | null;
+  statusUpdatedAtLabel?: string | null;
+  messages?: ConsultationMessageEntry[];
   createdAtLabel: string;
   placedMinutes: number;
   hue: number;
@@ -195,8 +283,11 @@ export interface DoctorBootstrapData {
     data: string;
     consultationsStore: string | null;
     consultationsBase: string | null;
+    medicalRecordsStore: string | null;
     profile: string;
     schedulesBase: string;
+    practiceSchedulesStore: string;
+    practiceSchedulesBase: string;
     logout: string;
     chat: string;
     home: string;
@@ -207,8 +298,14 @@ export interface DoctorBootstrapData {
   urgencies: string[];
   statuses: string[];
   visitTypes: string[];
+  clinicRoomName?: string;
+  daysMap?: Record<number, string>;
   products: DoctorProductOption[];
   doctors: DoctorDirectoryEntry[];
+  practiceSchedules?: PracticeScheduleSlot[];
+  pets?: DoctorPetOption[];
+  reservations?: DoctorReservationItem[];
+  medicalRecords?: MedicalRecordEntry[];
   consultations: DoctorConsultationItem[];
   screenings: AiScreeningThread[];
   notices: DoctorNotice[];
@@ -269,7 +366,7 @@ const URGENCY_META: Record<string, { label: string; bg: string; fg: string }> = 
 };
 
 /* =========================================================================
-   Styles: Cat Care Purple + Corbel Palettes (Unlayered for Tailwind v3 safety)
+   Styles: BCR Petcare Purple + Corbel Palettes (Unlayered for Tailwind v3 safety)
    ========================================================================= */
 const STYLE = `
 .cb{
@@ -1535,7 +1632,16 @@ function QueueView({
                     </td>
                     <td className="whitespace-nowrap px-3.5 py-2">
                       <span className="flex items-center gap-2.5">
-                        <Avatar initials={initialsOf(c.petName)} hue={c.hue} size={30} />
+                        {c.petAvatarUrl ? (
+                          <img
+                            src={c.petAvatarUrl}
+                            alt={c.petName}
+                            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--cb-line)]"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <Avatar initials={initialsOf(c.petName)} hue={c.hue} size={30} />
+                        )}
                         <span className="min-w-0">
                           <b className="block font-semibold">{c.petName} <span className="cb-faint font-medium">({c.petType})</span></b>
                           <small className="cb-faint block text-xs">{c.customerName}</small>
@@ -1640,7 +1746,7 @@ function ScreeningsView({
                   </div>
                   {s.latestReplySnippet && (
                     <div className="border-t border-dashed border-[var(--cb-line-2)] pt-2">
-                      <span className="cb-faint font-semibold">Ringkasan AI Cat Care:</span>
+                      <span className="cb-faint font-semibold">Ringkasan AI BCR Petcare:</span>
                       <p className="mt-0.5 line-clamp-2 cb-muted">{s.latestReplySnippet}</p>
                     </div>
                   )}
@@ -1669,30 +1775,44 @@ function ScreeningsView({
 
 function DoctorsView({
   doctors,
+  practiceSchedules,
+  clinicRoomName,
   products,
   currentUserId,
   canEditAllSchedules,
   schedulesBaseUrl,
+  practiceSchedulesBaseUrl,
   onEditDoctor,
+  onOpenSlotModal,
   onUpdated,
   toast,
 }: {
   doctors: DoctorDirectoryEntry[];
+  practiceSchedules: PracticeScheduleSlot[];
+  clinicRoomName: string;
   products: DoctorProductOption[];
   currentUserId: number;
   canEditAllSchedules: boolean;
   schedulesBaseUrl: string;
+  practiceSchedulesBaseUrl: string;
   onEditDoctor: (d: DoctorDirectoryEntry) => void;
+  onOpenSlotModal: (slot: PracticeScheduleSlot | null, defaultDoctorId?: number) => void;
   onUpdated: (dashboard: DoctorBootstrapData, msg: string) => void;
   toast: (t: string) => void;
 }) {
   const [prodQ, setProdQ] = useState("");
+  const [dayFilter, setDayFilter] = useState<number>(0);
   const [togglingId, setTogglingId] = useState<number | null>(null);
+  const [slotBusyId, setSlotBusyId] = useState<number | null>(null);
 
   const filteredProducts = useMemo(() => {
     const query = prodQ.trim().toLowerCase();
     return products.filter((p) => !query || `${p.name} ${p.category}`.toLowerCase().includes(query));
   }, [products, prodQ]);
+
+  const filteredSlots = useMemo(() => {
+    return practiceSchedules.filter((s) => dayFilter === 0 || s.dayOfWeek === dayFilter);
+  }, [practiceSchedules, dayFilter]);
 
   const toggleAvailability = async (doc: DoctorDirectoryEntry) => {
     setTogglingId(doc.id);
@@ -1709,6 +1829,44 @@ function DoctorsView({
       toast(e instanceof Error ? e.message : "Gagal memperbarui status praktik.");
     } finally {
       setTogglingId(null);
+    }
+  };
+
+  const toggleSlotActive = async (slot: PracticeScheduleSlot) => {
+    setSlotBusyId(slot.id);
+    try {
+      const res = await fetch(`${practiceSchedulesBaseUrl}/${slot.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({ is_active: !slot.isActive }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal memperbarui status slot."));
+      }
+      onUpdated(body.dashboard as DoctorBootstrapData, String(body.message || "Status slot diperbarui."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal memperbarui slot.");
+    } finally {
+      setSlotBusyId(null);
+    }
+  };
+
+  const deleteSlot = async (slot: PracticeScheduleSlot) => {
+    setSlotBusyId(slot.id);
+    try {
+      const res = await fetch(`${practiceSchedulesBaseUrl}/${slot.id}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal menghapus slot."));
+      onUpdated(body.dashboard as DoctorBootstrapData, String(body.message || "Slot jadwal dihapus."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal menghapus slot.");
+    } finally {
+      setSlotBusyId(null);
     }
   };
 
@@ -1747,8 +1905,8 @@ function DoctorsView({
                   <dd className="m-0 font-semibold">{doc.practiceHours}</dd>
                 </div>
                 <div>
-                  <dt className="cb-faint">Ruang Poli</dt>
-                  <dd className="m-0 font-semibold">{doc.roomName}</dd>
+                  <dt className="cb-faint">Ruang Praktik Klinik</dt>
+                  <dd className="m-0 font-semibold">{clinicRoomName}</dd>
                 </div>
                 <div>
                   <dt className="cb-faint">Nomor SIP</dt>
@@ -1772,6 +1930,132 @@ function DoctorsView({
           );
         })}
       </div>
+
+      <section className="cb-pane grid gap-4 p-5" aria-label="Slot jadwal praktik dokter di 1 ruang klinik">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-[16px] font-semibold">Jadwal Praktik Terstruktur</h2>
+              <span className="rounded-full bg-[var(--cb-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--cb-primary-ink)]">
+                1 Ruang Klinik · {clinicRoomName}
+              </span>
+            </div>
+            <p className="cb-faint mt-0.5 text-xs">
+              Seluruh dokter bergilir memakai {clinicRoomName}. Sistem otomatis menolak slot aktif yang bertabrakan jamnya.
+            </p>
+          </div>
+          <button type="button" onClick={() => onOpenSlotModal(null, currentUserId)} className="cb-btn cb-btn-primary cb-btn-sm">
+            <Plus size={14} aria-hidden="true" />
+            Tambah Slot Praktik
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter hari praktik">
+          {[
+            { d: 0, label: "Semua" },
+            { d: 1, label: "Senin" },
+            { d: 2, label: "Selasa" },
+            { d: 3, label: "Rabu" },
+            { d: 4, label: "Kamis" },
+            { d: 5, label: "Jumat" },
+            { d: 6, label: "Sabtu" },
+            { d: 7, label: "Minggu" },
+          ].map((item) => (
+            <button
+              key={item.d}
+              type="button"
+              onClick={() => setDayFilter(item.d)}
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                dayFilter === item.d ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]" : "cb-well hover:bg-[var(--cb-glass-3)]"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)]">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-[var(--cb-line)] text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
+                <th className="px-4 py-3">Hari &amp; Jam</th>
+                <th className="px-4 py-3">Dokter</th>
+                <th className="px-4 py-3 max-sm:hidden">Ruang</th>
+                <th className="px-4 py-3">Kuota</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredSlots.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="cb-faint px-4 py-8 text-center text-xs">
+                    Belum ada slot praktik pada filter hari ini.
+                  </td>
+                </tr>
+              ) : (
+                filteredSlots.map((slot) => {
+                  const canManageSlot = canEditAllSchedules || slot.doctorId === currentUserId;
+                  return (
+                    <tr key={slot.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                      <td className="px-4 py-3">
+                        <div className="font-semibold">{slot.dayLabel}</div>
+                        <div className="cb-faint text-xs tabular-nums">{slot.timeRangeLabel}</div>
+                        {slot.notes && <div className="cb-faint text-[11px] mt-0.5">{slot.notes}</div>}
+                      </td>
+                      <td className="px-4 py-3 font-medium">{slot.doctorName}</td>
+                      <td className="px-4 py-3 text-xs cb-muted max-sm:hidden">{slot.roomName}</td>
+                      <td className="px-4 py-3 tabular-nums font-semibold">{slot.quota} pasien</td>
+                      <td className="px-4 py-3">
+                        <BadgePill
+                          label={slot.isActive ? "Aktif" : "Nonaktif"}
+                          bg={slot.isActive ? "var(--cb-up-soft)" : "var(--cb-warn-soft)"}
+                          fg={slot.isActive ? "var(--cb-up)" : "var(--cb-warn)"}
+                        />
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        {canManageSlot ? (
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={slotBusyId === slot.id}
+                              onClick={() => toggleSlotActive(slot)}
+                              className="cb-btn cb-btn-sm"
+                              title={slot.isActive ? "Nonaktifkan slot" : "Aktifkan slot"}
+                            >
+                              {slot.isActive ? "Nonaktifkan" : "Aktifkan"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={slotBusyId === slot.id}
+                              onClick={() => onOpenSlotModal(slot)}
+                              className="cb-btn cb-btn-sm"
+                            >
+                              <Pencil size={12} aria-hidden="true" />
+                              Ubah
+                            </button>
+                            <button
+                              type="button"
+                              disabled={slotBusyId === slot.id}
+                              onClick={() => deleteSlot(slot)}
+                              aria-label={`Hapus slot ${slot.dayLabel} ${slot.timeRangeLabel}`}
+                              className="cb-btn cb-btn-sm text-[var(--cb-down)]"
+                            >
+                              <Trash2 size={12} aria-hidden="true" />
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="cb-faint text-xs">Terkunci</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="cb-pane grid gap-3.5 p-5" aria-label="Referensi produk gerai untuk rekomendasi dokter">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1880,6 +2164,8 @@ function ConsultationSheet({
   const [actionPlan, setActionPlan] = useState("");
   const [productId, setProductId] = useState<string>("");
   const [dosage, setDosage] = useState("");
+  const [replyText, setReplyText] = useState("");
+  const [sendingReply, setSendingReply] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -1894,7 +2180,34 @@ function ConsultationSheet({
     setActionPlan(consultation.actionPlan ?? "");
     setProductId(consultation.recommendedProductId ? String(consultation.recommendedProductId) : "");
     setDosage(consultation.recommendedDosage ?? "");
+    setReplyText("");
   }, [consultation]);
+
+  const sendReply = async () => {
+    if (!consultation || !baseUrl || !canRecordMedicalNotes || !replyText.trim()) return;
+    setSendingReply(true);
+    setErr(null);
+    try {
+      const res = await fetch(`${baseUrl}/${consultation.id}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({ message: replyText.trim() }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal mengirim balasan."));
+      }
+      setReplyText("");
+      onUpdated(body.consultation as DoctorConsultationItem, body.dashboard as DoctorBootstrapData, String(body.message || "Balasan terkirim."));
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal mengirim balasan.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSendingReply(false);
+    }
+  };
 
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
@@ -1961,10 +2274,19 @@ function ConsultationSheet({
           </div>
 
           <section className="grid grid-cols-2 gap-3">
-            <div className="cb-well rounded-2xl p-3">
-              <span className="cb-faint block text-[11px] font-semibold">Hewan Peliharaan</span>
-              <b className="text-[13.5px]">{c.petName} ({c.petType})</b>
-              <p className="cb-muted text-xs">{c.petAge || "Usia belum dicatat"}</p>
+            <div className="cb-well flex items-center gap-3 rounded-2xl p-3">
+              {c.petAvatarUrl && (
+                <img
+                  src={c.petAvatarUrl}
+                  alt={c.petName}
+                  className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-[var(--cb-line)]"
+                />
+              )}
+              <div className="min-w-0">
+                <span className="cb-faint block text-[11px] font-semibold">Hewan Peliharaan</span>
+                <b className="text-[13.5px]">{c.petName} ({c.petType})</b>
+                <p className="cb-muted text-xs">{c.petAge || "Usia belum dicatat"}</p>
+              </div>
             </div>
             <div className="cb-well rounded-2xl p-3">
               <span className="cb-faint block text-[11px] font-semibold">Pemilik</span>
@@ -2052,6 +2374,63 @@ function ConsultationSheet({
               </label>
             </div>
           </form>
+
+          <section className="grid gap-2.5 border-t border-[var(--cb-line)] pt-4" aria-label="Diskusi dua arah dengan pemilik hewan">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--cb-muted)]">Diskusi Dua Arah dengan Customer</h3>
+              <span className="cb-faint text-[11px]">{c.messages?.length ?? 0} pesan</span>
+            </div>
+
+            <div className="cb-well grid max-h-56 gap-2 overflow-y-auto rounded-2xl p-3">
+              {(!c.messages || c.messages.length === 0) ? (
+                <p className="cb-faint text-xs">Belum ada pesan lanjutan.</p>
+              ) : (
+                c.messages.map((m) => (
+                  <div
+                    key={m.id}
+                    className={`rounded-xl px-3 py-2 text-xs ${
+                      m.senderRole === "dokter"
+                        ? "ml-4 bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)]"
+                        : "mr-4 bg-[var(--cb-glass-3)] text-[var(--cb-text)]"
+                    }`}
+                  >
+                    <div className="mb-0.5 flex items-center justify-between gap-2 text-[10px] font-bold opacity-80">
+                      <span>{m.senderName} ({m.senderRole === "dokter" ? "Dokter" : "Customer"})</span>
+                      <span>{m.timeLabel}</span>
+                    </div>
+                    <p className="whitespace-pre-wrap break-words leading-relaxed">{m.message}</p>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {canRecordMedicalNotes && (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  maxLength={2000}
+                  value={replyText}
+                  onChange={(e) => setReplyText(e.target.value)}
+                  placeholder="Tulis balasan atau instruksi tindak lanjut..."
+                  className="cb-input flex-1 text-xs"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      sendReply();
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  disabled={sendingReply || !replyText.trim()}
+                  onClick={sendReply}
+                  className="cb-btn cb-btn-primary cb-btn-sm shrink-0"
+                >
+                  {sendingReply ? "Mengirim..." : "Balas"}
+                </button>
+              </div>
+            )}
+          </section>
         </>
       )}
     </Sheet>
@@ -2273,7 +2652,7 @@ function ScreeningThreadSheet({
               return (
                 <div key={m.id} className={`rounded-2xl p-3 text-[13px] leading-relaxed ${isUser ? "ml-6 bg-[var(--cb-primary-soft)]" : "mr-6 bg-[var(--cb-glass-2)] shadow-[inset_0_0_0_1px_var(--cb-line)]"}`}>
                   <div className="mb-1 flex items-center justify-between text-[11px] font-semibold">
-                    <span style={{ color: isUser ? "var(--cb-primary-ink)" : "var(--cb-muted)" }}>{isUser ? thread.customerName : "Asisten AI Cat Care"}</span>
+                    <span style={{ color: isUser ? "var(--cb-primary-ink)" : "var(--cb-muted)" }}>{isUser ? thread.customerName : "Asisten AI BCR Petcare"}</span>
                     <span className="cb-faint">{m.timeLabel}</span>
                   </div>
                   <p className="whitespace-pre-line">{m.content}</p>
@@ -2394,8 +2773,8 @@ function ScheduleEditSheet({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <label className="grid gap-1">
-              <span className="cb-muted text-xs font-semibold">Ruang Poli</span>
-              <input id="sched-room" name="room_name" className="cb-input" value={roomName} onChange={(e) => setRoomName(e.target.value)} maxLength={60} required />
+              <span className="cb-muted text-xs font-semibold">Ruang Praktik Klinik (Tunggal)</span>
+              <input id="sched-room" name="room_name" className="cb-input opacity-75" value={roomName} readOnly />
             </label>
             <label className="grid gap-1">
               <span className="cb-muted text-xs font-semibold">Status Siaga</span>
@@ -2415,11 +2794,505 @@ function ScheduleEditSheet({
   );
 }
 
+function PracticeScheduleSlotSheet({
+  open,
+  slot,
+  doctors,
+  clinicRoomName,
+  currentUserId,
+  canEditAllSchedules,
+  storeUrl,
+  baseUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  open: boolean;
+  slot: PracticeScheduleSlot | null;
+  doctors: DoctorDirectoryEntry[];
+  clinicRoomName: string;
+  currentUserId: number;
+  canEditAllSchedules: boolean;
+  storeUrl: string;
+  baseUrl: string;
+  onClose: () => void;
+  onSaved: (dashboard: DoctorBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [doctorId, setDoctorId] = useState<number>(currentUserId);
+  const [dayOfWeek, setDayOfWeek] = useState<number>(1);
+  const [startTime, setStartTime] = useState("08:00");
+  const [endTime, setEndTime] = useState("13:00");
+  const [quota, setQuota] = useState(8);
+  const [isActive, setIsActive] = useState(true);
+  const [notes, setNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setErr(null);
+    if (slot) {
+      setDoctorId(slot.doctorId);
+      setDayOfWeek(slot.dayOfWeek);
+      setStartTime(slot.startTime);
+      setEndTime(slot.endTime);
+      setQuota(slot.quota);
+      setIsActive(slot.isActive);
+      setNotes(slot.notes ?? "");
+    } else {
+      setDoctorId(canEditAllSchedules && doctors[0] ? doctors[0].id : currentUserId);
+      setDayOfWeek(1);
+      setStartTime("08:00");
+      setEndTime("13:00");
+      setQuota(8);
+      setIsActive(true);
+      setNotes("");
+    }
+  }, [open, slot, canEditAllSchedules, doctors, currentUserId]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErr(null);
+    setSaving(true);
+    try {
+      const targetUrl = slot ? `${baseUrl}/${slot.id}` : storeUrl;
+      const res = await fetch(targetUrl, {
+        method: slot ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          doctor_id: doctorId,
+          day_of_week: dayOfWeek,
+          start_time: startTime,
+          end_time: endTime,
+          quota,
+          is_active: isActive,
+          notes: notes.trim() || null,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal menyimpan slot jadwal."));
+      }
+      onSaved(body.dashboard as DoctorBootstrapData, String(body.message || "Slot jadwal tersimpan."));
+      onClose();
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal menyimpan slot jadwal.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={slot ? `Ubah Slot · ${slot.dayLabel}` : "Tambah Slot Jadwal Praktik"}
+      footer={
+        <>
+          <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+          <button type="submit" form="doctor-slot-form" className="cb-btn cb-btn-primary" disabled={saving}>
+            {saving ? "Menyimpan..." : "Simpan Slot"}
+          </button>
+        </>
+      }
+    >
+      <form id="doctor-slot-form" onSubmit={handleSubmit} className="grid gap-3.5">
+        {err && <div role="alert" className="rounded-2xl px-3.5 py-2.5 text-xs font-semibold" style={{ background: "var(--cb-down-soft)", color: "var(--cb-down)" }}>{err}</div>}
+
+        <div className="cb-well rounded-2xl px-3.5 py-2.5 text-xs">
+          <span className="cb-faint block">Lokasi Pemeriksaan</span>
+          <strong className="text-[var(--cb-primary-ink)]">{clinicRoomName} (Ruang Tunggal)</strong>
+        </div>
+
+        {canEditAllSchedules && (
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Dokter Hewan</span>
+            <select className="cb-input" value={doctorId} onChange={(e) => setDoctorId(Number(e.target.value))}>
+              {doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </select>
+          </label>
+        )}
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Hari Praktik</span>
+            <select className="cb-input" value={dayOfWeek} onChange={(e) => setDayOfWeek(Number(e.target.value))}>
+              <option value={1}>Senin</option>
+              <option value={2}>Selasa</option>
+              <option value={3}>Rabu</option>
+              <option value={4}>Kamis</option>
+              <option value={5}>Jumat</option>
+              <option value={6}>Sabtu</option>
+              <option value={7}>Minggu</option>
+            </select>
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Kuota Pasien</span>
+            <input type="number" min={1} max={50} className="cb-input" value={quota} onChange={(e) => setQuota(Number(e.target.value))} required />
+          </label>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jam Mulai</span>
+            <input type="time" className="cb-input" value={startTime} onChange={(e) => setStartTime(e.target.value)} required />
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jam Selesai</span>
+            <input type="time" className="cb-input" value={endTime} onChange={(e) => setEndTime(e.target.value)} required />
+          </label>
+        </div>
+
+        <label className="flex items-center gap-2.5 text-xs font-semibold">
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
+          Slot aktif untuk reservasi (divalidasi anti-bentrok)
+        </label>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Catatan Sesi (Opsional)</span>
+          <input type="text" maxLength={160} placeholder="Misal: Poli Pagi & Vaksinasi" className="cb-input" value={notes} onChange={(e) => setNotes(e.target.value)} />
+        </label>
+      </form>
+    </Sheet>
+  );
+}
+
+/* =========================================================================
+   Medical Records & Prescriptions View + Form Sheet (Dokter Only · KF-14)
+   ========================================================================= */
+function RecordsView({
+  records,
+  reservations,
+  canRecordMedicalNotes,
+  onNewRecord,
+}: {
+  records: MedicalRecordEntry[];
+  reservations: DoctorReservationItem[];
+  canRecordMedicalNotes: boolean;
+  onNewRecord: (prefill?: { petId?: number; reservationId?: number; complaint?: string }) => void;
+}) {
+  const [q, setQ] = useState("");
+
+  if (!canRecordMedicalNotes) {
+    return (
+      <div className="cb-pane p-8 text-center text-sm">
+        <b>Akses Dibatasi</b>
+        <p className="cb-muted mt-1 text-xs">Pencatatan rekam medis &amp; resep obat hanya dapat dilakukan oleh Dokter Hewan.</p>
+      </div>
+    );
+  }
+
+  const pendingCheckins = reservations.filter((r) => r.status === "checked_in" || r.status === "confirmed" || r.status === "in_progress");
+  const shown = records.filter((r) => {
+    const query = q.trim().toLowerCase();
+    return !query || `${r.recordCode} ${r.petName} ${r.ownerName} ${r.diagnosis}`.toLowerCase().includes(query);
+  });
+
+  return (
+    <div className="grid gap-5 pb-2">
+      <div className="cb-pane flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5">
+        <label className="relative min-w-[210px] flex-1 max-w-sm">
+          <span className="sr-only">Cari rekam medis</span>
+          <Search size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+          <input type="search" className="cb-input cb-input-pill cb-input-search" placeholder="Cari pasien, diagnosis, kode rekam medis..." value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <button type="button" onClick={() => onNewRecord()} className="cb-btn cb-btn-primary">
+          <Plus size={16} aria-hidden="true" />
+          Catat Rekam Medis &amp; Resep
+        </button>
+      </div>
+
+      {pendingCheckins.length > 0 && (
+        <section className="cb-pane grid gap-3 p-5" aria-label="Reservasi siap diperiksa">
+          <h2 className="text-[15px] font-bold">Reservasi Siap Pemeriksaan Klinik</h2>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {pendingCheckins.slice(0, 6).map((r) => (
+              <div key={r.id} className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--cb-glass-2)] p-3.5 shadow-[inset_0_0_0_1px_var(--cb-line)]">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  {r.petAvatarUrl && (
+                    <img
+                      src={r.petAvatarUrl}
+                      alt={r.petName}
+                      className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[var(--cb-line)]"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="min-w-0 text-xs">
+                    <div className="font-bold text-[var(--cb-primary-ink)]">{r.reservationCode} · {r.statusLabel}</div>
+                    <div className="font-semibold truncate">{r.petName} ({r.petSpecies}) — {r.customerName}</div>
+                    <small className="cb-faint">{r.scheduledAtLabel}</small>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNewRecord({ petId: r.petId, reservationId: r.id, complaint: r.complaintSummary ?? "" })}
+                  className="cb-btn cb-btn-primary cb-btn-sm shrink-0"
+                >
+                  Periksa
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+        {shown.length === 0 ? (
+          <div className="cb-pane cb-faint md:col-span-2 px-5 py-10 text-center text-sm">
+            Belum ada rekam medis tercatat.
+          </div>
+        ) : (
+          shown.map((rec) => (
+            <article key={rec.id} className="cb-pane flex flex-col justify-between gap-3 p-5">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-[var(--cb-primary-ink)]">{rec.recordCode}</span>
+                  <span className="cb-well rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
+                    {rec.prescriptions.length} item resep
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {rec.petAvatarUrl && (
+                    <img
+                      src={rec.petAvatarUrl}
+                      alt={rec.petName}
+                      className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[var(--cb-line)]"
+                      loading="lazy"
+                    />
+                  )}
+                  <h3 className="text-[15px] font-bold">{rec.petName} ({rec.petSpecies}) · Pemilik: {rec.ownerName}</h3>
+                </div>
+                <div className="cb-well rounded-xl p-3 text-xs space-y-1">
+                  <div><b>Pemeriksaan:</b> {rec.examinationNotes}</div>
+                  <div><b>Diagnosis:</b> {rec.diagnosis}</div>
+                  <div><b>Tindakan:</b> {rec.treatmentAction}</div>
+                </div>
+                {rec.prescriptions.length > 0 && (
+                  <div className="space-y-1 text-xs">
+                    <span className="cb-faint font-semibold">Resep Obat:</span>
+                    {rec.prescriptions.map((rx) => (
+                      <div key={rx.id} className="rounded-lg bg-[var(--cb-primary-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--cb-primary-ink)]">
+                        {rx.medicineName} — {rx.dosage} {rx.frequency ? `(${rx.frequency})` : ""}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <small className="cb-faint border-t border-[var(--cb-line)] pt-2 text-[11px]">
+                Dicatat oleh {rec.doctorName} · {rec.recordedAtLabel}
+              </small>
+            </article>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function MedicalRecordFormSheet({
+  open,
+  prefill,
+  pets,
+  reservations,
+  storeUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  open: boolean;
+  prefill: { petId?: number; reservationId?: number; complaint?: string } | null;
+  pets: DoctorPetOption[];
+  reservations: DoctorReservationItem[];
+  storeUrl: string | null;
+  onClose: () => void;
+  onSaved: (dashboard: DoctorBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [petId, setPetId] = useState<string>("");
+  const [reservationId, setReservationId] = useState<string>("");
+  const [examinationNotes, setExaminationNotes] = useState("");
+  const [diagnosis, setDiagnosis] = useState("");
+  const [treatmentAction, setTreatmentAction] = useState("");
+  const [weightKg, setWeightKg] = useState("");
+  const [temperatureC, setTemperatureC] = useState("");
+  const [rxList, setRxList] = useState<{ medicine_name: string; dosage: string; frequency: string; duration: string; instructions: string }[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setErr(null);
+    setPetId(prefill?.petId ? String(prefill.petId) : (pets[0] ? String(pets[0].id) : ""));
+    setReservationId(prefill?.reservationId ? String(prefill.reservationId) : "");
+    setExaminationNotes(prefill?.complaint ?? "");
+    setDiagnosis("");
+    setTreatmentAction("");
+    setWeightKg("");
+    setTemperatureC("");
+    setRxList([{ medicine_name: "", dosage: "", frequency: "", duration: "", instructions: "" }]);
+  }, [open, prefill, pets]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!storeUrl) return;
+    setErr(null);
+    setSaving(true);
+    try {
+      const cleanedRx = rxList.filter((r) => r.medicine_name.trim() !== "" && r.dosage.trim() !== "");
+      const res = await fetch(storeUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          pet_id: Number(petId),
+          reservation_id: reservationId ? Number(reservationId) : null,
+          examination_notes: examinationNotes.trim(),
+          diagnosis: diagnosis.trim(),
+          treatment_action: treatmentAction.trim(),
+          weight_kg: weightKg ? Number(weightKg) : null,
+          temperature_c: temperatureC ? Number(temperatureC) : null,
+          prescriptions: cleanedRx,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal menyimpan rekam medis."));
+      }
+      onSaved(body.dashboard as DoctorBootstrapData, String(body.message || "Rekam medis disimpan."));
+      onClose();
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal menyimpan rekam medis.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title="Catat Rekam Medis & Resep"
+      footer={
+        <>
+          <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+          <button type="submit" form="doctor-medical-record-form" className="cb-btn cb-btn-primary" disabled={saving || !petId}>
+            {saving ? "Menyimpan..." : "Simpan Rekam Medis"}
+          </button>
+        </>
+      }
+    >
+      <form id="doctor-medical-record-form" onSubmit={submit} className="grid gap-3.5">
+        {err && <div role="alert" className="rounded-2xl px-3.5 py-2.5 text-xs font-semibold" style={{ background: "var(--cb-down-soft)", color: "var(--cb-down)" }}>{err}</div>}
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Pasien Hewan</span>
+          <select className="cb-input" value={petId} onChange={(e) => setPetId(e.target.value)} required>
+            {pets.map((p) => (
+              <option key={p.id} value={p.id}>{p.name} ({p.species}) — {p.ownerName}</option>
+            ))}
+          </select>
+        </label>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Tautkan ke Reservasi (Opsional)</span>
+          <select className="cb-input" value={reservationId} onChange={(e) => setReservationId(e.target.value)}>
+            <option value="">Tanpa tautan reservasi</option>
+            {reservations.map((r) => (
+              <option key={r.id} value={r.id}>{r.reservationCode} · {r.petName} ({r.statusLabel})</option>
+            ))}
+          </select>
+        </label>
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Berat Badan (kg)</span>
+            <input type="number" step="0.05" min={0.05} max={120} className="cb-input" value={weightKg} onChange={(e) => setWeightKg(e.target.value)} placeholder="3.8" />
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Suhu Tubuh (°C)</span>
+            <input type="number" step="0.1" min={30} max={45} className="cb-input" value={temperatureC} onChange={(e) => setTemperatureC(e.target.value)} placeholder="38.5" />
+          </label>
+        </div>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Hasil Pemeriksaan Klinis</span>
+          <textarea rows={2} required className="cb-textarea" maxLength={3000} value={examinationNotes} onChange={(e) => setExaminationNotes(e.target.value)} placeholder="Anamnesis, pemeriksaan fisik, mukosa, palpasi..." />
+        </label>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Diagnosis</span>
+          <textarea rows={2} required className="cb-textarea" maxLength={3000} value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} placeholder="Diagnosis kerja atau diagnosis pasti..." />
+        </label>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Tindakan Medis</span>
+          <textarea rows={2} required className="cb-textarea" maxLength={3000} value={treatmentAction} onChange={(e) => setTreatmentAction(e.target.value)} placeholder="Pemberian cairan, pembersihan luka, observasi..." />
+        </label>
+
+        <div className="grid gap-2 border-t border-[var(--cb-line)] pt-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold">Resep Obat (Non-Stok Gerai)</span>
+            <button
+              type="button"
+              onClick={() => setRxList((prev) => [...prev, { medicine_name: "", dosage: "", frequency: "", duration: "", instructions: "" }])}
+              className="cb-btn cb-btn-sm"
+            >
+              + Tambah Obat
+            </button>
+          </div>
+          {rxList.map((rx, idx) => (
+            <div key={idx} className="cb-well grid gap-2 rounded-2xl p-3">
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  placeholder="Nama obat / vitamin"
+                  className="cb-input text-xs"
+                  value={rx.medicine_name}
+                  onChange={(e) => setRxList((prev) => prev.map((it, i) => (i === idx ? { ...it, medicine_name: e.target.value } : it)))}
+                />
+                <input
+                  type="text"
+                  placeholder="Dosis (mis. 0.5 ml)"
+                  className="cb-input text-xs"
+                  value={rx.dosage}
+                  onChange={(e) => setRxList((prev) => prev.map((it, i) => (i === idx ? { ...it, dosage: e.target.value } : it)))}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  placeholder="Frekuensi (2x sehari)"
+                  className="cb-input text-xs"
+                  value={rx.frequency}
+                  onChange={(e) => setRxList((prev) => prev.map((it, i) => (i === idx ? { ...it, frequency: e.target.value } : it)))}
+                />
+                <input
+                  type="text"
+                  placeholder="Durasi (5 hari)"
+                  className="cb-input text-xs"
+                  value={rx.duration}
+                  onChange={(e) => setRxList((prev) => prev.map((it, i) => (i === idx ? { ...it, duration: e.target.value } : it)))}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </form>
+    </Sheet>
+  );
+}
+
 /* =========================================================================
    Settings View
    ========================================================================= */
 const PALETTE_OPTS: { id: CorbelPalette; label: string; sw: string[] }[] = [
-  { id: "catcare", label: "Cat Care", sw: ["#6e56cf", "#e9e5ff", "#b7ebd6", "#232142"] },
+  { id: "catcare", label: "BCR Petcare", sw: ["#6e56cf", "#e9e5ff", "#b7ebd6", "#232142"] },
   { id: "pastel", label: "Pastel", sw: ["#a9d2f1", "#a7e1ca", "#f1e08f", "#f6b4a3"] },
   { id: "mono", label: "Mono", sw: ["#121212", "#ffffff", "#e2e2de", "#a6a6a1"] },
   { id: "ocean", label: "Ocean", sw: ["#173f5f", "#9fcbef", "#9fdce0", "#8fc6d6"] },
@@ -2572,8 +3445,8 @@ function SettingsView({
             <input id="doc-profile-hours" name="practice_hours" autoComplete="off" className="cb-input" value={practiceHours} maxLength={80} onChange={(e) => setPracticeHours(e.target.value)} required />
           </label>
           <label className="grid gap-1.5">
-            <span className="cb-muted text-[12.5px] font-semibold">Ruang Poli</span>
-            <input id="doc-profile-room" name="room_name" autoComplete="off" className="cb-input" value={roomName} maxLength={60} onChange={(e) => setRoomName(e.target.value)} required />
+            <span className="cb-muted text-[12.5px] font-semibold">Ruang Praktik Klinik (Tunggal)</span>
+            <input id="doc-profile-room" name="room_name" autoComplete="off" className="cb-input opacity-75" value={roomName} readOnly />
           </label>
           <label className="grid gap-1.5">
             <span className="cb-muted text-[12.5px] font-semibold">Status Kehadiran</span>
@@ -2597,7 +3470,7 @@ function SettingsView({
       <section className="cb-pane grid gap-[18px] p-4 sm:px-[22px] sm:py-5">
         <header>
           <h2 className="text-[17px] font-semibold tracking-[-0.01em]">Tampilan Antarmuka</h2>
-          <p className="cb-faint mt-0.5 text-[13px]">Tema &amp; palet warna diselaraskan dengan workspace Cat Care.</p>
+          <p className="cb-faint mt-0.5 text-[13px]">Tema &amp; palet warna diselaraskan dengan workspace BCR Petcare.</p>
         </header>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="grid gap-px">
@@ -2609,7 +3482,7 @@ function SettingsView({
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--cb-line)] pt-4">
           <span className="grid gap-px">
             <b className="font-semibold">Palet Warna</b>
-            <small className="cb-faint text-[12.5px]">Cat Care Purple sebagai identitas utama atau pilih varian tema lainnya.</small>
+            <small className="cb-faint text-[12.5px]">BCR Petcare Purple sebagai identitas utama atau pilih varian tema lainnya.</small>
           </span>
           <PalettePicker value={palette} onChange={onPalette} />
         </div>
@@ -2621,7 +3494,7 @@ function SettingsView({
 /* =========================================================================
    Main Shell: DoctorWorkspace
    ========================================================================= */
-const TABS: TabId[] = ["dashboard", "queue", "screenings", "doctors"];
+const TABS: TabId[] = ["dashboard", "queue", "screenings", "doctors", "records"];
 
 export default function DoctorWorkspace({ initialData }: { initialData: DoctorBootstrapData }) {
   const reduce = useReducedMotion();
@@ -2635,6 +3508,10 @@ export default function DoctorWorkspace({ initialData }: { initialData: DoctorBo
   const [newCasePrefill, setNewCasePrefill] = useState<Partial<{ customerId: number; customerName: string; urgency: string; complaint: string; visitType: string }> | null>(null);
   const [activeThread, setActiveThread] = useState<AiScreeningThread | null>(null);
   const [editingDoctor, setEditingDoctor] = useState<DoctorDirectoryEntry | null>(null);
+  const [slotModalOpen, setSlotModalOpen] = useState(false);
+  const [editingSlot, setEditingSlot] = useState<PracticeScheduleSlot | null>(null);
+  const [recordModalOpen, setRecordModalOpen] = useState(false);
+  const [recordPrefill, setRecordPrefill] = useState<{ petId?: number; reservationId?: number; complaint?: string } | null>(null);
   const [bell, setBell] = useState(false);
   const [unread, setUnread] = useState<Set<string>>(() => new Set(initialData.notices.map((n) => n.id)));
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
@@ -2766,18 +3643,31 @@ export default function DoctorWorkspace({ initialData }: { initialData: DoctorBo
     setNewCaseOpen(true);
   };
 
+  const visibleTabs = useMemo(
+    () => (data.user.canRecordMedicalNotes ? TABS : TABS.filter((t) => t !== "records")),
+    [data.user.canRecordMedicalNotes],
+  );
+
   const pages: Record<View, { id: View; label: string; icon: LucideIcon }> = {
     dashboard: { id: "dashboard", label: "Ringkasan", icon: LayoutGrid },
     queue: { id: "queue", label: "Antrian Pasien", icon: ClipboardList },
     screenings: { id: "screenings", label: "Skrining AI", icon: Sparkles },
     doctors: { id: "doctors", label: "Jadwal & Tim", icon: Calendar },
+    records: { id: "records", label: "Rekam Medis", icon: FileText },
     settings: { id: "settings", label: "Pengaturan", icon: Settings },
   };
 
-  const tabItems: PillItem<TabId>[] = TABS.map((id) => ({
+  const tabItems: PillItem<TabId>[] = visibleTabs.map((id) => ({
     id,
     label: pages[id].label,
-    count: id === "queue" ? data.analytics.waitingCount : id === "screenings" ? data.analytics.highPriorityScreeningsCount : undefined,
+    count:
+      id === "queue"
+        ? data.analytics.waitingCount
+        : id === "screenings"
+          ? data.analytics.highPriorityScreeningsCount
+          : id === "records"
+            ? data.medicalRecords?.length
+            : undefined,
   }));
 
   const unreadN = unread.size;
@@ -2808,6 +3698,11 @@ export default function DoctorWorkspace({ initialData }: { initialData: DoctorBo
               <button type="button" onClick={() => go("doctors")} aria-current={view === "doctors" ? "page" : undefined} aria-label="Jadwal & Tim" className="cb-dock-btn cb-dock-mob lg:hidden">
                 <Calendar size={18} aria-hidden="true" />
               </button>
+              {data.user.canRecordMedicalNotes && (
+                <button type="button" onClick={() => go("records")} aria-current={view === "records" ? "page" : undefined} aria-label="Rekam Medis" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <FileText size={18} aria-hidden="true" />
+                </button>
+              )}
 
               <span className="mx-0.5 my-2.5 w-px bg-white/15 sm:mx-1 lg:hidden" aria-hidden="true" />
 
@@ -2980,16 +3875,34 @@ export default function DoctorWorkspace({ initialData }: { initialData: DoctorBo
                 {view === "doctors" && (
                   <DoctorsView
                     doctors={data.doctors}
+                    practiceSchedules={data.practiceSchedules ?? []}
+                    clinicRoomName={data.clinicRoomName ?? "Ruang Pemeriksaan Klinik"}
                     products={data.products}
                     currentUserId={data.user.id}
                     canEditAllSchedules={data.user.canEditAllSchedules}
                     schedulesBaseUrl={data.urls.schedulesBase}
+                    practiceSchedulesBaseUrl={data.urls.practiceSchedulesBase}
                     onEditDoctor={setEditingDoctor}
+                    onOpenSlotModal={(slot) => {
+                      setEditingSlot(slot);
+                      setSlotModalOpen(true);
+                    }}
                     onUpdated={(nextDash, msg) => {
                       setData(nextDash);
                       toast(msg);
                     }}
                     toast={toast}
+                  />
+                )}
+                {view === "records" && (
+                  <RecordsView
+                    records={data.medicalRecords ?? []}
+                    reservations={data.reservations ?? []}
+                    canRecordMedicalNotes={data.user.canRecordMedicalNotes}
+                    onNewRecord={(prefill) => {
+                      setRecordPrefill(prefill ?? null);
+                      setRecordModalOpen(true);
+                    }}
                   />
                 )}
                 {view === "settings" && (
@@ -3065,6 +3978,45 @@ export default function DoctorWorkspace({ initialData }: { initialData: DoctorBo
           }}
           toast={toast}
         />
+
+        <PracticeScheduleSlotSheet
+          open={slotModalOpen}
+          slot={editingSlot}
+          doctors={data.doctors}
+          clinicRoomName={data.clinicRoomName ?? "Ruang Pemeriksaan Klinik"}
+          currentUserId={data.user.id}
+          canEditAllSchedules={data.user.canEditAllSchedules}
+          storeUrl={data.urls.practiceSchedulesStore}
+          baseUrl={data.urls.practiceSchedulesBase}
+          onClose={() => {
+            setSlotModalOpen(false);
+            setEditingSlot(null);
+          }}
+          onSaved={(nextDash, msg) => {
+            setData(nextDash);
+            toast(msg);
+          }}
+          toast={toast}
+        />
+
+        {data.user.canRecordMedicalNotes && (
+          <MedicalRecordFormSheet
+            open={recordModalOpen}
+            prefill={recordPrefill}
+            pets={data.pets ?? []}
+            reservations={data.reservations ?? []}
+            storeUrl={data.urls.medicalRecordsStore}
+            onClose={() => {
+              setRecordModalOpen(false);
+              setRecordPrefill(null);
+            }}
+            onSaved={(nextDash, msg) => {
+              setData(nextDash);
+              toast(msg);
+            }}
+            toast={toast}
+          />
+        )}
 
         {/* Toasts */}
         <div className="pointer-events-none fixed inset-x-3 bottom-[92px] z-[90] grid justify-items-center gap-2 lg:bottom-[18px]" role="status" aria-live="polite">

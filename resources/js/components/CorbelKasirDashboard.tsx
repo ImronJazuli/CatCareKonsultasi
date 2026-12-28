@@ -1461,7 +1461,7 @@ function RevenueChart({
     <>
       <header className="mb-3.5 flex min-h-8 flex-wrap items-center gap-x-2.5 gap-y-1">
         <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-          Omzet Bulanan <InfoDot text="Total penjualan POS Cat Care per bulan berdasarkan transaksi tercatat." />
+          Omzet Bulanan <InfoDot text="Total penjualan POS BCR Petcare per bulan berdasarkan transaksi tercatat." />
         </h2>
         <span className="cb-faint text-[12.5px] max-sm:order-3 max-sm:w-full">
           {money(total)} {year === "cur" ? "tahun berjalan" : `di ${currentYear - 1}`}

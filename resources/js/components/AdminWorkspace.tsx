@@ -28,13 +28,18 @@ import {
   ArrowRight,
   ArrowUp,
   Bell,
+  Calendar,
+  CalendarCheck,
+  Camera,
   Check,
   Clock,
   CreditCard,
+  FileText,
   Home,
   Info,
   LayoutGrid,
   LogOut,
+  Mail,
   MessageSquare,
   Minus,
   Moon,
@@ -42,10 +47,13 @@ import {
   Pencil,
   Plus,
   Printer,
+  QrCode,
   RefreshCw,
+  ScanLine,
   Search,
   Settings,
   ShoppingCart,
+  Sparkles,
   Stethoscope,
   Store,
   Sun,
@@ -55,15 +63,137 @@ import {
   UserPlus,
   Users,
   UserX,
+  Wallet,
   X,
   type LucideIcon,
 } from "lucide-react";
 
 export type CorbelPalette = "catcare" | "pastel" | "mono" | "ocean" | "sage";
 export type CorbelTheme = "light" | "dark";
-export type UserRole = "admin" | "dokter" | "customer" | "kasir";
-export type TabId = "dashboard" | "pos" | "products" | "orders" | "users";
+export type UserRole = "admin" | "dokter" | "customer";
+export type TabId = "dashboard" | "pos" | "products" | "orders" | "schedules" | "reservations" | "payments" | "references" | "reports" | "users";
 export type View = TabId | "settings";
+
+export interface WorkspaceNotificationLog {
+  id: number;
+  userId: number | null;
+  recipientName: string;
+  recipientEmail: string;
+  channel: string;
+  eventType: string;
+  subject: string;
+  status: string;
+  errorMessage: string | null;
+  sentAtLabel: string;
+}
+
+export interface WorkspaceReportSummary {
+  reservationsTotal: number;
+  reservationsConfirmed: number;
+  reservationsCheckedIn: number;
+  reservationsCompleted: number;
+  reservationsCancelled: number;
+  dpRevenueTotal: number;
+  finalRevenueTotal: number;
+  pendingRevenueTotal: number;
+  stockInTotal: number;
+  stockOutTotal: number;
+  emailSentTotal: number;
+  emailFailedTotal: number;
+}
+
+export interface WorkspaceReservation {
+  id: number;
+  reservationCode: string;
+  customerId: number;
+  customerName: string;
+  customerEmail: string;
+  petId: number;
+  petName: string;
+  petSpecies: string;
+  petAvatarUrl?: string;
+  petAvatarSource?: string;
+  doctorId: number | null;
+  doctorName: string;
+  roomName: string;
+  scheduleId: number | null;
+  scheduledAt: string | null;
+  scheduledAtLabel: string;
+  complaintSummary: string | null;
+  status: string;
+  statusLabel: string;
+  dpAmount: number;
+  totalFee: number;
+  paidTotal: number;
+  remainingBalance: number;
+  hasPaidDp: boolean;
+  hasPaidPelunasan: boolean;
+  qrToken: string | null;
+  qrIssuedAtLabel: string | null;
+  dpPaidAtLabel: string | null;
+  attendedAtLabel: string | null;
+  completedAtLabel: string | null;
+  statusUpdatedAtLabel: string | null;
+}
+
+export interface WorkspacePayment {
+  id: number;
+  paymentCode: string;
+  reservationId: number;
+  reservationCode: string;
+  customerName: string;
+  type: "dp" | "pelunasan" | string;
+  typeLabel: string;
+  amount: number;
+  paymentChannel: string | null;
+  midtransOrderId: string | null;
+  status: string;
+  statusLabel: string;
+  paidAtLabel: string | null;
+  verifiedByName: string | null;
+  verifiedAtLabel: string | null;
+  verificationNote: string | null;
+  statusUpdatedAtLabel: string | null;
+  createdAtLabel: string;
+}
+
+export interface WorkspaceChatbotReference {
+  id: number;
+  title: string;
+  category: string;
+  petType: string;
+  keywords: string | null;
+  content: string;
+  urgencyHint: string | null;
+  isActive: boolean;
+  updatedByName: string;
+  updatedAtLabel: string;
+}
+
+export interface WorkspaceDoctorOption {
+  id: number;
+  name: string;
+  email: string;
+  specialization: string;
+  isAvailable: boolean;
+  roomName: string;
+  hue: number;
+}
+
+export interface WorkspacePracticeSchedule {
+  id: number;
+  doctorId: number;
+  doctorName: string;
+  dayOfWeek: number;
+  dayLabel: string;
+  startTime: string;
+  endTime: string;
+  timeRangeLabel: string;
+  roomName: string;
+  quota: number;
+  isActive: boolean;
+  notes: string | null;
+}
 
 export interface WorkspaceManagedUser {
   id: number;
@@ -81,12 +211,31 @@ export interface WorkspaceManagedUser {
 
 export interface WorkspaceProduct {
   id: number;
+  sku?: string | null;
   name: string;
   category: string;
   price: number;
   stock: number;
   description: string | null;
+  isActive?: boolean;
   hue: number;
+}
+
+export interface WorkspaceStockMovement {
+  id: number;
+  productId: number;
+  productName: string;
+  productSku: string | null;
+  actorName: string;
+  type: "in" | "out" | "adjustment" | string;
+  typeLabel: string;
+  quantity: number;
+  stockBefore: number;
+  stockAfter: number;
+  referenceType: string | null;
+  referenceId: number | null;
+  notes: string | null;
+  createdAtLabel: string;
 }
 
 export interface OrderLine {
@@ -146,6 +295,11 @@ export interface WorkspaceAnalytics {
   activeUsersCount?: number;
   doctorsCount?: number;
   customersCount?: number;
+  activeSchedulesCount?: number;
+  activeReferencesCount?: number;
+  pendingDpCount?: number;
+  confirmedReservationsCount?: number;
+  pendingPaymentsCount?: number;
   monthlyRevenue: { cur: number[]; prev: number[] };
   heatmap: number[][];
   paymentBreakdown: { label: string; value: number }[];
@@ -155,6 +309,7 @@ export interface WorkspaceAnalytics {
 export interface AdminBootstrapData {
   storeName: string;
   posEnabled?: boolean;
+  clinicRoomName?: string;
   dpAmount?: number;
   initialTab?: View;
   initialOrderId?: number | null;
@@ -181,6 +336,14 @@ export interface AdminBootstrapData {
     productsBase: string | null;
     usersStore?: string | null;
     usersBase?: string | null;
+    practiceSchedulesStore?: string | null;
+    practiceSchedulesBase?: string | null;
+    chatbotReferencesStore?: string | null;
+    chatbotReferencesBase?: string | null;
+    reservationsBase?: string | null;
+    reservationsScanQr?: string | null;
+    paymentsBase?: string | null;
+    reportsExportBase?: string | null;
     tabUrls: Partial<Record<TabId, string | null>>;
   };
   categories: string[];
@@ -189,6 +352,15 @@ export interface AdminBootstrapData {
   products: WorkspaceProduct[];
   orders: WorkspaceOrder[];
   managedUsers?: WorkspaceManagedUser[];
+  doctors?: WorkspaceDoctorOption[];
+  practiceSchedules?: WorkspacePracticeSchedule[];
+  stockMovements?: WorkspaceStockMovement[];
+  chatbotReferences?: WorkspaceChatbotReference[];
+  chatbotReferenceCategories?: string[];
+  reservations?: WorkspaceReservation[];
+  payments?: WorkspacePayment[];
+  notificationLogs?: WorkspaceNotificationLog[];
+  reportSummary?: WorkspaceReportSummary;
   notices: WorkspaceNotice[];
   analytics: WorkspaceAnalytics;
 }
@@ -242,7 +414,7 @@ const LOW_STOCK_LIMIT = 5;
 const fillY = (v: number, max: number) => (1 - Math.min(1, max > 0 ? v / max : 0)) * 100;
 
 /* =========================================================================
-   Styles: Cat Care Primary Purple + Corbel Palettes (Light & Dark)
+   Styles: BCR Petcare Primary Purple + Corbel Palettes (Light & Dark)
    ========================================================================= */
 const STYLE = `
 .cb{
@@ -1565,7 +1737,7 @@ function RevenueChart({
     <>
       <header className="mb-3.5 flex min-h-8 flex-wrap items-center gap-x-2.5 gap-y-1">
         <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-          Omzet Bulanan <InfoDot text="Total penjualan POS Cat Care per bulan berdasarkan transaksi tercatat." />
+          Omzet Bulanan <InfoDot text="Total penjualan POS BCR Petcare per bulan berdasarkan transaksi tercatat." />
         </h2>
         <span className="cb-faint text-[12.5px] max-sm:order-3 max-sm:w-full">
           {money(total)} {year === "cur" ? "tahun berjalan" : `di ${currentYear - 1}`}
@@ -2332,20 +2504,24 @@ function OrdersView({
    ========================================================================= */
 function ProductsView({
   products,
+  stockMovements,
   categories,
   canManageProducts,
   posEnabled,
   onAddProduct,
   onEditProduct,
+  onAdjustStock,
   onDeleteProduct,
   onPickForPos,
 }: {
   products: WorkspaceProduct[];
+  stockMovements: WorkspaceStockMovement[];
   categories: string[];
   canManageProducts: boolean;
   posEnabled: boolean;
   onAddProduct: () => void;
   onEditProduct: (p: WorkspaceProduct) => void;
+  onAdjustStock: (p: WorkspaceProduct) => void;
   onDeleteProduct: (p: WorkspaceProduct) => void;
   onPickForPos: (productId: number) => void;
 }) {
@@ -2443,8 +2619,15 @@ function ProductsView({
                     {initialsOf(p.name)}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <span className="cb-faint text-[11px] font-semibold">{p.category}</span>
+                    <span className="cb-faint text-[11px] font-semibold">
+                      {p.category}{p.sku ? ` · ${p.sku}` : ""}
+                    </span>
                     <h3 className="text-[14.5px] font-semibold leading-snug">{p.name}</h3>
+                    {p.isActive === false && (
+                      <span className="mt-1 inline-block rounded-full bg-[var(--cb-warn-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--cb-warn)]">
+                        Nonaktif di Katalog Customer
+                      </span>
+                    )}
                   </div>
                   <span
                     className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
@@ -2462,6 +2645,15 @@ function ProductsView({
                   <div className="flex items-center gap-1.5">
                     {canManageProducts && (
                       <>
+                        <button
+                          type="button"
+                          onClick={() => onAdjustStock(p)}
+                          aria-label={`Sesuaikan stok ${p.name}`}
+                          className="cb-btn cb-btn-sm"
+                        >
+                          <Plus size={13} aria-hidden="true" />
+                          Stok
+                        </button>
                         <button
                           type="button"
                           onClick={() => onEditProduct(p)}
@@ -2498,6 +2690,58 @@ function ProductsView({
           })}
         </div>
       )}
+
+      <section className="cb-pane overflow-hidden" aria-label="Riwayat pergerakan stok">
+        <div className="border-b border-[var(--cb-line)] px-5 py-3.5">
+          <h2 className="text-[15px] font-bold">Riwayat Pergerakan Stok (Audit)</h2>
+          <p className="cb-faint text-xs">Mencatat seluruh stok masuk, koreksi admin, dan pengurangan transaksi kasir.</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-[var(--cb-line)] text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
+                <th className="py-3 pl-5 pr-3">Produk</th>
+                <th className="px-3 py-3">Tipe</th>
+                <th className="px-3 py-3">Perubahan</th>
+                <th className="px-3 py-3 max-md:hidden">Catatan</th>
+                <th className="py-3 pl-3 pr-5 text-right max-sm:hidden">Waktu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stockMovements.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="cb-faint px-5 py-8 text-center text-xs">Belum ada pergerakan stok tercatat.</td>
+                </tr>
+              ) : (
+                stockMovements.slice(0, 20).map((m) => (
+                  <tr key={m.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                    <td className="py-2.5 pl-5 pr-3">
+                      <div className="font-semibold">{m.productName}</div>
+                      <small className="cb-faint text-[11px]">{m.actorName}</small>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{
+                          background: m.type === "in" ? "var(--cb-up-soft)" : m.type === "out" ? "var(--cb-down-soft)" : "var(--cb-primary-soft)",
+                          color: m.type === "in" ? "var(--cb-up)" : m.type === "out" ? "var(--cb-down)" : "var(--cb-primary-ink)",
+                        }}
+                      >
+                        {m.typeLabel}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2.5 tabular-nums font-semibold">
+                      {m.stockBefore} &rarr; {m.stockAfter} ({m.type === "out" ? "-" : "+"}{m.quantity})
+                    </td>
+                    <td className="px-3 py-2.5 text-xs cb-muted max-md:hidden">{m.notes ?? m.referenceType ?? "-"}</td>
+                    <td className="py-2.5 pl-3 pr-5 text-right text-xs cb-faint max-sm:hidden">{m.createdAtLabel}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
@@ -2688,11 +2932,13 @@ function ProductFormSheet({
   onSaved: (dashboard: AdminBootstrapData, message: string) => void;
   toast: (t: string) => void;
 }) {
+  const [sku, setSku] = useState("");
   const [name, setName] = useState("");
   const [category, setCategory] = useState(categories[0] ?? "");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("10");
   const [description, setDescription] = useState("");
+  const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -2700,17 +2946,21 @@ function ProductFormSheet({
     if (!open) return;
     setErrorMsg(null);
     if (mode === "edit" && product) {
+      setSku(product.sku ?? "");
       setName(product.name);
       setCategory(product.category);
       setPrice(String(product.price));
       setStock(String(product.stock));
       setDescription(product.description ?? "");
+      setIsActive(product.isActive !== false);
     } else {
+      setSku("");
       setName("");
       setCategory(categories[0] ?? "");
       setPrice("");
       setStock("10");
       setDescription("");
+      setIsActive(true);
     }
   }, [open, mode, product, categories]);
 
@@ -2731,11 +2981,13 @@ function ProductFormSheet({
           "X-CSRF-TOKEN": getCsrfToken(),
         },
         body: JSON.stringify({
+          sku: sku.trim() || null,
           name: name.trim(),
           category,
           price: Math.max(0, parseInt(price || "0", 10) || 0),
           stock: Math.max(0, parseInt(stock || "0", 10) || 0),
           description: description.trim() || null,
+          is_active: isActive,
         }),
       });
       const body = await res.json();
@@ -2782,6 +3034,19 @@ function ProductFormSheet({
         )}
 
         <label className="grid gap-1.5">
+          <span className="cb-muted text-xs font-semibold">SKU Produk (Opsional)</span>
+          <input
+            id="product-form-sku"
+            name="sku"
+            className="cb-input font-mono text-xs"
+            placeholder="Otomatis jika dikosongkan"
+            value={sku}
+            onChange={(e) => setSku(e.target.value)}
+            maxLength={50}
+          />
+        </label>
+
+        <label className="grid gap-1.5">
           <span className="cb-muted text-xs font-semibold">Nama Produk</span>
           <input
             id="product-form-name"
@@ -2803,6 +3068,9 @@ function ProductFormSheet({
                 {c}
               </option>
             ))}
+            {category && !categories.includes(category) && (
+              <option value={category}>{category}</option>
+            )}
           </select>
         </label>
 
@@ -2839,6 +3107,11 @@ function ProductFormSheet({
           </label>
         </div>
 
+        <label className="flex items-center gap-2.5 text-xs font-semibold">
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
+          Tampilkan pada katalog Customer (aktif)
+        </label>
+
         <label className="grid gap-1.5">
           <span className="cb-muted text-xs font-semibold">Deskripsi Singkat (Opsional)</span>
           <textarea
@@ -2853,6 +3126,113 @@ function ProductFormSheet({
           />
         </label>
       </form>
+    </Sheet>
+  );
+}
+
+function StockAdjustSheet({
+  product,
+  baseUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  product: WorkspaceProduct | null;
+  baseUrl: string | null;
+  onClose: () => void;
+  onSaved: (dashboard: AdminBootstrapData, message: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [type, setType] = useState<"in" | "out" | "adjustment">("in");
+  const [quantity, setQuantity] = useState("5");
+  const [notes, setNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!product) return;
+    setType("in");
+    setQuantity("5");
+    setNotes("");
+    setErr(null);
+  }, [product]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!product || !baseUrl) return;
+    setErr(null);
+    setSaving(true);
+    try {
+      const res = await fetch(`${baseUrl}/${product.id}/stock`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-CSRF-TOKEN": getCsrfToken(),
+        },
+        body: JSON.stringify({
+          type,
+          quantity: Math.max(0, parseInt(quantity || "0", 10) || 0),
+          notes: notes.trim() || null,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal menyesuaikan stok."));
+      }
+      onSaved(body.dashboard as AdminBootstrapData, String(body.message || "Stok berhasil diperbarui."));
+      onClose();
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal menyesuaikan stok.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={!!product}
+      onClose={onClose}
+      title={product ? `Penyesuaian Stok · ${product.name}` : "Penyesuaian Stok"}
+      footer={
+        product && (
+          <>
+            <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+            <button type="submit" form="stock-adjust-form" className="cb-btn cb-btn-primary" disabled={saving}>
+              {saving ? "Menyimpan..." : "Simpan Mutasi Stok"}
+            </button>
+          </>
+        )
+      }
+    >
+      {product && (
+        <form id="stock-adjust-form" onSubmit={submit} className="grid gap-3.5">
+          {err && <div role="alert" className="rounded-2xl px-3.5 py-2.5 text-xs font-semibold" style={{ background: "var(--cb-down-soft)", color: "var(--cb-down)" }}>{err}</div>}
+          <div className="cb-well rounded-2xl px-3.5 py-2.5 text-xs">
+            <span className="cb-faint block">Stok saat ini</span>
+            <strong className="text-base tabular-nums">{product.stock} unit</strong>
+          </div>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jenis Mutasi</span>
+            <select className="cb-input" value={type} onChange={(e) => setType(e.target.value as "in" | "out" | "adjustment")}>
+              <option value="in">Stok Masuk (+ tambah unit)</option>
+              <option value="out">Stok Keluar (- kurangi unit)</option>
+              <option value="adjustment">Opname / Set Stok Akhir</option>
+            </select>
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">{type === "adjustment" ? "Jumlah Stok Akhir" : "Jumlah Unit"}</span>
+            <input type="number" min={type === "adjustment" ? 0 : 1} className="cb-input" value={quantity} onChange={(e) => setQuantity(e.target.value)} required />
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Catatan Mutasi</span>
+            <input type="text" maxLength={255} placeholder="Contoh: Restok dari distributor / koreksi opname" className="cb-input" value={notes} onChange={(e) => setNotes(e.target.value)} />
+          </label>
+        </form>
+      )}
     </Sheet>
   );
 }
@@ -2928,10 +3308,1407 @@ function DeleteProductSheet({
             </div>
           </div>
           <p className="cb-muted text-[13.5px] leading-relaxed">
-            Produk ini akan dihapus dari katalog kasir dan daftar gerai Cat Care. Riwayat transaksi penjualan lama yang sudah tercatat tetap aman.
+            Produk ini akan dihapus dari katalog kasir dan daftar gerai BCR Petcare. Riwayat transaksi penjualan lama yang sudah tercatat tetap aman.
           </p>
         </div>
       )}
+    </Sheet>
+  );
+}
+
+/* =========================================================================
+   Practice Schedules View & Sheet (Admin · 1 Ruang Klinik)
+   ========================================================================= */
+function AdminSchedulesView({
+  schedules,
+  doctors,
+  clinicRoomName,
+  baseUrl,
+  onAddSlot,
+  onEditSlot,
+  onUpdated,
+  toast,
+}: {
+  schedules: WorkspacePracticeSchedule[];
+  doctors: WorkspaceDoctorOption[];
+  clinicRoomName: string;
+  baseUrl: string | null;
+  onAddSlot: () => void;
+  onEditSlot: (s: WorkspacePracticeSchedule) => void;
+  onUpdated: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [doctorFilter, setDoctorFilter] = useState<number>(0);
+  const [dayFilter, setDayFilter] = useState<number>(0);
+  const [busyId, setBusyId] = useState<number | null>(null);
+
+  const shown = useMemo(() => {
+    return schedules.filter((s) => {
+      if (doctorFilter !== 0 && s.doctorId !== doctorFilter) return false;
+      if (dayFilter !== 0 && s.dayOfWeek !== dayFilter) return false;
+      return true;
+    });
+  }, [schedules, doctorFilter, dayFilter]);
+
+  const toggleSlot = async (slot: WorkspacePracticeSchedule) => {
+    if (!baseUrl) return;
+    setBusyId(slot.id);
+    try {
+      const res = await fetch(`${baseUrl}/${slot.id}?workspace=admin`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({ is_active: !slot.isActive, workspace: "admin" }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal memperbarui status slot."));
+      }
+      onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Status slot diperbarui."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal memperbarui status slot.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const deleteSlot = async (slot: WorkspacePracticeSchedule) => {
+    if (!baseUrl) return;
+    setBusyId(slot.id);
+    try {
+      const res = await fetch(`${baseUrl}/${slot.id}?workspace=admin`, {
+        method: "DELETE",
+        headers: { Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal menghapus slot."));
+      onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Slot jadwal dihapus."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal menghapus slot.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div className="grid gap-4 pb-2">
+      <div className="cb-pane flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-[var(--cb-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--cb-primary-ink)]">
+              1 Ruang Pemeriksaan · {clinicRoomName}
+            </span>
+          </div>
+          <p className="cb-faint text-xs">
+            Jadwal dokter berbagi 1 ruangan klinik secara bergantian. Slot aktif tidak dapat bertabrakan di hari &amp; jam yang sama.
+          </p>
+        </div>
+        <button type="button" onClick={onAddSlot} className="cb-btn cb-btn-primary">
+          <Plus size={16} aria-hidden="true" />
+          Tambah Slot Jadwal
+        </button>
+      </div>
+
+      <div className="cb-pane overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--cb-line)] p-4 sm:px-5">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { d: 0, label: "Semua Hari" },
+              { d: 1, label: "Sen" },
+              { d: 2, label: "Sel" },
+              { d: 3, label: "Rab" },
+              { d: 4, label: "Kam" },
+              { d: 5, label: "Jum" },
+              { d: 6, label: "Sab" },
+              { d: 7, label: "Min" },
+            ].map((item) => (
+              <button
+                key={item.d}
+                type="button"
+                onClick={() => setDayFilter(item.d)}
+                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  dayFilter === item.d ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]" : "cb-well hover:bg-[var(--cb-glass-3)]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <select
+            aria-label="Filter dokter praktik"
+            value={doctorFilter}
+            onChange={(e) => setDoctorFilter(Number(e.target.value))}
+            className="cb-input w-full sm:w-64"
+          >
+            <option value={0}>Semua Dokter ({doctors.length})</option>
+            {doctors.map((d) => (
+              <option key={d.id} value={d.id}>{d.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[13.5px]">
+            <thead>
+              <tr className="border-b border-[var(--cb-line)] text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--cb-muted)]">
+                <th className="py-3.5 pl-5 pr-3">Dokter Hewan</th>
+                <th className="px-3.5 py-3.5">Hari &amp; Jam</th>
+                <th className="px-3.5 py-3.5 max-md:hidden">Ruang &amp; Kuota</th>
+                <th className="px-3.5 py-3.5">Status</th>
+                <th className="py-3.5 pl-3.5 pr-5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="cb-faint px-5 py-10 text-center text-sm">
+                    Belum ada slot jadwal pada filter ini.
+                  </td>
+                </tr>
+              ) : (
+                shown.map((slot) => (
+                  <tr key={slot.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                    <td className="py-3 pl-5 pr-3 font-semibold">
+                      <div>{slot.doctorName}</div>
+                      {slot.notes && <small className="cb-faint block text-[11px] font-normal">{slot.notes}</small>}
+                    </td>
+                    <td className="px-3.5 py-3">
+                      <div className="font-semibold">{slot.dayLabel}</div>
+                      <small className="cb-faint tabular-nums">{slot.timeRangeLabel}</small>
+                    </td>
+                    <td className="px-3.5 py-3 text-xs max-md:hidden">
+                      <div className="font-medium">{slot.roomName}</div>
+                      <small className="cb-faint tabular-nums">Kuota {slot.quota} pasien</small>
+                    </td>
+                    <td className="px-3.5 py-3">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{
+                          background: slot.isActive ? "var(--cb-up-soft)" : "var(--cb-warn-soft)",
+                          color: slot.isActive ? "var(--cb-up)" : "var(--cb-warn)",
+                        }}
+                      >
+                        {slot.isActive ? "Aktif" : "Nonaktif"}
+                      </span>
+                    </td>
+                    <td className="py-3 pl-3.5 pr-5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button type="button" disabled={busyId === slot.id} onClick={() => toggleSlot(slot)} className="cb-btn cb-btn-sm">
+                          {slot.isActive ? "Nonaktifkan" : "Aktifkan"}
+                        </button>
+                        <button type="button" disabled={busyId === slot.id} onClick={() => onEditSlot(slot)} className="cb-btn cb-btn-sm">
+                          <Pencil size={13} aria-hidden="true" />
+                          Ubah
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId === slot.id}
+                          onClick={() => deleteSlot(slot)}
+                          aria-label={`Hapus slot ${slot.dayLabel} ${slot.timeRangeLabel}`}
+                          className="cb-btn cb-btn-sm cb-btn-danger"
+                        >
+                          <Trash2 size={13} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AdminScheduleFormSheet({
+  open,
+  slot,
+  doctors,
+  clinicRoomName,
+  storeUrl,
+  baseUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  open: boolean;
+  slot: WorkspacePracticeSchedule | null;
+  doctors: WorkspaceDoctorOption[];
+  clinicRoomName: string;
+  storeUrl: string | null;
+  baseUrl: string | null;
+  onClose: () => void;
+  onSaved: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [doctorId, setDoctorId] = useState<number>(doctors[0]?.id ?? 0);
+  const [dayOfWeek, setDayOfWeek] = useState<number>(1);
+  const [startTime, setStartTime] = useState("08:00");
+  const [endTime, setEndTime] = useState("13:00");
+  const [quota, setQuota] = useState(8);
+  const [isActive, setIsActive] = useState(true);
+  const [notes, setNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setErr(null);
+    if (slot) {
+      setDoctorId(slot.doctorId);
+      setDayOfWeek(slot.dayOfWeek);
+      setStartTime(slot.startTime);
+      setEndTime(slot.endTime);
+      setQuota(slot.quota);
+      setIsActive(slot.isActive);
+      setNotes(slot.notes ?? "");
+    } else {
+      setDoctorId(doctors[0]?.id ?? 0);
+      setDayOfWeek(1);
+      setStartTime("08:00");
+      setEndTime("13:00");
+      setQuota(8);
+      setIsActive(true);
+      setNotes("");
+    }
+  }, [open, slot, doctors]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const url = slot ? (baseUrl ? `${baseUrl}/${slot.id}` : null) : storeUrl;
+    if (!url) return;
+    setErr(null);
+    setSaving(true);
+    try {
+      const res = await fetch(url, {
+        method: slot ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          workspace: "admin",
+          doctor_id: doctorId,
+          day_of_week: dayOfWeek,
+          start_time: startTime,
+          end_time: endTime,
+          quota,
+          is_active: isActive,
+          notes: notes.trim() || null,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal menyimpan slot jadwal."));
+      }
+      onSaved(body.dashboard as AdminBootstrapData, String(body.message || "Slot jadwal berhasil disimpan."));
+      onClose();
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal menyimpan slot jadwal.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={slot ? `Ubah Slot · ${slot.doctorName}` : "Tambah Slot Jadwal Praktik"}
+      footer={
+        <>
+          <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+          <button type="submit" form="admin-schedule-slot-form" className="cb-btn cb-btn-primary" disabled={saving || !doctorId}>
+            {saving ? "Menyimpan..." : "Simpan Slot"}
+          </button>
+        </>
+      }
+    >
+      <form id="admin-schedule-slot-form" onSubmit={submit} className="grid gap-3.5">
+        {err && (
+          <div role="alert" className="rounded-2xl px-3.5 py-2.5 text-xs font-semibold" style={{ background: "var(--cb-down-soft)", color: "var(--cb-down)" }}>
+            {err}
+          </div>
+        )}
+
+        <div className="cb-well rounded-2xl px-3.5 py-2.5 text-xs">
+          <span className="cb-faint block">Ruang Klinik</span>
+          <strong className="text-[var(--cb-primary-ink)]">{clinicRoomName} (1 Ruang Klinik)</strong>
+        </div>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Dokter Hewan</span>
+          <select className="cb-input" value={doctorId} onChange={(e) => setDoctorId(Number(e.target.value))} required>
+            {doctors.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+          </select>
+        </label>
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Hari</span>
+            <select className="cb-input" value={dayOfWeek} onChange={(e) => setDayOfWeek(Number(e.target.value))}>
+              <option value={1}>Senin</option>
+              <option value={2}>Selasa</option>
+              <option value={3}>Rabu</option>
+              <option value={4}>Kamis</option>
+              <option value={5}>Jumat</option>
+              <option value={6}>Sabtu</option>
+              <option value={7}>Minggu</option>
+            </select>
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Kuota Pasien</span>
+            <input type="number" min={1} max={50} className="cb-input" value={quota} onChange={(e) => setQuota(Number(e.target.value))} required />
+          </label>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jam Mulai</span>
+            <input type="time" className="cb-input" value={startTime} onChange={(e) => setStartTime(e.target.value)} required />
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jam Selesai</span>
+            <input type="time" className="cb-input" value={endTime} onChange={(e) => setEndTime(e.target.value)} required />
+          </label>
+        </div>
+
+        <label className="flex items-center gap-2.5 text-xs font-semibold">
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
+          Slot aktif &amp; divalidasi bebas bentrok
+        </label>
+
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Catatan Sesi (Opsional)</span>
+          <input type="text" maxLength={160} placeholder="Misal: Shift Pagi Umum" className="cb-input" value={notes} onChange={(e) => setNotes(e.target.value)} />
+        </label>
+      </form>
+    </Sheet>
+  );
+}
+
+/* =========================================================================
+   Reservations & QR Check-in Scanner View (Admin · KF-16, KF-18)
+   ========================================================================= */
+function AdminReservationsView({
+  reservations,
+  baseUrl,
+  scanQrUrl,
+  onUpdated,
+  toast,
+}: {
+  reservations: WorkspaceReservation[];
+  baseUrl: string | null;
+  scanQrUrl: string | null;
+  onUpdated: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [q, setQ] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [qrInput, setQrInput] = useState("");
+  const [scanning, setScanning] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraErr, setCameraErr] = useState<string | null>(null);
+  const [scanResult, setScanResult] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const shown = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return reservations.filter((r) => {
+      if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (query && !`${r.reservationCode} ${r.customerName} ${r.petName} ${r.doctorName} ${r.qrToken ?? ""}`.toLowerCase().includes(query)) {
+        return false;
+      }
+      return true;
+    });
+  }, [reservations, q, statusFilter]);
+
+  const submitQrToken = useCallback(
+    async (rawToken: string) => {
+      const token = rawToken.trim();
+      if (!token || !scanQrUrl) return;
+      setScanning(true);
+      setScanResult(null);
+      try {
+        const res = await fetch(scanQrUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+          body: JSON.stringify({ qr_token: token }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          throw new Error(String(body?.message || "Token QR gagal divalidasi."));
+        }
+        setQrInput("");
+        setScanResult({ ok: true, msg: String(body.message || "Check-in berhasil.") });
+        onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Check-in QR berhasil."));
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : "Gagal memindai QR Code.";
+        setScanResult({ ok: false, msg });
+        toast(msg);
+      } finally {
+        setScanning(false);
+      }
+    },
+    [scanQrUrl, onUpdated, toast],
+  );
+
+  useEffect(() => {
+    if (!cameraOpen) return;
+    let cancelled = false;
+    let stream: MediaStream | null = null;
+    let rafId = 0;
+
+    const startCamera = async () => {
+      setCameraErr(null);
+      const BarcodeCtor = (window as unknown as { BarcodeDetector?: new (opts?: { formats?: string[] }) => { detect: (src: ImageBitmapSource) => Promise<Array<{ rawValue?: string }>> } }).BarcodeDetector;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setCameraErr("Browser tidak mendukung akses kamera. Gunakan input token QR di bawah.");
+        return;
+      }
+      if (!BarcodeCtor) {
+        setCameraErr("Browser belum mendukung BarcodeDetector otomatis. Gunakan alat pemindai USB atau masukkan token QR manual.");
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        if (cancelled || !videoRef.current) return;
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+        const detector = new BarcodeCtor({ formats: ["qr_code"] });
+
+        const tick = async () => {
+          if (cancelled || !videoRef.current) return;
+          try {
+            const codes = await detector.detect(videoRef.current);
+            const found = codes[0]?.rawValue?.trim();
+            if (found) {
+              setCameraOpen(false);
+              setQrInput(found);
+              await submitQrToken(found);
+              return;
+            }
+          } catch {
+            /* frame skip */
+          }
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+      } catch {
+        setCameraErr("Izin kamera ditolak atau kamera tidak ditemukan.");
+      }
+    };
+
+    startCamera();
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      stream?.getTracks().forEach((t) => t.stop());
+    };
+  }, [cameraOpen, submitQrToken]);
+
+  const changeStatus = async (rsv: WorkspaceReservation, status: string) => {
+    if (!baseUrl) return;
+    setBusyId(rsv.id);
+    try {
+      const res = await fetch(`${baseUrl}/${rsv.id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({ status }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal memperbarui status reservasi."));
+      onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Status reservasi diperbarui."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal memperbarui status reservasi.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div className="grid gap-4 pb-2">
+      <section className="cb-pane grid gap-3.5 p-5" aria-label="Pemindai QR Code check-in klinik">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)]">
+              <QrCode size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-[16px] font-bold">Pemindai QR Code Check-In Klinik</h2>
+              <p className="cb-faint text-xs">Konfirmasi kehadiran pasien saat tiba (DP wajib lunas agar QR valid).</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCameraOpen((v) => !v)}
+            className="cb-btn cb-btn-sm"
+          >
+            <Camera size={14} aria-hidden="true" />
+            {cameraOpen ? "Tutup Kamera" : "Pindai via Kamera"}
+          </button>
+        </div>
+
+        {cameraOpen && (
+          <div className="cb-well grid gap-2 rounded-2xl p-3">
+            {cameraErr ? (
+              <p className="text-xs font-semibold" style={{ color: "var(--cb-warn)" }}>{cameraErr}</p>
+            ) : (
+              <video ref={videoRef} muted playsInline className="mx-auto max-h-56 w-full max-w-md rounded-xl bg-black object-cover" />
+            )}
+          </div>
+        )}
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submitQrToken(qrInput);
+          }}
+          className="flex flex-wrap gap-2.5"
+        >
+          <label className="relative flex-1 min-w-[220px]">
+            <span className="sr-only">Token QR reservasi</span>
+            <ScanLine size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              type="text"
+              value={qrInput}
+              onChange={(e) => setQrInput(e.target.value)}
+              placeholder="Tempel / scan token QR (contoh: CCQR-DEMO-MOCHI-01)..."
+              className="cb-input cb-input-pill cb-input-search font-mono text-xs"
+              required
+            />
+          </label>
+          <button type="submit" disabled={scanning || !qrInput.trim()} className="cb-btn cb-btn-primary">
+            {scanning ? "Memvalidasi..." : "Check-In Sekarang"}
+          </button>
+        </form>
+
+        {scanResult && (
+          <div
+            role="status"
+            className="rounded-2xl px-4 py-2.5 text-xs font-semibold"
+            style={{
+              background: scanResult.ok ? "var(--cb-up-soft)" : "var(--cb-down-soft)",
+              color: scanResult.ok ? "var(--cb-up)" : "var(--cb-down)",
+            }}
+          >
+            {scanResult.msg}
+          </div>
+        )}
+      </section>
+
+      <div className="cb-pane overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-[var(--cb-line)] p-4 sm:px-5">
+          <label className="relative min-w-[200px] flex-1 max-w-xs">
+            <span className="sr-only">Cari reservasi</span>
+            <Search size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input type="search" className="cb-input cb-input-pill cb-input-search" placeholder="Cari kode, hewan, pemilik..." value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+
+          <select aria-label="Filter status reservasi" className="cb-input cb-input-pill cb-input-auto" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <option value="all">Semua Status ({reservations.length})</option>
+            <option value="pending_dp">Menunggu DP</option>
+            <option value="confirmed">Terkonfirmasi</option>
+            <option value="checked_in">Hadir / Check-In</option>
+            <option value="completed">Selesai</option>
+            <option value="cancelled">Dibatalkan</option>
+          </select>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-[var(--cb-line)] text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
+                <th className="py-3.5 pl-5 pr-3">Kode &amp; Jadwal</th>
+                <th className="px-3 py-3.5">Pasien &amp; Pemilik</th>
+                <th className="px-3 py-3.5 max-md:hidden">Dokter &amp; QR</th>
+                <th className="px-3 py-3.5">Status</th>
+                <th className="py-3.5 pl-3 pr-5 text-right">Kontrol Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="cb-faint px-5 py-10 text-center text-sm">Belum ada reservasi pada filter ini.</td>
+                </tr>
+              ) : (
+                shown.map((r) => (
+                  <tr key={r.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                    <td className="py-3 pl-5 pr-3">
+                      <div className="font-bold text-[var(--cb-primary-ink)]">{r.reservationCode}</div>
+                      <small className="cb-faint tabular-nums">{r.scheduledAtLabel}</small>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="flex items-center gap-2.5">
+                        {r.petAvatarUrl && (
+                          <img
+                            src={r.petAvatarUrl}
+                            alt={r.petName}
+                            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--cb-line)]"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-semibold truncate">{r.petName} ({r.petSpecies})</div>
+                          <small className="cb-muted block truncate">{r.customerName}</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-3 py-3 text-xs max-md:hidden">
+                      <div className="font-medium">{r.doctorName}</div>
+                      <small className="cb-faint font-mono">{r.qrToken ? `QR: ${r.qrToken}` : "QR menunggu DP"}</small>
+                    </td>
+                    <td className="px-3 py-3">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{
+                          background: r.hasPaidDp ? "var(--cb-up-soft)" : "var(--cb-warn-soft)",
+                          color: r.hasPaidDp ? "var(--cb-up)" : "var(--cb-warn)",
+                        }}
+                      >
+                        {r.statusLabel}
+                      </span>
+                      {r.attendedAtLabel && <small className="cb-faint block text-[10px] mt-0.5">Hadir: {r.attendedAtLabel}</small>}
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        {r.qrToken && !r.attendedAtLabel && (
+                          <button type="button" disabled={scanning} onClick={() => submitQrToken(r.qrToken!)} className="cb-btn cb-btn-sm cb-btn-primary">
+                            Check-In
+                          </button>
+                        )}
+                        <select
+                          aria-label={`Ubah status ${r.reservationCode}`}
+                          disabled={busyId === r.id}
+                          value={r.status}
+                          onChange={(e) => changeStatus(r, e.target.value)}
+                          className="cb-input cb-input-auto py-1 text-xs"
+                        >
+                          <option value="pending_dp">Menunggu DP</option>
+                          <option value="confirmed">Terkonfirmasi</option>
+                          <option value="checked_in">Check-In</option>
+                          <option value="in_progress">Diperiksa</option>
+                          <option value="completed">Selesai</option>
+                          <option value="cancelled">Dibatalkan</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   Payments Verification View & Sheet (Admin · KF-17)
+   ========================================================================= */
+function AdminPaymentsView({
+  payments,
+  onOpenVerify,
+}: {
+  payments: WorkspacePayment[];
+  onOpenVerify: (p: WorkspacePayment) => void;
+}) {
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [q, setQ] = useState("");
+
+  const shown = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return payments.filter((p) => {
+      if (statusFilter !== "all" && p.status !== statusFilter) return false;
+      if (query && !`${p.paymentCode} ${p.reservationCode} ${p.customerName} ${p.midtransOrderId ?? ""}`.toLowerCase().includes(query)) {
+        return false;
+      }
+      return true;
+    });
+  }, [payments, statusFilter, q]);
+
+  return (
+    <div className="grid gap-4 pb-2">
+      <div className="cb-pane overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-[var(--cb-line)] p-4 sm:px-5">
+          <label className="relative min-w-[200px] flex-1 max-w-xs">
+            <span className="sr-only">Cari pembayaran</span>
+            <Search size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input type="search" className="cb-input cb-input-pill cb-input-search" placeholder="Cari kode bayar, reservasi, order ID..." value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <select aria-label="Filter status pembayaran" className="cb-input cb-input-pill cb-input-auto" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <option value="all">Semua Pembayaran ({payments.length})</option>
+            <option value="pending">Menunggu Pembayaran</option>
+            <option value="paid">Lunas</option>
+            <option value="failed">Gagal</option>
+            <option value="expired">Kedaluwarsa</option>
+          </select>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead>
+              <tr className="border-b border-[var(--cb-line)] text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
+                <th className="py-3.5 pl-5 pr-3">Kode Pembayaran</th>
+                <th className="px-3 py-3.5">Reservasi &amp; Customer</th>
+                <th className="px-3 py-3.5">Jenis &amp; Nominal</th>
+                <th className="px-3 py-3.5">Status</th>
+                <th className="py-3.5 pl-3 pr-5 text-right">Verifikasi Manual</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="cb-faint px-5 py-10 text-center text-sm">Belum ada tagihan pembayaran pada filter ini.</td>
+                </tr>
+              ) : (
+                shown.map((p) => (
+                  <tr key={p.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                    <td className="py-3 pl-5 pr-3">
+                      <div className="font-bold">{p.paymentCode}</div>
+                      <small className="cb-faint font-mono text-[11px]">{p.midtransOrderId ?? "-"}</small>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="font-semibold text-[var(--cb-primary-ink)]">{p.reservationCode}</div>
+                      <small className="cb-muted">{p.customerName}</small>
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="font-bold tabular-nums">{money(p.amount)}</div>
+                      <small className="cb-faint">{p.typeLabel} · {p.paymentChannel ?? "Midtrans Snap"}</small>
+                    </td>
+                    <td className="px-3 py-3">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{
+                          background: p.status === "paid" ? "var(--cb-up-soft)" : p.status === "pending" ? "var(--cb-warn-soft)" : "var(--cb-down-soft)",
+                          color: p.status === "paid" ? "var(--cb-up)" : p.status === "pending" ? "var(--cb-warn)" : "var(--cb-down)",
+                        }}
+                      >
+                        {p.statusLabel}
+                      </span>
+                      {p.verifiedByName && <small className="cb-faint block text-[10px] mt-0.5">Oleh: {p.verifiedByName}</small>}
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right">
+                      <button type="button" onClick={() => onOpenVerify(p)} className="cb-btn cb-btn-sm cb-btn-primary">
+                        Verifikasi Status
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AdminPaymentVerifySheet({
+  payment,
+  baseUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  payment: WorkspacePayment | null;
+  baseUrl: string | null;
+  onClose: () => void;
+  onSaved: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [status, setStatus] = useState("paid");
+  const [channel, setChannel] = useState("Transfer Bank / QRIS Manual");
+  const [note, setNote] = useState("Verifikasi manual oleh Admin karena webhook belum diterima.");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!payment) return;
+    setStatus(payment.status === "paid" ? "paid" : "paid");
+    setChannel(payment.paymentChannel ?? "Transfer Bank / QRIS Manual");
+    setNote(payment.verificationNote ?? "Verifikasi manual oleh Admin.");
+  }, [payment]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!payment || !baseUrl) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`${baseUrl}/${payment.id}/verify`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          status,
+          payment_channel: channel.trim() || null,
+          verification_note: note.trim() || null,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal memverifikasi pembayaran."));
+      onSaved(body.dashboard as AdminBootstrapData, String(body.message || "Pembayaran diperbarui."));
+      onClose();
+    } catch (e2) {
+      toast(e2 instanceof Error ? e2.message : "Gagal memverifikasi pembayaran.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={!!payment}
+      onClose={onClose}
+      title={payment ? `Verifikasi · ${payment.paymentCode}` : "Verifikasi Pembayaran"}
+      footer={
+        payment && (
+          <>
+            <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+            <button type="submit" form="admin-payment-verify-form" className="cb-btn cb-btn-primary" disabled={saving}>
+              {saving ? "Memproses..." : "Simpan Status Pembayaran"}
+            </button>
+          </>
+        )
+      }
+    >
+      {payment && (
+        <form id="admin-payment-verify-form" onSubmit={submit} className="grid gap-3.5">
+          <div className="cb-well rounded-2xl p-3.5 text-xs space-y-1">
+            <div className="flex justify-between">
+              <span className="cb-faint">Reservasi</span>
+              <b>{payment.reservationCode}</b>
+            </div>
+            <div className="flex justify-between">
+              <span className="cb-faint">Customer</span>
+              <b>{payment.customerName}</b>
+            </div>
+            <div className="flex justify-between">
+              <span className="cb-faint">Tagihan ({payment.typeLabel})</span>
+              <b className="text-[var(--cb-primary-ink)]">{money(payment.amount)}</b>
+            </div>
+          </div>
+
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Status Pembayaran</span>
+            <select className="cb-input" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="paid">Lunas (Terbitkan QR jika DP)</option>
+              <option value="failed">Gagal</option>
+              <option value="expired">Kedaluwarsa</option>
+              <option value="cancelled">Dibatalkan</option>
+            </select>
+          </label>
+
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Kanal Pembayaran</span>
+            <input className="cb-input" maxLength={40} value={channel} onChange={(e) => setChannel(e.target.value)} />
+          </label>
+
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Catatan Verifikasi Admin</span>
+            <input className="cb-input" maxLength={255} value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
+        </form>
+      )}
+    </Sheet>
+  );
+}
+
+/* =========================================================================
+   Unified Operational Reports & Email Notification Logs View (Admin · KF-21)
+   ========================================================================= */
+function AdminReportsView({
+  summary,
+  reservations,
+  payments,
+  stockMovements,
+  notificationLogs,
+  exportBaseUrl,
+}: {
+  summary: WorkspaceReportSummary;
+  reservations: WorkspaceReservation[];
+  payments: WorkspacePayment[];
+  stockMovements: WorkspaceStockMovement[];
+  notificationLogs: WorkspaceNotificationLog[];
+  exportBaseUrl: string | null;
+}) {
+  return (
+    <div className="grid gap-5 pb-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="cb-tile cb-sky rounded-[22px] p-5">
+          <p className="cb-muted text-xs font-semibold">Total Reservasi Klinik</p>
+          <p className="mt-1 text-2xl font-bold">{num(summary.reservationsTotal)}</p>
+          <small className="cb-faint block mt-1 text-xs">
+            Terkonfirmasi {summary.reservationsConfirmed} · Hadir {summary.reservationsCheckedIn} · Selesai {summary.reservationsCompleted}
+          </small>
+        </div>
+        <div className="cb-pane rounded-[22px] p-5">
+          <p className="cb-muted text-xs font-semibold">Pemasukan DP &amp; Pelunasan</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--cb-up)]">{money(summary.dpRevenueTotal + summary.finalRevenueTotal)}</p>
+          <small className="cb-faint block mt-1 text-xs">
+            DP {moneyShort(summary.dpRevenueTotal)} · Pelunasan {moneyShort(summary.finalRevenueTotal)}
+          </small>
+        </div>
+        <div className="cb-pane rounded-[22px] p-5">
+          <p className="cb-muted text-xs font-semibold">Mutasi Stok Produk</p>
+          <p className="mt-1 text-2xl font-bold">{num(summary.stockInTotal + summary.stockOutTotal)} unit</p>
+          <small className="cb-faint block mt-1 text-xs">
+            Masuk +{summary.stockInTotal} · Keluar -{summary.stockOutTotal}
+          </small>
+        </div>
+        <div className="cb-pane rounded-[22px] p-5">
+          <p className="cb-muted text-xs font-semibold">Notifikasi Email</p>
+          <p className="mt-1 text-2xl font-bold">{num(summary.emailSentTotal)} terkirim</p>
+          <small className="cb-faint block mt-1 text-xs">
+            Gagal: {summary.emailFailedTotal}
+          </small>
+        </div>
+      </div>
+
+      {exportBaseUrl && (
+        <div className="cb-pane flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5">
+          <div>
+            <h2 className="text-[15px] font-bold">Ekspor Laporan CSV</h2>
+            <p className="cb-faint text-xs">Unduh rekap data untuk arsip operasional BCR Petcare &amp; Shop.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a href={`${exportBaseUrl}?type=reservations`} className="cb-btn cb-btn-sm">
+              <FileText size={13} aria-hidden="true" />
+              CSV Reservasi
+            </a>
+            <a href={`${exportBaseUrl}?type=payments`} className="cb-btn cb-btn-sm">
+              <Wallet size={13} aria-hidden="true" />
+              CSV Pembayaran
+            </a>
+            <a href={`${exportBaseUrl}?type=stock_movements`} className="cb-btn cb-btn-sm">
+              <Package size={13} aria-hidden="true" />
+              CSV Mutasi Stok
+            </a>
+            <a href={`${exportBaseUrl}?type=notification_logs`} className="cb-btn cb-btn-sm">
+              <Mail size={13} aria-hidden="true" />
+              CSV Log Email
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="cb-pane overflow-hidden">
+          <div className="border-b border-[var(--cb-line)] px-5 py-3.5">
+            <h3 className="text-sm font-bold">Rekap Reservasi Terbaru ({reservations.length})</h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--cb-line)] text-[10px] font-bold uppercase text-[var(--cb-muted)]">
+                  <th className="py-2.5 pl-4 pr-2">Kode</th>
+                  <th className="px-2 py-2.5">Pasien</th>
+                  <th className="px-2 py-2.5">Jadwal</th>
+                  <th className="py-2.5 pl-2 pr-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reservations.slice(0, 8).map((r) => (
+                  <tr key={r.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                    <td className="py-2.5 pl-4 pr-2 font-bold">{r.reservationCode}</td>
+                    <td className="px-2 py-2.5">{r.petName} ({r.customerName})</td>
+                    <td className="px-2 py-2.5 cb-faint tabular-nums">{r.scheduledAtLabel}</td>
+                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold">{r.statusLabel}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="cb-pane overflow-hidden">
+          <div className="border-b border-[var(--cb-line)] px-5 py-3.5">
+            <h3 className="text-sm font-bold">Log Notifikasi Email ({notificationLogs.length})</h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--cb-line)] text-[10px] font-bold uppercase text-[var(--cb-muted)]">
+                  <th className="py-2.5 pl-4 pr-2">Penerima</th>
+                  <th className="px-2 py-2.5">Subjek</th>
+                  <th className="px-2 py-2.5">Status</th>
+                  <th className="py-2.5 pl-2 pr-4 text-right">Waktu</th>
+                </tr>
+              </thead>
+              <tbody>
+                {notificationLogs.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="cb-faint px-4 py-6 text-center">Belum ada notifikasi email dikirim.</td>
+                  </tr>
+                ) : (
+                  notificationLogs.slice(0, 8).map((l) => (
+                    <tr key={l.id} className="border-b border-[var(--cb-line)] last:border-b-0">
+                      <td className="py-2.5 pl-4 pr-2">
+                        <div className="font-semibold truncate max-w-[140px]">{l.recipientEmail}</div>
+                        <small className="cb-faint text-[10px]">{l.eventType}</small>
+                      </td>
+                      <td className="px-2 py-2.5 truncate max-w-[180px]">{l.subject}</td>
+                      <td className="px-2 py-2.5">
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                          style={{
+                            background: l.status === "sent" ? "var(--cb-up-soft)" : "var(--cb-down-soft)",
+                            color: l.status === "sent" ? "var(--cb-up)" : "var(--cb-down)",
+                          }}
+                        >
+                          {l.status === "sent" ? "Terkirim" : "Gagal"}
+                        </span>
+                      </td>
+                      <td className="py-2.5 pl-2 pr-4 text-right cb-faint tabular-nums">{l.sentAtLabel}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section className="cb-pane overflow-hidden">
+        <div className="border-b border-[var(--cb-line)] px-5 py-3.5">
+          <h3 className="text-sm font-bold">Ringkasan Pembayaran &amp; Pergerakan Stok Terakhir</h3>
+        </div>
+        <div className="grid grid-cols-1 divide-y divide-[var(--cb-line)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div className="p-4 space-y-2 text-xs">
+            <b className="block text-[var(--cb-muted)] uppercase text-[10px]">Pembayaran Terbaru ({payments.length})</b>
+            {payments.slice(0, 6).map((p) => (
+              <div key={p.id} className="flex items-center justify-between gap-2">
+                <span>{p.paymentCode} ({p.typeLabel}) — {p.customerName}</span>
+                <span className="font-bold tabular-nums">{money(p.amount)} · {p.statusLabel}</span>
+              </div>
+            ))}
+          </div>
+          <div className="p-4 space-y-2 text-xs">
+            <b className="block text-[var(--cb-muted)] uppercase text-[10px]">Mutasi Stok Terbaru ({stockMovements.length})</b>
+            {stockMovements.slice(0, 6).map((m) => (
+              <div key={m.id} className="flex items-center justify-between gap-2">
+                <span className="truncate">{m.productName} ({m.typeLabel})</span>
+                <span className="font-bold tabular-nums shrink-0">{m.stockBefore} &rarr; {m.stockAfter}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* =========================================================================
+   Chatbot References View & Sheet (Admin · Rujukan Dinamis AI)
+   ========================================================================= */
+function AdminReferencesView({
+  references,
+  baseUrl,
+  onAddReference,
+  onEditReference,
+  onUpdated,
+  toast,
+}: {
+  references: WorkspaceChatbotReference[];
+  baseUrl: string | null;
+  onAddReference: () => void;
+  onEditReference: (r: WorkspaceChatbotReference) => void;
+  onUpdated: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [q, setQ] = useState("");
+  const [petFilter, setPetFilter] = useState("all");
+  const [busyId, setBusyId] = useState<number | null>(null);
+
+  const shown = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return references.filter((r) => {
+      if (petFilter !== "all" && r.petType !== petFilter) return false;
+      if (query && !`${r.title} ${r.category} ${r.keywords ?? ""} ${r.content}`.toLowerCase().includes(query)) return false;
+      return true;
+    });
+  }, [references, q, petFilter]);
+
+  const toggleActive = async (ref: WorkspaceChatbotReference) => {
+    if (!baseUrl) return;
+    setBusyId(ref.id);
+    try {
+      const res = await fetch(`${baseUrl}/${ref.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          title: ref.title,
+          category: ref.category,
+          pet_type: ref.petType,
+          keywords: ref.keywords,
+          content: ref.content,
+          urgency_hint: ref.urgencyHint,
+          is_active: !ref.isActive,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal memperbarui status rujukan."));
+      onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Status rujukan diperbarui."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal memperbarui rujukan.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const deleteRef = async (ref: WorkspaceChatbotReference) => {
+    if (!baseUrl) return;
+    setBusyId(ref.id);
+    try {
+      const res = await fetch(`${baseUrl}/${ref.id}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(String(body?.message || "Gagal menghapus rujukan."));
+      onUpdated(body.dashboard as AdminBootstrapData, String(body.message || "Rujukan dihapus."));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Gagal menghapus rujukan.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div className="grid gap-4 pb-2">
+      <div className="cb-pane flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5">
+        <div className="flex flex-wrap items-center gap-2.5 flex-1">
+          <label className="relative min-w-[200px] flex-1 max-w-sm">
+            <span className="sr-only">Cari data rujukan chatbot</span>
+            <Search size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input type="search" className="cb-input cb-input-pill cb-input-search" placeholder="Cari gejala, topik, kata kunci..." value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <select aria-label="Filter hewan" className="cb-input cb-input-pill cb-input-auto" value={petFilter} onChange={(e) => setPetFilter(e.target.value)}>
+            <option value="all">Semua Hewan</option>
+            <option value="Kucing & Anjing">Kucing &amp; Anjing</option>
+            <option value="Kucing">Kucing</option>
+            <option value="Anjing">Anjing</option>
+          </select>
+        </div>
+        <button type="button" onClick={onAddReference} className="cb-btn cb-btn-primary">
+          <Plus size={16} aria-hidden="true" />
+          Tambah Rujukan AI
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {shown.length === 0 ? (
+          <div className="cb-pane cb-faint md:col-span-2 px-5 py-10 text-center text-sm">
+            Belum ada data rujukan chatbot pada filter ini.
+          </div>
+        ) : (
+          shown.map((ref) => (
+            <article key={ref.id} className="cb-pane flex flex-col justify-between gap-3 p-5">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-[var(--cb-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--cb-primary-ink)]">{ref.category}</span>
+                    <span className="cb-well rounded-full px-2.5 py-0.5 text-[11px] font-semibold">{ref.petType}</span>
+                    {ref.urgencyHint && (
+                      <span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold" style={{ background: "var(--cb-warn-soft)", color: "var(--cb-warn)" }}>
+                        Saran: {ref.urgencyHint}
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                    style={{
+                      background: ref.isActive ? "var(--cb-up-soft)" : "var(--cb-down-soft)",
+                      color: ref.isActive ? "var(--cb-up)" : "var(--cb-down)",
+                    }}
+                  >
+                    {ref.isActive ? "Aktif" : "Nonaktif"}
+                  </span>
+                </div>
+                <h3 className="text-[15px] font-bold">{ref.title}</h3>
+                <p className="cb-muted text-xs leading-relaxed">{ref.content}</p>
+                {ref.keywords && (
+                  <p className="cb-faint text-[11px]">
+                    <b>Kata kunci:</b> {ref.keywords}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cb-line)] pt-2.5">
+                <small className="cb-faint text-[11px]">Diperbarui: {ref.updatedByName}</small>
+                <div className="inline-flex items-center gap-1.5">
+                  <button type="button" disabled={busyId === ref.id} onClick={() => toggleActive(ref)} className="cb-btn cb-btn-sm">
+                    {ref.isActive ? "Nonaktifkan" : "Aktifkan"}
+                  </button>
+                  <button type="button" disabled={busyId === ref.id} onClick={() => onEditReference(ref)} className="cb-btn cb-btn-sm">
+                    <Pencil size={13} aria-hidden="true" />
+                    Ubah
+                  </button>
+                  <button type="button" disabled={busyId === ref.id} onClick={() => deleteRef(ref)} aria-label={`Hapus ${ref.title}`} className="cb-btn cb-btn-sm cb-btn-danger">
+                    <Trash2 size={13} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function AdminReferenceFormSheet({
+  open,
+  reference,
+  categories,
+  storeUrl,
+  baseUrl,
+  onClose,
+  onSaved,
+  toast,
+}: {
+  open: boolean;
+  reference: WorkspaceChatbotReference | null;
+  categories: string[];
+  storeUrl: string | null;
+  baseUrl: string | null;
+  onClose: () => void;
+  onSaved: (dashboard: AdminBootstrapData, msg: string) => void;
+  toast: (t: string) => void;
+}) {
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState(categories[0] ?? "Pencernaan");
+  const [petType, setPetType] = useState("Kucing & Anjing");
+  const [keywords, setKeywords] = useState("");
+  const [content, setContent] = useState("");
+  const [urgencyHint, setUrgencyHint] = useState("");
+  const [isActive, setIsActive] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setErr(null);
+    if (reference) {
+      setTitle(reference.title);
+      setCategory(reference.category);
+      setPetType(reference.petType);
+      setKeywords(reference.keywords ?? "");
+      setContent(reference.content);
+      setUrgencyHint(reference.urgencyHint ?? "");
+      setIsActive(reference.isActive);
+    } else {
+      setTitle("");
+      setCategory(categories[0] ?? "Pencernaan");
+      setPetType("Kucing & Anjing");
+      setKeywords("");
+      setContent("");
+      setUrgencyHint("");
+      setIsActive(true);
+    }
+  }, [open, reference, categories]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const url = reference ? (baseUrl ? `${baseUrl}/${reference.id}` : null) : storeUrl;
+    if (!url) return;
+    setErr(null);
+    setSaving(true);
+    try {
+      const res = await fetch(url, {
+        method: reference ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": getCsrfToken() },
+        body: JSON.stringify({
+          title: title.trim(),
+          category: category.trim(),
+          pet_type: petType,
+          keywords: keywords.trim() || null,
+          content: content.trim(),
+          urgency_hint: urgencyHint || null,
+          is_active: isActive,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        const firstErr = body?.errors && typeof body.errors === "object" ? Object.values(body.errors).flat()[0] : null;
+        throw new Error(String(firstErr || body?.message || "Gagal menyimpan rujukan chatbot."));
+      }
+      onSaved(body.dashboard as AdminBootstrapData, String(body.message || "Rujukan chatbot tersimpan."));
+      onClose();
+    } catch (e2) {
+      const msg = e2 instanceof Error ? e2.message : "Gagal menyimpan rujukan chatbot.";
+      setErr(msg);
+      toast(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={reference ? `Edit Rujukan · ${reference.title}` : "Tambah Data Rujukan Chatbot"}
+      footer={
+        <>
+          <button type="button" className="cb-btn cb-btn-ghost" onClick={onClose} disabled={saving}>Batal</button>
+          <button type="submit" form="admin-ref-form" className="cb-btn cb-btn-primary" disabled={saving}>
+            {saving ? "Menyimpan..." : "Simpan Rujukan"}
+          </button>
+        </>
+      }
+    >
+      <form id="admin-ref-form" onSubmit={submit} className="grid gap-3.5">
+        {err && <div role="alert" className="rounded-2xl px-3.5 py-2.5 text-xs font-semibold" style={{ background: "var(--cb-down-soft)", color: "var(--cb-down)" }}>{err}</div>}
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Judul Rujukan</span>
+          <input className="cb-input" maxLength={150} value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Misal: Susah Kencing / FLUTD Kucing" />
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Kategori</span>
+            <input className="cb-input" maxLength={80} list="ref-categories" value={category} onChange={(e) => setCategory(e.target.value)} required />
+            <datalist id="ref-categories">
+              {categories.map((c) => <option key={c} value={c} />)}
+            </datalist>
+          </label>
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Jenis Hewan</span>
+            <select className="cb-input" value={petType} onChange={(e) => setPetType(e.target.value)}>
+              <option value="Kucing & Anjing">Kucing &amp; Anjing</option>
+              <option value="Kucing">Kucing</option>
+              <option value="Anjing">Anjing</option>
+            </select>
+          </label>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid gap-1">
+            <span className="cb-muted text-xs font-semibold">Saran Urgensi Default</span>
+            <select className="cb-input" value={urgencyHint} onChange={(e) => setUrgencyHint(e.target.value)}>
+              <option value="">Otomatis oleh AI</option>
+              <option value="DARURAT">DARURAT</option>
+              <option value="SEGERA">SEGERA</option>
+              <option value="PANTAU">PANTAU</option>
+            </select>
+          </label>
+          <label className="flex items-center gap-2 pt-5 text-xs font-semibold">
+            <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
+            Aktif dipakai chatbot
+          </label>
+        </div>
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Kata Kunci Pencocokan (pisahkan koma)</span>
+          <input className="cb-input" maxLength={1000} value={keywords} onChange={(e) => setKeywords(e.target.value)} placeholder="muntah, diare, tidak mau makan" />
+        </label>
+        <label className="grid gap-1">
+          <span className="cb-muted text-xs font-semibold">Isi Rujukan Klinis Klinik</span>
+          <textarea rows={4} className="cb-textarea" maxLength={4000} value={content} onChange={(e) => setContent(e.target.value)} required placeholder="Panduan klinis resmi yang akan dijadikan konteks jawaban AI..." />
+        </label>
+      </form>
     </Sheet>
   );
 }
@@ -3030,7 +4807,6 @@ function UsersView({
           {allowedRoles.map((r) => (
             <option key={r.value} value={r.value}>{r.label}</option>
           ))}
-          {users.some((u) => u.role === "kasir") && <option value="kasir">Kasir (Arsip)</option>}
         </select>
 
         <select id="users-status-filter" name="users_status_filter" className="cb-input cb-input-pill cb-input-auto min-w-[140px]" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter status">
@@ -3172,7 +4948,7 @@ function UserFormSheet({
       setName(managedUser.name);
       setEmail(managedUser.email);
       setPhone(managedUser.phone ?? "");
-      setRole(managedUser.role === "kasir" ? "customer" : managedUser.role);
+      setRole(managedUser.role);
       setIsActive(managedUser.isActive);
     } else {
       setName("");
@@ -3307,7 +5083,7 @@ function UserFormSheet({
    Settings View (Profil & Tampilan Workspace Admin)
    ========================================================================= */
 const PALETTE_OPTS: { id: CorbelPalette; label: string; sw: string[] }[] = [
-  { id: "catcare", label: "Cat Care", sw: ["#6e56cf", "#e9e5ff", "#b7ebd6", "#232142"] },
+  { id: "catcare", label: "BCR Petcare", sw: ["#6e56cf", "#e9e5ff", "#b7ebd6", "#232142"] },
   { id: "pastel", label: "Pastel", sw: ["#a9d2f1", "#a7e1ca", "#f1e08f", "#f6b4a3"] },
   { id: "mono", label: "Mono", sw: ["#121212", "#ffffff", "#e2e2de", "#a6a6a1"] },
   { id: "ocean", label: "Ocean", sw: ["#173f5f", "#9fcbef", "#9fdce0", "#8fc6d6"] },
@@ -3495,7 +5271,7 @@ function SettingsView({
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--cb-line)] pt-4">
           <span className="grid gap-px">
             <b className="font-semibold">Palet Warna</b>
-            <small className="cb-faint text-[12.5px]">Cat Care Purple sebagai identitas utama atau pilih varian tema lainnya.</small>
+            <small className="cb-faint text-[12.5px]">BCR Petcare Purple sebagai identitas utama atau pilih varian tema lainnya.</small>
           </span>
           <PalettePicker value={palette} onChange={onPalette} />
         </div>
@@ -3507,7 +5283,7 @@ function SettingsView({
 /* =========================================================================
    Main Shell: AdminWorkspace
    ========================================================================= */
-const ALL_TABS: TabId[] = ["dashboard", "pos", "products", "orders", "users"];
+const ALL_TABS: TabId[] = ["dashboard", "pos", "products", "orders", "schedules", "reservations", "payments", "references", "reports", "users"];
 
 export default function AdminWorkspace({ initialData }: { initialData: AdminBootstrapData }) {
   const reduce = useReducedMotion();
@@ -3522,7 +5298,7 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
     () =>
       ALL_TABS.filter((id) => {
         if ((id === "pos" || id === "orders") && !posEnabled) return false;
-        if (id === "users" && !canManageUsers) return false;
+        if ((id === "users" || id === "schedules" || id === "reservations" || id === "payments" || id === "references" || id === "reports") && !canManageUsers) return false;
         return true;
       }),
     [posEnabled, canManageUsers],
@@ -3544,8 +5320,14 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
       : null,
   );
   const [deletingProduct, setDeletingProduct] = useState<WorkspaceProduct | null>(null);
+  const [adjustingStockProduct, setAdjustingStockProduct] = useState<WorkspaceProduct | null>(null);
   const [userModal, setUserModal] = useState<"create" | "edit" | null>(null);
   const [editingUser, setEditingUser] = useState<WorkspaceManagedUser | null>(null);
+  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
+  const [editingSchedule, setEditingSchedule] = useState<WorkspacePracticeSchedule | null>(null);
+  const [referenceModalOpen, setReferenceModalOpen] = useState(false);
+  const [editingReference, setEditingReference] = useState<WorkspaceChatbotReference | null>(null);
+  const [verifyingPayment, setVerifyingPayment] = useState<WorkspacePayment | null>(null);
   const [bell, setBell] = useState(false);
   const [unread, setUnread] = useState<Set<string>>(() => new Set(initialData.notices.map((n) => n.id)));
   const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
@@ -3699,6 +5481,11 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
     pos: { id: "pos", label: "Kasir POS", icon: ShoppingCart },
     products: { id: "products", label: data.user.canManageProducts ? "Produk" : "Stok Produk", icon: Package },
     orders: { id: "orders", label: "Transaksi", icon: Clock },
+    schedules: { id: "schedules", label: "Jadwal", icon: Calendar },
+    reservations: { id: "reservations", label: "Reservasi & QR", icon: CalendarCheck },
+    payments: { id: "payments", label: "Pembayaran", icon: Wallet },
+    references: { id: "references", label: "Rujukan AI", icon: Sparkles },
+    reports: { id: "reports", label: "Laporan", icon: FileText },
     users: { id: "users", label: "Pengguna", icon: Users },
     settings: { id: "settings", label: "Pengaturan", icon: Settings },
   };
@@ -3711,9 +5498,17 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
         ? data.analytics.todayTransactionsCount
         : id === "products"
           ? data.analytics.lowStockCount
-          : id === "users"
-            ? data.analytics.totalUsersCount
-            : undefined,
+          : id === "schedules"
+            ? data.analytics.activeSchedulesCount
+            : id === "reservations"
+              ? data.analytics.confirmedReservationsCount
+              : id === "payments"
+                ? data.analytics.pendingPaymentsCount
+                : id === "references"
+                  ? data.analytics.activeReferencesCount
+                  : id === "users"
+                    ? data.analytics.totalUsersCount
+                    : undefined,
   }));
 
   const unreadN = unread.size;
@@ -3754,6 +5549,31 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
               {posEnabled && (
                 <button type="button" onClick={() => go("orders")} aria-current={view === "orders" ? "page" : undefined} aria-label="Transaksi" className="cb-dock-btn cb-dock-mob lg:hidden">
                   <Clock size={18} aria-hidden="true" />
+                </button>
+              )}
+              {canManageUsers && (
+                <button type="button" onClick={() => go("schedules")} aria-current={view === "schedules" ? "page" : undefined} aria-label="Jadwal" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <Calendar size={18} aria-hidden="true" />
+                </button>
+              )}
+              {canManageUsers && (
+                <button type="button" onClick={() => go("reservations")} aria-current={view === "reservations" ? "page" : undefined} aria-label="Reservasi & QR" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <QrCode size={18} aria-hidden="true" />
+                </button>
+              )}
+              {canManageUsers && (
+                <button type="button" onClick={() => go("payments")} aria-current={view === "payments" ? "page" : undefined} aria-label="Pembayaran" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <Wallet size={18} aria-hidden="true" />
+                </button>
+              )}
+              {canManageUsers && (
+                <button type="button" onClick={() => go("references")} aria-current={view === "references" ? "page" : undefined} aria-label="Rujukan AI" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <Sparkles size={18} aria-hidden="true" />
+                </button>
+              )}
+              {canManageUsers && (
+                <button type="button" onClick={() => go("reports")} aria-current={view === "reports" ? "page" : undefined} aria-label="Laporan" className="cb-dock-btn cb-dock-mob lg:hidden">
+                  <FileText size={18} aria-hidden="true" />
                 </button>
               )}
               {canManageUsers && (
@@ -3950,6 +5770,7 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
                 {view === "products" && (
                   <ProductsView
                     products={data.products}
+                    stockMovements={data.stockMovements ?? []}
                     categories={data.categories}
                     canManageProducts={data.user.canManageProducts}
                     posEnabled={posEnabled}
@@ -3961,6 +5782,7 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
                       setEditingProduct(p);
                       setProductModal("edit");
                     }}
+                    onAdjustStock={(p) => setAdjustingStockProduct(p)}
                     onDeleteProduct={(p) => setDeletingProduct(p)}
                     onPickForPos={(id) => {
                       setPreselectedProductId(id);
@@ -3975,6 +5797,65 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
                     analytics={data.analytics}
                     onOpen={setOpenOrderId}
                     onGoPos={() => go("pos")}
+                  />
+                )}
+                {canManageUsers && view === "schedules" && (
+                  <AdminSchedulesView
+                    schedules={data.practiceSchedules ?? []}
+                    doctors={data.doctors ?? []}
+                    clinicRoomName={data.clinicRoomName ?? "Ruang Pemeriksaan Klinik"}
+                    baseUrl={data.urls.practiceSchedulesBase ?? null}
+                    onAddSlot={() => {
+                      setEditingSchedule(null);
+                      setScheduleModalOpen(true);
+                    }}
+                    onEditSlot={(s) => {
+                      setEditingSchedule(s);
+                      setScheduleModalOpen(true);
+                    }}
+                    onUpdated={handleProductsUpdated}
+                    toast={toast}
+                  />
+                )}
+                {canManageUsers && view === "reservations" && (
+                  <AdminReservationsView
+                    reservations={data.reservations ?? []}
+                    baseUrl={data.urls.reservationsBase ?? null}
+                    scanQrUrl={data.urls.reservationsScanQr ?? null}
+                    onUpdated={handleProductsUpdated}
+                    toast={toast}
+                  />
+                )}
+                {canManageUsers && view === "payments" && (
+                  <AdminPaymentsView
+                    payments={data.payments ?? []}
+                    onOpenVerify={(p) => setVerifyingPayment(p)}
+                  />
+                )}
+                {canManageUsers && view === "references" && (
+                  <AdminReferencesView
+                    references={data.chatbotReferences ?? []}
+                    baseUrl={data.urls.chatbotReferencesBase ?? null}
+                    onAddReference={() => {
+                      setEditingReference(null);
+                      setReferenceModalOpen(true);
+                    }}
+                    onEditReference={(r) => {
+                      setEditingReference(r);
+                      setReferenceModalOpen(true);
+                    }}
+                    onUpdated={handleProductsUpdated}
+                    toast={toast}
+                  />
+                )}
+                {canManageUsers && view === "reports" && data.reportSummary && (
+                  <AdminReportsView
+                    summary={data.reportSummary}
+                    reservations={data.reservations ?? []}
+                    payments={data.payments ?? []}
+                    stockMovements={data.stockMovements ?? []}
+                    notificationLogs={data.notificationLogs ?? []}
+                    exportBaseUrl={data.urls.reportsExportBase ?? null}
                   />
                 )}
                 {canManageUsers && view === "users" && (
@@ -4031,6 +5912,13 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
               onSaved={handleProductsUpdated}
               toast={toast}
             />
+            <StockAdjustSheet
+              product={adjustingStockProduct}
+              baseUrl={data.urls.productsBase}
+              onClose={() => setAdjustingStockProduct(null)}
+              onSaved={handleProductsUpdated}
+              toast={toast}
+            />
             <DeleteProductSheet
               product={deletingProduct}
               baseUrl={data.urls.productsBase}
@@ -4042,21 +5930,57 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
         )}
 
         {canManageUsers && (
-          <UserFormSheet
-            open={userModal !== null}
-            mode={userModal ?? "create"}
-            managedUser={editingUser}
-            allowedRoles={data.allowedRoles ?? []}
-            currentUserId={data.user.id}
-            storeUrl={data.urls.usersStore ?? null}
-            baseUrl={data.urls.usersBase ?? null}
-            onClose={() => {
-              setUserModal(null);
-              setEditingUser(null);
-            }}
-            onSaved={handleProductsUpdated}
-            toast={toast}
-          />
+          <>
+            <AdminScheduleFormSheet
+              open={scheduleModalOpen}
+              slot={editingSchedule}
+              doctors={data.doctors ?? []}
+              clinicRoomName={data.clinicRoomName ?? "Ruang Pemeriksaan Klinik"}
+              storeUrl={data.urls.practiceSchedulesStore ?? null}
+              baseUrl={data.urls.practiceSchedulesBase ?? null}
+              onClose={() => {
+                setScheduleModalOpen(false);
+                setEditingSchedule(null);
+              }}
+              onSaved={handleProductsUpdated}
+              toast={toast}
+            />
+            <AdminPaymentVerifySheet
+              payment={verifyingPayment}
+              baseUrl={data.urls.paymentsBase ?? null}
+              onClose={() => setVerifyingPayment(null)}
+              onSaved={handleProductsUpdated}
+              toast={toast}
+            />
+            <AdminReferenceFormSheet
+              open={referenceModalOpen}
+              reference={editingReference}
+              categories={data.chatbotReferenceCategories ?? []}
+              storeUrl={data.urls.chatbotReferencesStore ?? null}
+              baseUrl={data.urls.chatbotReferencesBase ?? null}
+              onClose={() => {
+                setReferenceModalOpen(false);
+                setEditingReference(null);
+              }}
+              onSaved={handleProductsUpdated}
+              toast={toast}
+            />
+            <UserFormSheet
+              open={userModal !== null}
+              mode={userModal ?? "create"}
+              managedUser={editingUser}
+              allowedRoles={data.allowedRoles ?? []}
+              currentUserId={data.user.id}
+              storeUrl={data.urls.usersStore ?? null}
+              baseUrl={data.urls.usersBase ?? null}
+              onClose={() => {
+                setUserModal(null);
+                setEditingUser(null);
+              }}
+              onSaved={handleProductsUpdated}
+              toast={toast}
+            />
+          </>
         )}
 
         {/* Toasts */}

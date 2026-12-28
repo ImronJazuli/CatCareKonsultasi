@@ -5,10 +5,17 @@ namespace Database\Seeders;
 use App\Models\ChatMessage;
 use App\Models\DoctorConsultation;
 use App\Models\DoctorProfile;
+use App\Models\Payment;
+use App\Models\Pet;
+use App\Models\PracticeSchedule;
 use App\Models\Product;
+use App\Models\Reservation;
 use App\Models\User;
+use App\Services\ConsultationBackfillService;
+use App\Services\PracticeScheduleService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 class DoctorSeeder extends Seeder
 {
@@ -47,8 +54,8 @@ class DoctorSeeder extends Seeder
                 'sip_number' => 'SIP-DRH/3174/2026/088',
                 'specialization' => 'Penyakit Dalam Kucing & Nutrisi Klinis',
                 'practice_days' => 'Senin – Sabtu',
-                'practice_hours' => '09:00 – 17:00 WIB',
-                'room_name' => 'Poli Kucing 1',
+                'practice_hours' => '08:00 – 13:00 WIB',
+                'room_name' => PracticeSchedule::singleRoomName(),
                 'is_available' => true,
                 'bio' => 'Menangani triase kasus pencernaan, urinaria FLUTD, serta konsultasi nutrisi dan pemulihan kucing.',
             ],
@@ -61,8 +68,8 @@ class DoctorSeeder extends Seeder
                 'sip_number' => 'SIP-DRH/3174/2026/104',
                 'specialization' => 'Dermatologi, Bedah Minor & Anjing',
                 'practice_days' => 'Selasa – Minggu',
-                'practice_hours' => '11:00 – 20:00 WIB',
-                'room_name' => 'Poli Bedah & Kulit 2',
+                'practice_hours' => '13:30 – 19:00 WIB',
+                'room_name' => PracticeSchedule::singleRoomName(),
                 'is_available' => true,
                 'bio' => 'Fokus pada kasus kulit, jamur, tungau telinga, perawatan luka, dan vaksinasi anjing serta kucing.',
             ],
@@ -170,6 +177,160 @@ class DoctorSeeder extends Seeder
                 'role' => ChatMessage::ROLE_MODEL,
                 'content' => "Muntah berulang disertai lemas berat perlu diwaspadai dehidrasi dan gangguan lambung akut. Segera bawa ke klinik atau UGD dokter hewan terdekat.\n\nTingkat urgensi: DARURAT",
             ]);
+        }
+
+        // Jadwal praktik terstruktur di 1 ruang pemeriksaan klinik (tanpa tabrakan jam antar dokter)
+        if (Schema::hasTable('practice_schedules')) {
+            $roomName = PracticeSchedule::singleRoomName();
+            $slots = [
+                // drh. Nadia Putri: shift pagi-siang (Senin - Sabtu)
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 1, 'start_time' => '08:00:00', 'end_time' => '13:00:00', 'quota' => 10, 'notes' => 'Poli Pagi · Umum & Penyakit Dalam Kucing'],
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 2, 'start_time' => '08:00:00', 'end_time' => '13:00:00', 'quota' => 10, 'notes' => 'Poli Pagi · Umum & Nutrisi Klinis'],
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 3, 'start_time' => '08:00:00', 'end_time' => '13:00:00', 'quota' => 10, 'notes' => 'Poli Pagi · Pemeriksaan Rutin & Vaksinasi'],
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 4, 'start_time' => '08:00:00', 'end_time' => '13:00:00', 'quota' => 10, 'notes' => 'Poli Pagi · Umum & Penyakit Dalam Kucing'],
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 5, 'start_time' => '08:00:00', 'end_time' => '13:00:00', 'quota' => 10, 'notes' => 'Poli Pagi · Konsultasi Steril & Gizi'],
+                ['doctor_id' => $drNadia->id, 'day_of_week' => 6, 'start_time' => '08:00:00', 'end_time' => '12:00:00', 'quota' => 8, 'notes' => 'Poli Pagi Akhir Pekan'],
+
+                // drh. Bagas Prakoso: shift siang-sore (Selasa - Minggu) di ruang klinik yang sama
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 2, 'start_time' => '13:30:00', 'end_time' => '19:00:00', 'quota' => 10, 'notes' => 'Shift Siang-Sore · Kulit, Telinga & Bedah Minor'],
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 3, 'start_time' => '13:30:00', 'end_time' => '19:00:00', 'quota' => 10, 'notes' => 'Shift Siang-Sore · Dermatologi Anjing & Kucing'],
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 4, 'start_time' => '13:30:00', 'end_time' => '19:00:00', 'quota' => 10, 'notes' => 'Shift Siang-Sore · Vaksinasi & Rawat Luka'],
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 5, 'start_time' => '13:30:00', 'end_time' => '19:00:00', 'quota' => 10, 'notes' => 'Shift Siang-Sore · Pemeriksaan Anjing & Kucing'],
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 6, 'start_time' => '13:00:00', 'end_time' => '18:00:00', 'quota' => 10, 'notes' => 'Shift Siang Akhir Pekan'],
+                ['doctor_id' => $drBagas->id, 'day_of_week' => 7, 'start_time' => '09:00:00', 'end_time' => '15:00:00', 'quota' => 8, 'notes' => 'Praktik Hari Minggu · Umum'],
+            ];
+
+            foreach ($slots as $slot) {
+                PracticeSchedule::updateOrCreate(
+                    [
+                        'doctor_id' => $slot['doctor_id'],
+                        'day_of_week' => $slot['day_of_week'],
+                        'start_time' => $slot['start_time'],
+                    ],
+                    [
+                        'end_time' => $slot['end_time'],
+                        'room_name' => $roomName,
+                        'quota' => $slot['quota'],
+                        'is_active' => true,
+                        'notes' => $slot['notes'],
+                    ],
+                );
+            }
+
+            $scheduleSync = app(PracticeScheduleService::class);
+            $scheduleSync->syncDoctorProfileSummary($drNadia);
+            $scheduleSync->syncDoctorProfileSummary($drBagas);
+        }
+
+        // Data contoh hewan peliharaan milik akun customer demo
+        if ($customer && Schema::hasTable('pets') && Pet::query()->where('user_id', $customer->id)->count() === 0) {
+            Pet::create([
+                'user_id' => $customer->id,
+                'name' => 'Mochi',
+                'species' => 'Kucing',
+                'breed' => 'Persian Medium',
+                'gender' => 'Betina',
+                'color_markings' => 'Putih Krim',
+                'birth_date' => now()->subYears(2)->subMonths(2)->toDateString(),
+                'age_text' => '2 tahun 2 bulan',
+                'weight_kg' => 3.80,
+                'is_sterilized' => true,
+                'microchip_number' => null,
+                'vaccination_status' => 'lengkap',
+                'vaccine_history' => 'FVRCP booster & Rabies (Mei 2026)',
+                'allergies' => 'Sensitif pakan tinggi pewarna & protein ayam mentah',
+                'medical_notes' => 'Nafsu makan baik, rutin obat cacing tiap 3 bulan.',
+            ]);
+
+            Pet::create([
+                'user_id' => $customer->id,
+                'name' => 'Bruno',
+                'species' => 'Anjing',
+                'breed' => 'Golden Retriever Mix',
+                'gender' => 'Jantan',
+                'color_markings' => 'Cokelat Emas',
+                'birth_date' => now()->subYears(3)->subMonths(1)->toDateString(),
+                'age_text' => '3 tahun 1 bulan',
+                'weight_kg' => 18.50,
+                'is_sterilized' => false,
+                'microchip_number' => 'ID-900118002410992',
+                'vaccination_status' => 'sebagian',
+                'vaccine_history' => 'DHPP lengkap, jadwal booster Rabies bulan depan',
+                'allergies' => 'Alergi gigitan kutu / pinjal pada pangkal ekor',
+                'medical_notes' => 'Aktif, rutin mandi shampo anti-kutu terapeutik.',
+            ]);
+        }
+
+        // Backfill relasi pet_id dan pesan awal konsultasi secara idempoten
+        app(ConsultationBackfillService::class)->backfill();
+
+        // Contoh reservasi klinik + DP lunas dengan QR Code check-in
+        if ($customer && Schema::hasTable('reservations') && Reservation::query()->count() === 0) {
+            $mochi = Pet::query()->where('user_id', $customer->id)->where('name', 'Mochi')->first();
+            $bruno = Pet::query()->where('user_id', $customer->id)->where('name', 'Bruno')->first();
+            $nadiaSlot = PracticeSchedule::query()->where('doctor_id', $drNadia->id)->where('is_active', true)->first();
+            $bagasSlot = PracticeSchedule::query()->where('doctor_id', $drBagas->id)->where('is_active', true)->first();
+
+            if ($mochi && $nadiaSlot) {
+                $rsvConfirmed = Reservation::create([
+                    'reservation_code' => 'RSV-DEMO-001',
+                    'customer_id' => $customer->id,
+                    'pet_id' => $mochi->id,
+                    'doctor_id' => $drNadia->id,
+                    'schedule_id' => $nadiaSlot->id,
+                    'scheduled_at' => now()->addDay()->setTime(9, 0),
+                    'complaint_summary' => 'Kontrol nafsu makan & evaluasi bulu Mochi.',
+                    'status' => Reservation::STATUS_CONFIRMED,
+                    'dp_amount' => 50000,
+                    'total_fee' => 150000,
+                    'qr_token' => 'CCQR-DEMO-MOCHI-01',
+                    'qr_issued_at' => now()->subHour(),
+                    'dp_paid_at' => now()->subHour(),
+                    'confirmed_at' => now()->subHour(),
+                    'status_updated_at' => now()->subHour(),
+                ]);
+
+                Payment::create([
+                    'payment_code' => 'PAY-DEMO-DP01',
+                    'reservation_id' => $rsvConfirmed->id,
+                    'customer_id' => $customer->id,
+                    'type' => Payment::TYPE_DP,
+                    'amount' => 50000,
+                    'payment_channel' => 'QRIS',
+                    'midtrans_order_id' => 'DP-RSV-DEMO-001',
+                    'status' => Payment::STATUS_PAID,
+                    'paid_at' => now()->subHour(),
+                    'status_updated_at' => now()->subHour(),
+                ]);
+            }
+
+            if ($bruno && $bagasSlot) {
+                $rsvPending = Reservation::create([
+                    'reservation_code' => 'RSV-DEMO-002',
+                    'customer_id' => $customer->id,
+                    'pet_id' => $bruno->id,
+                    'doctor_id' => $drBagas->id,
+                    'schedule_id' => $bagasSlot->id,
+                    'scheduled_at' => now()->addDays(2)->setTime(14, 0),
+                    'complaint_summary' => 'Pemeriksaan kulit dan telinga kanan Bruno.',
+                    'status' => Reservation::STATUS_PENDING_DP,
+                    'dp_amount' => 50000,
+                    'total_fee' => 150000,
+                    'qr_token' => null,
+                    'status_updated_at' => now()->subMinutes(20),
+                ]);
+
+                Payment::create([
+                    'payment_code' => 'PAY-DEMO-DP02',
+                    'reservation_id' => $rsvPending->id,
+                    'customer_id' => $customer->id,
+                    'type' => Payment::TYPE_DP,
+                    'amount' => 50000,
+                    'midtrans_order_id' => 'DP-RSV-DEMO-002',
+                    'status' => Payment::STATUS_PENDING,
+                    'status_updated_at' => now()->subMinutes(20),
+                ]);
+            }
         }
     }
 }

@@ -18,11 +18,13 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
+            'sku' => 'CC-PRD-'.strtoupper(fake()->unique()->bothify('??####')),
             'name' => fake()->words(3, true),
             'category' => fake()->randomElement(Product::CATEGORIES),
             'price' => fake()->numberBetween(15, 250) * 1000,
             'stock' => fake()->numberBetween(5, 40),
             'description' => fake()->sentence(),
+            'is_active' => true,
         ];
     }
 }

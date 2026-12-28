@@ -1,5 +1,5 @@
 <x-admin-layout>
-  <x-slot name="title">Riwayat Transaksi — Cat Care Konsultasi</x-slot>
+  <x-slot name="title">Riwayat Transaksi — BCR Petcare</x-slot>
 
   <x-slot name="header">
     <div class="flex items-start gap-3.5">

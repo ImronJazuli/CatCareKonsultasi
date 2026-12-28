@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Doctor\StoreConsultationRequest;
 use App\Http\Requests\Doctor\UpdateConsultationRequest;
 use App\Http\Requests\Doctor\UpdateDoctorProfileRequest;
+use App\Models\ConsultationMessage;
 use App\Models\DoctorConsultation;
 use App\Models\DoctorProfile;
+use App\Models\Pet;
+use App\Models\PracticeSchedule;
 use App\Models\User;
 use App\Services\DoctorWorkspaceService;
 use Illuminate\Http\JsonResponse;
@@ -55,6 +58,15 @@ class DoctorController extends Controller
         ]);
     }
 
+    public function records(Request $request, DoctorWorkspaceService $workspace): View
+    {
+        return view('dokter.workspace', [
+            'bootstrapData' => $workspace->buildPayload($request->user(), [
+                'initialTab' => 'records',
+            ]),
+        ]);
+    }
+
     public function data(Request $request, DoctorWorkspaceService $workspace): JsonResponse
     {
         return response()->json($workspace->buildPayload($request->user()));
@@ -77,6 +89,7 @@ class DoctorController extends Controller
         $consultation = DoctorConsultation::create([
             'queue_code' => DoctorConsultation::generateQueueCode(),
             'customer_id' => $validated['customer_id'] ?? null,
+            'pet_id' => $validated['pet_id'] ?? null,
             'doctor_id' => $validated['doctor_id'] ?? ($user->isDokter() ? $user->id : null),
             'customer_name' => trim($validated['customer_name']),
             'pet_name' => trim($validated['pet_name']),
@@ -94,9 +107,27 @@ class DoctorController extends Controller
             'handled_at' => $status !== DoctorConsultation::STATUS_MENUNGGU || ! empty($validated['doctor_notes'])
                 ? now()
                 : null,
+            'status_updated_at' => now(),
         ]);
 
-        $consultation->load(['customer', 'doctor', 'recommendedProduct']);
+        if (Schema::hasTable('consultation_messages')) {
+            ConsultationMessage::create([
+                'consultation_id' => $consultation->id,
+                'sender_id' => $consultation->customer_id,
+                'sender_role' => ConsultationMessage::SENDER_CUSTOMER,
+                'message' => $consultation->complaint,
+            ]);
+            if (filled($consultation->doctor_notes)) {
+                ConsultationMessage::create([
+                    'consultation_id' => $consultation->id,
+                    'sender_id' => $user->id,
+                    'sender_role' => ConsultationMessage::SENDER_DOKTER,
+                    'message' => (string) $consultation->doctor_notes,
+                ]);
+            }
+        }
+
+        $consultation->load(['customer', 'doctor', 'pet', 'recommendedProduct', 'messages.sender']);
 
         return response()->json([
             'message' => "Konsultasi {$consultation->queue_code} berhasil dicatat.",
@@ -133,15 +164,85 @@ class DoctorController extends Controller
         if ($validated['status'] !== DoctorConsultation::STATUS_MENUNGGU && ! $consultation->handled_at) {
             $consultation->handled_at = now();
         }
+        $consultation->status_updated_at = now();
 
         $consultation->save();
-        $consultation->load(['customer', 'doctor', 'recommendedProduct']);
+        $consultation->load(['customer', 'doctor', 'pet', 'recommendedProduct', 'messages.sender']);
 
         return response()->json([
             'message' => "Catatan klinis {$consultation->queue_code} berhasil diperbarui.",
             'consultation' => $workspace->formatConsultation($consultation),
             'dashboard' => $workspace->buildPayload($user, ['initialTab' => 'queue']),
         ]);
+    }
+
+    public function replyMessage(
+        Request $request,
+        DoctorConsultation $consultation,
+        DoctorWorkspaceService $workspace,
+    ): JsonResponse {
+        $actor = $request->user();
+        abort_unless($actor?->isDokter(), 403, 'Hanya Dokter Hewan yang dapat membalas pesan konsultasi medis.');
+
+        if (! Schema::hasTable('consultation_messages')) {
+            return response()->json(['message' => 'Tabel pesan konsultasi belum dimigrasi.'], 503);
+        }
+
+        $validated = $request->validate([
+            'message' => ['required', 'string', 'max:2000'],
+        ], [
+            'message.required' => 'Pesan balasan tidak boleh kosong.',
+        ]);
+
+        $consultation->messages()
+            ->where('sender_role', ConsultationMessage::SENDER_CUSTOMER)
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
+
+        ConsultationMessage::create([
+            'consultation_id' => $consultation->id,
+            'sender_id' => $actor->id,
+            'sender_role' => ConsultationMessage::SENDER_DOKTER,
+            'message' => trim($validated['message']),
+        ]);
+
+        if (! $consultation->doctor_id) {
+            $consultation->doctor_id = $actor->id;
+        }
+        if ($consultation->status === DoctorConsultation::STATUS_MENUNGGU) {
+            $consultation->status = DoctorConsultation::STATUS_DITANGANI;
+        }
+        $consultation->handled_at ??= now();
+        $consultation->status_updated_at = now();
+        $consultation->save();
+
+        $consultation->load(['customer', 'doctor', 'pet', 'recommendedProduct', 'messages.sender']);
+
+        if ($consultation->customer?->email) {
+            app(\App\Services\NotificationDispatchService::class)->sendEmail(
+                recipient: $consultation->customer,
+                recipientEmail: $consultation->customer->email,
+                eventType: 'consultation_doctor_replied',
+                subject: "[Cat Care] Balasan Dokter untuk {$consultation->queue_code}",
+                headline: "{$actor->name} Membalas Konsultasi Anda",
+                bodyText: trim($validated['message']),
+                details: [
+                    ['label' => 'Kode Antrian', 'value' => $consultation->queue_code],
+                    ['label' => 'Hewan', 'value' => ($consultation->pet?->name ?? $consultation->pet_name).' ('.$consultation->pet_type.')'],
+                    ['label' => 'Dokter', 'value' => $actor->name],
+                ],
+                actionLabel: 'Buka Diskusi Konsultasi',
+                actionUrl: route('consultations.show', $consultation),
+                relatedType: 'consultation',
+                relatedId: $consultation->id,
+            );
+        }
+
+        return response()->json([
+            'message' => 'Balasan dokter berhasil dikirim ke Customer.',
+            'consultation' => $workspace->formatConsultation($consultation),
+            'dashboard' => $workspace->buildPayload($actor, ['initialTab' => 'queue']),
+        ], 201);
     }
 
     public function updateProfile(UpdateDoctorProfileRequest $request, DoctorWorkspaceService $workspace): JsonResponse
@@ -169,7 +270,7 @@ class DoctorController extends Controller
                     'specialization' => trim($validated['specialization']),
                     'practice_days' => trim($validated['practice_days']),
                     'practice_hours' => trim($validated['practice_hours']),
-                    'room_name' => trim($validated['room_name']),
+                    'room_name' => PracticeSchedule::singleRoomName(),
                     'is_available' => (bool) $validated['is_available'],
                     'bio' => isset($validated['bio']) ? trim((string) $validated['bio']) : null,
                 ],
@@ -203,18 +304,18 @@ class DoctorController extends Controller
             'specialization' => ['sometimes', 'required', 'string', 'max:120'],
             'practice_days' => ['sometimes', 'required', 'string', 'max:120'],
             'practice_hours' => ['sometimes', 'required', 'string', 'max:80'],
-            'room_name' => ['sometimes', 'required', 'string', 'max:60'],
+            'room_name' => ['sometimes', 'nullable', 'string', 'max:80'],
             'is_available' => ['sometimes', 'required', 'boolean'],
             'bio' => ['sometimes', 'nullable', 'string', 'max:1000'],
         ]);
 
         $profile = DoctorProfile::firstOrNew(['user_id' => $doctorUser->id]);
         $profile->fill($validated);
+        $profile->room_name = PracticeSchedule::singleRoomName();
         if (! $profile->exists) {
             $profile->specialization ??= 'Kucing & Anjing (Umum)';
             $profile->practice_days ??= 'Senin – Sabtu';
-            $profile->practice_hours ??= '09:00 – 17:00 WIB';
-            $profile->room_name ??= 'Poli Hewan 1';
+            $profile->practice_hours ??= '08:00 – 13:00 WIB';
             $profile->is_available ??= true;
         }
         $profile->save();
@@ -238,6 +339,7 @@ class DoctorController extends Controller
         }
 
         $validated = $request->validate([
+            'pet_id' => ['nullable', 'integer'],
             'pet_name' => ['required', 'string', 'max:80'],
             'pet_type' => ['required', 'string', Rule::in(DoctorConsultation::PET_TYPES)],
             'pet_age' => ['nullable', 'string', 'max:60'],
@@ -248,20 +350,44 @@ class DoctorController extends Controller
         ]);
 
         $user = $request->user();
+        $pet = null;
+        if (! empty($validated['pet_id']) && Schema::hasTable('pets')) {
+            $pet = Pet::query()->find((int) $validated['pet_id']);
+            abort_unless($pet && $pet->user_id === $user->id, 403);
+        } elseif (Schema::hasTable('pets')) {
+            $pet = Pet::query()
+                ->where('user_id', $user->id)
+                ->where('name', trim($validated['pet_name']))
+                ->where('species', $validated['pet_type'])
+                ->first();
+        }
 
         $consultation = DoctorConsultation::create([
             'queue_code' => DoctorConsultation::generateQueueCode(),
             'customer_id' => $user->id,
+            'pet_id' => $pet?->id,
             'customer_name' => $user->name,
-            'pet_name' => trim($validated['pet_name']),
-            'pet_type' => $validated['pet_type'],
-            'pet_age' => isset($validated['pet_age']) ? trim((string) $validated['pet_age']) : null,
+            'pet_name' => $pet?->name ?? trim($validated['pet_name']),
+            'pet_type' => $pet?->species ?? $validated['pet_type'],
+            'pet_age' => isset($validated['pet_age']) && trim((string) $validated['pet_age']) !== ''
+                ? trim((string) $validated['pet_age'])
+                : $pet?->displayAge(),
             'urgency' => $validated['urgency'] ?? DoctorConsultation::URGENCY_PANTAU,
             'status' => DoctorConsultation::STATUS_MENUNGGU,
             'visit_type' => $validated['visit_type'] ?? 'Janji Klinik',
             'scheduled_at' => $validated['scheduled_at'] ?? null,
             'complaint' => trim($validated['complaint']),
+            'status_updated_at' => now(),
         ]);
+
+        if (Schema::hasTable('consultation_messages')) {
+            ConsultationMessage::create([
+                'consultation_id' => $consultation->id,
+                'sender_id' => $user->id,
+                'sender_role' => ConsultationMessage::SENDER_CUSTOMER,
+                'message' => $consultation->complaint,
+            ]);
+        }
 
         if ($request->expectsJson()) {
             return response()->json([

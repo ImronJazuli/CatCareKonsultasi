@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-8 90 95)">
+      <path d="M40 66L30 22L72 44Q90 38 108 44L150 22L140 66C158 84 158 118 142 138C128 156 110 160 90 160C70 160 52 156 38 138C22 118 22 84 40 66Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18"/>
+      <path d="M40 66L30 22L72 44Q90 38 108 44L150 22L140 66C158 84 158 118 142 138C128 156 110 160 90 160C70 160 52 156 38 138C22 118 22 84 40 66Z" fill="#FFFFFF" stroke="#232142" stroke-width="5"/>
+      <path d="M44 60L39 33L65 47Z" fill="#F2B6DF" stroke="#232142" stroke-width="2.5"/>
+      <path d="M136 60L141 33L115 47Z" fill="#F2B6DF" stroke="#232142" stroke-width="2.5"/>
+      <ellipse cx="66" cy="92" rx="8" ry="10.5" fill="#232142"/><ellipse cx="63.5" cy="88.5" rx="3" ry="3.5" fill="#FFFFFF"/>
+      <ellipse cx="114" cy="96" rx="7" ry="8" fill="#232142"/><ellipse cx="112" cy="93" rx="2.5" ry="2.8" fill="#FFFFFF"/>
+      <path d="M83 102h14l-7 8Z" fill="#EC7EA6" stroke="#232142" stroke-width="2.5"/>
+      <circle cx="90" cy="120" r="6" fill="#F2B6DF" stroke="#232142" stroke-width="3"/>
+    </g>
+    <circle cx="148" cy="40" r="22" fill="#6E56CF" stroke="#FFFFFF" stroke-width="6"/>
+    <text x="148" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="28" font-weight="700">?</text>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <x-slot name="title">Verifikasi Email — Cat Care Konsultasi</x-slot>
+    <x-slot name="title">Verifikasi Email — BCR Petcare</x-slot>
 
     <div class="mb-4">
         <h1 class="text-xl font-bold text-[#2a2a4a] tracking-tight">Verifikasi Alamat Email</h1>

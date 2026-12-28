@@ -15,7 +15,7 @@ class EnsurePosEnabled
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('catcare.pos_enabled', false)) {
+        if (! config('catcare.pos_enabled', true)) {
             if ($request->expectsJson()) {
                 return response()->json([
                     'message' => 'Modul Kasir POS dan transaksi toko sedang dinonaktifkan.',

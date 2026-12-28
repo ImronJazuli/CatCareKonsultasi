@@ -3,9 +3,14 @@
 namespace App\Services;
 
 use App\Models\ChatMessage;
+use App\Models\ConsultationMessage;
 use App\Models\DoctorConsultation;
 use App\Models\DoctorProfile;
+use App\Models\MedicalRecord;
+use App\Models\Pet;
+use App\Models\PracticeSchedule;
 use App\Models\Product;
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
@@ -34,6 +39,7 @@ class DoctorWorkspaceService
 
         $hasProfilesTable = Schema::hasTable('doctor_profiles');
         $hasConsultationsTable = Schema::hasTable('doctor_consultations');
+        $hasSchedulesTable = Schema::hasTable('practice_schedules');
         $migrationReady = $hasProfilesTable && $hasConsultationsTable;
 
         $products = Schema::hasTable('products')
@@ -42,9 +48,49 @@ class DoctorWorkspaceService
 
         $doctors = $this->loadDoctors($user, $hasProfilesTable);
 
+        $practiceSchedules = $hasSchedulesTable
+            ? PracticeSchedule::query()
+                ->with('doctor')
+                ->orderBy('day_of_week')
+                ->orderBy('start_time')
+                ->get()
+            : collect();
+
+        $pets = Schema::hasTable('pets')
+            ? Pet::query()->with('owner:id,name')->latest('id')->take(120)->get()
+            : collect();
+
+        $reservations = Schema::hasTable('reservations')
+            ? Reservation::query()
+                ->with(['customer:id,name,email', 'pet:id,name,species,breed,color_markings,photo_path', 'doctor:id,name', 'payments'])
+                ->whereIn('status', [
+                    Reservation::STATUS_CONFIRMED,
+                    Reservation::STATUS_CHECKED_IN,
+                    Reservation::STATUS_IN_PROGRESS,
+                    Reservation::STATUS_COMPLETED,
+                ])
+                ->latest('id')
+                ->take(60)
+                ->get()
+            : collect();
+
+        $medicalRecords = Schema::hasTable('medical_records')
+            ? MedicalRecord::query()
+                ->with(['pet.owner:id,name', 'doctor:id,name', 'reservation:id,reservation_code', 'prescriptions'])
+                ->latest('id')
+                ->take(60)
+                ->get()
+            : collect();
+
         $consultations = $hasConsultationsTable
             ? DoctorConsultation::query()
-                ->with(['customer', 'doctor', 'recommendedProduct'])
+                ->with(array_filter([
+                    'customer',
+                    'doctor',
+                    'recommendedProduct',
+                    Schema::hasTable('pets') ? 'pet' : null,
+                    Schema::hasTable('consultation_messages') ? 'messages.sender' : null,
+                ]))
                 ->latest()
                 ->take(80)
                 ->get()
@@ -159,7 +205,7 @@ class DoctorWorkspaceService
         ]);
 
         return [
-            'storeName' => config('app.name', 'Cat Care Konsultasi'),
+            'storeName' => config('app.name', 'BCR Petcare'),
             'migrationReady' => $migrationReady,
             'initialTab' => $overrides['initialTab'] ?? 'dashboard',
             'user' => $this->formatUser($user, $hasProfilesTable),
@@ -167,8 +213,11 @@ class DoctorWorkspaceService
                 'data' => route('dokter.data'),
                 'consultationsStore' => $user->isDokter() ? route('dokter.consultations.store') : null,
                 'consultationsBase' => $user->isDokter() ? url('/dokter/consultations') : null,
+                'medicalRecordsStore' => $user->isDokter() ? route('dokter.medical-records.store') : null,
                 'profile' => route('dokter.profile.update'),
                 'schedulesBase' => url('/dokter/schedules'),
+                'practiceSchedulesStore' => route('dokter.practice-schedules.store'),
+                'practiceSchedulesBase' => url('/dokter/practice-schedules'),
                 'logout' => route('logout'),
                 'chat' => route('chat.index'),
                 'home' => route('home'),
@@ -178,12 +227,15 @@ class DoctorWorkspaceService
                     'queue' => route('dokter.queue'),
                     'screenings' => route('dokter.screenings'),
                     'doctors' => route('dokter.schedules'),
+                    'records' => route('dokter.records'),
                 ],
             ],
             'petTypes' => DoctorConsultation::PET_TYPES,
             'urgencies' => DoctorConsultation::URGENCIES,
             'statuses' => DoctorConsultation::STATUSES,
             'visitTypes' => DoctorConsultation::VISIT_TYPES,
+            'clinicRoomName' => PracticeSchedule::singleRoomName(),
+            'daysMap' => PracticeSchedule::DAYS,
             'products' => $products->map(fn (Product $p) => [
                 'id' => $p->id,
                 'name' => $p->name,
@@ -192,6 +244,21 @@ class DoctorWorkspaceService
                 'stock' => $p->stock,
             ])->values()->all(),
             'doctors' => $doctors->values()->all(),
+            'practiceSchedules' => $practiceSchedules->map(fn (PracticeSchedule $s) => $s->toWorkspaceArray())->values()->all(),
+            'pets' => $pets->map(fn (Pet $p) => [
+                'id' => $p->id,
+                'name' => $p->name,
+                'species' => $p->species,
+                'breed' => $p->breed,
+                'ageLabel' => $p->displayAge(),
+                'weightKg' => $p->weight_kg,
+                'ownerName' => $p->owner?->name ?? '-',
+                'allergies' => $p->allergies,
+                'avatarUrl' => $p->avatarUrl(),
+                'avatarSource' => $p->avatarSource(),
+            ])->values()->all(),
+            'reservations' => $reservations->map(fn (Reservation $r) => $r->toWorkspaceArray())->values()->all(),
+            'medicalRecords' => $user->isDokter() ? $medicalRecords->map(fn (MedicalRecord $m) => $m->toWorkspaceArray())->values()->all() : [],
             'consultations' => $consultations->map(fn (DoctorConsultation $c) => $this->formatConsultation($c))->values()->all(),
             'screenings' => $screenings->values()->all(),
             'notices' => $emergencyWaitingNotices->concat($screeningNotices)->values()->all(),
@@ -246,8 +313,8 @@ class DoctorWorkspaceService
                 'sipNumber' => $profile?->sip_number ?? '',
                 'specialization' => $profile?->specialization ?? 'Kucing & Anjing (Umum)',
                 'practiceDays' => $profile?->practice_days ?? 'Senin – Sabtu',
-                'practiceHours' => $profile?->practice_hours ?? '09:00 – 17:00 WIB',
-                'roomName' => $profile?->room_name ?? 'Poli Hewan 1',
+                'practiceHours' => $profile?->practice_hours ?? '08:00 – 13:00 WIB',
+                'roomName' => PracticeSchedule::singleRoomName(),
                 'isAvailable' => $profile ? (bool) $profile->is_available : true,
                 'bio' => $profile?->bio ?? '',
             ],
@@ -262,16 +329,28 @@ class DoctorWorkspaceService
         $now = now();
         $created = $consultation->created_at ?? $now;
 
+        $hasMessagesTable = Schema::hasTable('consultation_messages');
+
         return [
             'id' => $consultation->id,
             'queueCode' => $consultation->queue_code,
             'customerId' => $consultation->customer_id,
+            'petId' => $consultation->pet_id,
             'doctorId' => $consultation->doctor_id,
             'customerName' => $consultation->customer_name,
             'doctorName' => $consultation->doctor?->name ?? 'Belum ditugaskan',
-            'petName' => $consultation->pet_name,
-            'petType' => $consultation->pet_type,
-            'petAge' => $consultation->pet_age,
+            'petName' => $consultation->pet?->name ?? $consultation->pet_name,
+            'petType' => $consultation->pet?->species ?? $consultation->pet_type,
+            'petAvatarUrl' => $consultation->pet
+                ? $consultation->pet->avatarUrl()
+                : Pet::resolvePoolAvatar(
+                    (string) ($consultation->pet_type ?? 'Kucing'),
+                    (string) ($consultation->pet_name ?? ''),
+                    null,
+                    null,
+                    (int) $consultation->id
+                )['url'],
+            'petAge' => $consultation->pet_age ?? $consultation->pet?->displayAge(),
             'urgency' => $consultation->urgency,
             'status' => $consultation->status,
             'visitType' => $consultation->visit_type,
@@ -285,6 +364,10 @@ class DoctorWorkspaceService
             'recommendedProductPrice' => $consultation->recommendedProduct?->price,
             'recommendedDosage' => $consultation->recommended_dosage,
             'handledAtLabel' => $consultation->handled_at?->format('d M Y, H:i'),
+            'statusUpdatedAtLabel' => ($consultation->status_updated_at ?? $consultation->updated_at)?->format('d M Y, H:i'),
+            'messages' => $hasMessagesTable
+                ? $consultation->messages->map(fn (ConsultationMessage $m) => $m->toWorkspaceArray())->values()->all()
+                : [],
             'createdAtLabel' => $created->format('d M Y, H:i'),
             'placedMinutes' => (int) max(0, $created->diffInMinutes($now)),
             'hue' => $this->hueFor($consultation->pet_name.$consultation->customer_name),
@@ -315,8 +398,8 @@ class DoctorWorkspaceService
                     'sipNumber' => 'Belum diatur',
                     'specialization' => 'Kucing & Anjing (Umum)',
                     'practiceDays' => 'Senin – Sabtu',
-                    'practiceHours' => '09:00 – 17:00 WIB',
-                    'roomName' => 'Poli Hewan 1',
+                    'practiceHours' => '08:00 – 13:00 WIB',
+                    'roomName' => PracticeSchedule::singleRoomName(),
                     'isAvailable' => true,
                     'bio' => 'Jalankan seeder dokter untuk menambahkan akun dokter praktik secara penuh.',
                     'hue' => $this->hueFor($currentUser->name),
@@ -335,8 +418,8 @@ class DoctorWorkspaceService
                 'sipNumber' => $profile?->sip_number ?: 'Belum diatur',
                 'specialization' => $profile?->specialization ?? 'Kucing & Anjing (Umum)',
                 'practiceDays' => $profile?->practice_days ?? 'Senin – Sabtu',
-                'practiceHours' => $profile?->practice_hours ?? '09:00 – 17:00 WIB',
-                'roomName' => $profile?->room_name ?? 'Poli Hewan 1',
+                'practiceHours' => $profile?->practice_hours ?? '08:00 – 13:00 WIB',
+                'roomName' => PracticeSchedule::singleRoomName(),
                 'isAvailable' => $profile ? (bool) $profile->is_available : true,
                 'bio' => $profile?->bio ?? '',
                 'hue' => $this->hueFor($doc->name.$doc->email),

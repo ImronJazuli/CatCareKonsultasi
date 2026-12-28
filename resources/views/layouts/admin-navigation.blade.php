@@ -2,12 +2,12 @@
   <div class="nav__bar">
     <a href="{{ route('admin.dashboard') }}"
        class="nav__logo"
-       aria-label="Cat Care Admin, kembali ke beranda panel">
+       aria-label="BCR Petcare Admin, kembali ke beranda panel">
       <span class="nav__mark" aria-hidden="true">
         <x-application-logo />
       </span>
       <span class="nav__word" aria-hidden="true">
-        Cat Care
+        BCR Petcare
         <span>{{ Auth::user()->isAdmin() ? 'admin panel' : 'kasir panel' }}</span>
       </span>
     </a>
@@ -99,7 +99,7 @@
     <nav class="nav-drawer__sheet" aria-label="Navigasi seluler admin">
       <div class="nav-drawer__top">
         <div>
-          <div class="font-bold text-lg tracking-tight">Cat Care</div>
+          <div class="font-bold text-lg tracking-tight">BCR Petcare</div>
           <div class="text-xs text-white/85">{{ Auth::user()->name }} &middot; {{ Auth::user()->roleLabel() }}</div>
         </div>
         <button class="nav-drawer__close" id="admin-nav-close" type="button" aria-label="Tutup menu" autofocus>Tutup</button>

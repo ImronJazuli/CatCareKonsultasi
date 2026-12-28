@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>drh. Nadia — Vaksin &amp; Imun</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M43 68C43 30 62 22 82 22C102 22 121 30 121 68C126 88 120 106 106 112L120 118C130 124 132 142 130 158L34 158C32 142 34 124 44 118L58 112C44 106 38 88 43 68Z"/>
+      <rect x="128" y="88" width="28" height="48" rx="8"/>
+      <circle cx="144" cy="58" r="17"/>
+    </g>
+    <path d="M42 70C42 30 62 20 82 20C102 20 122 30 122 70C126 92 118 112 102 118L62 118C46 112 38 92 42 70Z" fill="#8FD4C1" stroke="#232142" stroke-width="4.5"/>
+    <path d="M36 158C35 126 47 110 64 108L100 108C117 110 129 126 128 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M64 108L82 142L100 108Z" fill="#E9E5FF" stroke="#232142" stroke-width="3.8"/>
+    <path d="M56 109L78 146L64 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M108 109L86 146L100 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="98" y="132" width="17" height="10" rx="3" fill="#F2B6DF" stroke="#232142" stroke-width="2.4"/>
+    <line x1="102" y1="137" x2="111" y2="137" stroke="#232142" stroke-width="2"/>
+    <path d="M55 68C55 48 68 42 82 42C96 42 109 48 109 68C109 88 98 99 82 99C66 99 55 88 55 68Z" fill="#FFE2CC" stroke="#232142" stroke-width="4"/>
+    <path d="M54 54Q82 36 110 54" fill="none" stroke="#63B8A0" stroke-width="4.5" opacity="0.65"/>
+    <path d="M50 96C60 112 74 117 82 117C90 117 104 112 114 96" fill="none" stroke="#63B8A0" stroke-width="3.5" opacity="0.55"/>
+    <ellipse cx="70" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="68.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="94" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="92.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="64" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="100" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M73 86q9 9 18 0" fill="none" stroke="#232142" stroke-width="3.6"/>
+    <path d="M65 61q5-3 9 0M90 61q4-3 9 0" fill="none" stroke="#232142" stroke-width="2.4"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#6E56CF" stroke-width="3.8"/>
+    <path d="M82 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="82" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="82" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <rect x="128" y="96" width="28" height="40" rx="8" fill="#DBEAFE" stroke="#232142" stroke-width="3.8"/>
+    <rect x="134" y="88" width="16" height="9" rx="3" fill="#6E56CF" stroke="#232142" stroke-width="2.8"/>
+    <rect x="131" y="108" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#232142" stroke-width="2"/>
+    <g transform="translate(142,117) scale(0.72)" fill="#6E56CF"><ellipse cx="0" cy="3" rx="5.5" ry="4.4"/><circle cx="-5.5" cy="-3.5" r="2.3"/><circle cx="-1.8" cy="-6" r="2.2"/><circle cx="2.2" cy="-6" r="2.2"/><circle cx="5.7" cy="-3.3" r="2.2"/></g>
+    <circle cx="122" cy="126" r="8.5" fill="#FFE2CC" stroke="#232142" stroke-width="3.4"/>
+    <path d="M144 42L159 48V60C159 69 152 75 144 78C136 75 129 69 129 60V48Z" fill="#8FD4C1" stroke="#232142" stroke-width="3.4"/>
+    <path d="M138 60l4.5 4.5 8-9" fill="none" stroke="#134E4A" stroke-width="3.4"/>
+
+  </g>
+</svg>

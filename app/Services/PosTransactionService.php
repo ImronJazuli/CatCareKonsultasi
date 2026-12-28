@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Models\Product;
+use App\Models\StockMovement;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -99,6 +101,7 @@ class PosTransactionService
             foreach ($lineItems as $line) {
                 /** @var Product $product */
                 $product = $line['product'];
+                $stockBefore = (int) $product->stock;
 
                 TransactionItem::create([
                     'transaction_id' => $transaction->id,
@@ -110,6 +113,20 @@ class PosTransactionService
                 ]);
 
                 $product->decrement('stock', $line['quantity']);
+
+                if (Schema::hasTable('stock_movements')) {
+                    StockMovement::create([
+                        'product_id' => $product->id,
+                        'user_id' => $cashier->id,
+                        'type' => StockMovement::TYPE_OUT,
+                        'quantity' => $line['quantity'],
+                        'stock_before' => $stockBefore,
+                        'stock_after' => max(0, $stockBefore - $line['quantity']),
+                        'reference_type' => 'pos_transaction',
+                        'reference_id' => $transaction->id,
+                        'notes' => "Penjualan Kasir {$transaction->invoice_code}",
+                    ]);
+                }
             }
 
             return $transaction;

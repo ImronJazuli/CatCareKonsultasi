@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Admin — Kelola Stok Gerai</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M47 62C47 28 66 20 82 20C100 20 117 29 117 62L116 84C114 94 106 102 100 106L120 116C130 124 132 142 130 158L34 158C32 142 34 124 44 116L64 106C58 102 50 94 48 84Z"/>
+      <rect x="112" y="102" width="48" height="44" rx="7"/>
+    </g>
+    <circle cx="52" cy="73" r="7" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <circle cx="112" cy="73" r="7" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <rect x="72" y="94" width="20" height="18" rx="6" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <path d="M36 158C35 126 47 110 64 108L100 108C117 110 129 126 128 158Z" fill="#8FD4C1" stroke="#232142" stroke-width="4.5"/>
+    <path d="M58 116L106 116L108 158L56 158Z" fill="#6E56CF" stroke="#232142" stroke-width="3.6"/>
+    <path d="M64 108L64 118M100 108L100 118" stroke="#6E56CF" stroke-width="6"/>
+    <rect x="72" y="128" width="20" height="13" rx="3.5" fill="#FFFBEB" stroke="#232142" stroke-width="2.4"/>
+    <text x="82" y="138" text-anchor="middle" font-family="Google Sans, Arial, sans-serif" font-weight="800" font-size="8" fill="#232142">BCR</text>
+    <ellipse cx="82" cy="70" rx="28" ry="29" fill="#F2C5A6" stroke="#232142" stroke-width="4.2"/>
+    <path d="M51 65C50 36 67 23 82 23C98 23 114 35 113 65C107 52 96 44 84 46C70 43 60 50 51 65Z" fill="#3B2E47" stroke="#232142" stroke-width="4.2"/>
+    <path d="M74 24q6-7 13 0" fill="#3B2E47" stroke="#232142" stroke-width="3.2"/>
+    <ellipse cx="70" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="68.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="94" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="92.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="64" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="100" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M74 85q8 9 16 0" fill="none" stroke="#232142" stroke-width="3.5"/>
+
+    <rect x="112" y="102" width="48" height="44" rx="7" fill="#F5D7A8" stroke="#232142" stroke-width="4"/>
+    <path d="M112 114h48" stroke="#232142" stroke-width="3.2"/>
+    <rect x="129" y="102" width="14" height="16" fill="#F2B6DF" stroke="#232142" stroke-width="2.6"/>
+    <g transform="translate(136,132) scale(0.85)" fill="#DFB37B"><ellipse cx="0" cy="3" rx="5.5" ry="4.4"/><circle cx="-5.5" cy="-3.5" r="2.3"/><circle cx="-1.8" cy="-6" r="2.2"/><circle cx="2.2" cy="-6" r="2.2"/><circle cx="5.7" cy="-3.3" r="2.2"/></g>
+    <circle cx="110" cy="126" r="8.5" fill="#F2C5A6" stroke="#232142" stroke-width="3.4"/>
+    <circle cx="160" cy="126" r="8.5" fill="#F2C5A6" stroke="#232142" stroke-width="3.4"/>
+    <path d="M144.0 44.0L146.6 49.4L152.0 52.0L146.6 54.6L144.0 60.0L141.4 54.6L136.0 52.0L141.4 49.4Z" fill="#FCD34D" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>ID Card Pegawai BP</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <rect x="44" y="54" width="92" height="106" rx="14"/>
+      <path d="M68 56L90 16L112 56" fill="none" stroke-width="24"/>
+    </g>
+    <path d="M68 56L90 16L112 56" fill="none" stroke="#232142" stroke-width="11"/>
+    <path d="M68 56L90 16L112 56" fill="none" stroke="#8FD4C1" stroke-width="5"/>
+    <rect x="44" y="54" width="92" height="106" rx="14" fill="#FFFFFF" stroke="#232142" stroke-width="5"/>
+    <rect x="44" y="54" width="92" height="24" rx="12" fill="#6E56CF" stroke="#232142" stroke-width="4.5"/>
+    <rect x="78" y="47" width="24" height="14" rx="5" fill="#FCD34D" stroke="#232142" stroke-width="3.6"/>
+    <circle cx="90" cy="108" r="19" fill="#E9E5FF" stroke="#232142" stroke-width="3.5"/>
+    <text x="90" y="114" text-anchor="middle" font-family="Google Sans, Arial, sans-serif" font-weight="800" font-size="17" fill="#6E56CF">BP</text>
+    <line x1="62" y1="138" x2="118" y2="138" stroke="#232142" stroke-width="4.2"/>
+    <line x1="72" y1="148" x2="108" y2="148" stroke="#8FD4C1" stroke-width="4"/>
+
+  </g>
+</svg>

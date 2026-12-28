@@ -52,6 +52,7 @@ class DoctorConsultation extends Model
     protected $fillable = [
         'queue_code',
         'customer_id',
+        'pet_id',
         'doctor_id',
         'customer_name',
         'pet_name',
@@ -67,6 +68,7 @@ class DoctorConsultation extends Model
         'recommended_product_id',
         'recommended_dosage',
         'handled_at',
+        'status_updated_at',
     ];
 
     protected function casts(): array
@@ -74,12 +76,18 @@ class DoctorConsultation extends Model
         return [
             'scheduled_at' => 'datetime',
             'handled_at' => 'datetime',
+            'status_updated_at' => 'datetime',
         ];
     }
 
     public function customer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'customer_id');
+    }
+
+    public function pet(): BelongsTo
+    {
+        return $this->belongsTo(Pet::class, 'pet_id');
     }
 
     public function doctor(): BelongsTo
@@ -90,6 +98,16 @@ class DoctorConsultation extends Model
     public function recommendedProduct(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'recommended_product_id');
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(ConsultationMessage::class, 'consultation_id')->orderBy('id');
+    }
+
+    public function medicalRecords()
+    {
+        return $this->hasMany(MedicalRecord::class, 'consultation_id')->latest('id');
     }
 
     public static function generateQueueCode(): string

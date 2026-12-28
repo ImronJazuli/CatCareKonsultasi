@@ -21,24 +21,17 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public const ROLE_ADMIN = 'admin';
 
-    public const ROLE_KASIR = 'kasir';
-
     public const ROLE_DOKTER = 'dokter';
 
     public const ROLE_CUSTOMER = 'customer';
 
-    public const ACTIVE_ROLES = [
+    public const ROLES = [
         self::ROLE_CUSTOMER,
         self::ROLE_DOKTER,
         self::ROLE_ADMIN,
     ];
 
-    public const ALL_ROLES = [
-        self::ROLE_CUSTOMER,
-        self::ROLE_DOKTER,
-        self::ROLE_ADMIN,
-        self::ROLE_KASIR,
-    ];
+    public const ACTIVE_ROLES = self::ROLES;
 
     /**
      * Get the attributes that should be cast.
@@ -59,27 +52,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->role === self::ROLE_ADMIN;
     }
 
-    public function isKasir(): bool
-    {
-        return $this->role === self::ROLE_KASIR;
-    }
-
     public function canAccessKasir(): bool
     {
-        if (! config('catcare.pos_enabled', false)) {
-            return false;
-        }
-
-        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_KASIR], true);
+        return (bool) config('catcare.pos_enabled', true) && $this->isAdmin();
     }
 
     public function canAccessAdminWorkspace(): bool
     {
-        if ($this->isAdmin()) {
-            return true;
-        }
-
-        return config('catcare.pos_enabled', false) && $this->isKasir();
+        return $this->isAdmin();
     }
 
     public function isDokter(): bool
@@ -107,7 +87,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return match ($this->role) {
             self::ROLE_ADMIN => 'Administrator',
             self::ROLE_DOKTER => 'Dokter Hewan',
-            self::ROLE_KASIR => 'Kasir',
             default => 'Customer',
         };
     }
@@ -135,5 +114,25 @@ class User extends Authenticatable implements MustVerifyEmail
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
+    }
+
+    public function pets(): HasMany
+    {
+        return $this->hasMany(Pet::class);
+    }
+
+    public function practiceSchedules(): HasMany
+    {
+        return $this->hasMany(PracticeSchedule::class, 'doctor_id');
+    }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class, 'customer_id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'customer_id');
     }
 }

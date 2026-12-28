@@ -91,7 +91,7 @@ class GoogleAuthTest extends TestCase
 
     public function test_non_customer_roles_cannot_login_via_google_oauth(): void
     {
-        foreach ([User::ROLE_ADMIN, User::ROLE_DOKTER, User::ROLE_KASIR] as $role) {
+        foreach ([User::ROLE_ADMIN, User::ROLE_DOKTER, 'kasir'] as $role) {
             $staff = User::factory()->create([
                 'email' => "{$role}@catcare.test",
                 'role' => $role,

@@ -29,6 +29,14 @@ class DoctorProfile extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (DoctorProfile $profile): void {
+            // Klinik hanya memiliki 1 ruang pemeriksaan tunggal.
+            $profile->room_name = PracticeSchedule::singleRoomName();
+        });
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

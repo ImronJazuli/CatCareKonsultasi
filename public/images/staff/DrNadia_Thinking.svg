@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>drh. Nadia — Evaluasi Kasus</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M43 68C43 30 62 22 82 22C102 22 121 30 121 68C126 88 120 106 106 112L120 118C130 124 132 142 130 158L34 158C32 142 34 124 44 118L58 112C44 106 38 88 43 68Z"/>
+      <circle cx="144" cy="50" r="17"/>
+    </g>
+    <path d="M42 70C42 30 62 20 82 20C102 20 122 30 122 70C126 92 118 112 102 118L62 118C46 112 38 92 42 70Z" fill="#D8CFFC" stroke="#232142" stroke-width="4.5"/>
+    <path d="M36 158C35 126 47 110 64 108L100 108C117 110 129 126 128 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M64 108L82 142L100 108Z" fill="#9EC2FF" stroke="#232142" stroke-width="3.8"/>
+    <path d="M56 109L78 146L64 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M108 109L86 146L100 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="98" y="132" width="17" height="10" rx="3" fill="#F2B6DF" stroke="#232142" stroke-width="2.4"/>
+    <line x1="102" y1="137" x2="111" y2="137" stroke="#232142" stroke-width="2"/>
+    <path d="M55 68C55 48 68 42 82 42C96 42 109 48 109 68C109 88 98 99 82 99C66 99 55 88 55 68Z" fill="#FFE2CC" stroke="#232142" stroke-width="4"/>
+    <path d="M54 54Q82 36 110 54" fill="none" stroke="#B5A1F5" stroke-width="4.5" opacity="0.65"/>
+    <path d="M50 96C60 112 74 117 82 117C90 117 104 112 114 96" fill="none" stroke="#B5A1F5" stroke-width="3.5" opacity="0.55"/>
+    <ellipse cx="70" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="68.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="94" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="92.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="64" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="100" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M76 88q6-2 12 0" fill="none" stroke="#232142" stroke-width="3.2"/>
+    <path d="M65 61q5-3 9 0M90 61q4-3 9 0" fill="none" stroke="#232142" stroke-width="2.4"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#6E56CF" stroke-width="3.8"/>
+    <path d="M82 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="82" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="82" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <path d="M116 132Q114 114 102 98" fill="none" stroke="#232142" stroke-width="15"/>
+    <path d="M116 132Q114 114 102 98" fill="none" stroke="#FFFFFF" stroke-width="8.5"/>
+    <circle cx="99" cy="96" r="8" fill="#FFE2CC" stroke="#232142" stroke-width="3.4"/>
+    <circle cx="144" cy="50" r="16" fill="#FEF3C7" stroke="#232142" stroke-width="3.6"/>
+    <path d="M144 39c-5 0-8 3.5-8 7.5 0 3 2 5.2 4 6.5v3h8v-3c2-1.3 4-3.5 4-6.5 0-4-3-7.5-8-7.5Z" fill="#FCD34D" stroke="#232142" stroke-width="2.4"/>
+    <line x1="140" y1="59" x2="148" y2="59" stroke="#232142" stroke-width="2.6"/>
+    <path d="M126 68l-2 4M144 26v4M164 42l-4 2M126 38l4 2" stroke="#FCD34D" stroke-width="2.8"/>
+
+  </g>
+</svg>

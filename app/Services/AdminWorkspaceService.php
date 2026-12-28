@@ -2,10 +2,17 @@
 
 namespace App\Services;
 
+use App\Models\ChatbotReference;
+use App\Models\NotificationLog;
+use App\Models\Payment;
+use App\Models\PracticeSchedule;
 use App\Models\Product;
+use App\Models\Reservation;
+use App\Models\StockMovement;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use App\Models\User;
+use Illuminate\Support\Facades\Schema;
 
 class AdminWorkspaceService
 {
@@ -149,7 +156,7 @@ class AdminWorkspaceService
             ->values()
             ->all();
 
-        $posEnabled = (bool) config('catcare.pos_enabled', false);
+        $posEnabled = (bool) config('catcare.pos_enabled', true);
 
         $lowStockNotices = $lowStockProducts->take(4)->map(fn (Product $p) => [
             'id' => 'stock-'.$p->id,
@@ -173,9 +180,83 @@ class AdminWorkspaceService
             ? User::query()->orderBy('id')->get()
             : collect();
 
+        $doctorUsers = $user->isAdmin()
+            ? $allUsers->where('role', User::ROLE_DOKTER)->values()
+            : collect();
+
+        if ($doctorUsers->isNotEmpty() && Schema::hasTable('doctor_profiles')) {
+            $doctorUsers->load('doctorProfile');
+        }
+
+        $practiceSchedules = $user->isAdmin() && Schema::hasTable('practice_schedules')
+            ? PracticeSchedule::query()
+                ->with('doctor')
+                ->orderBy('day_of_week')
+                ->orderBy('start_time')
+                ->get()
+            : collect();
+
+        $stockMovements = $user->isAdmin() && Schema::hasTable('stock_movements')
+            ? StockMovement::query()
+                ->with(['product:id,name,sku', 'user:id,name'])
+                ->latest('id')
+                ->take(60)
+                ->get()
+            : collect();
+
+        $chatbotReferences = $user->isAdmin() && Schema::hasTable('chatbot_references')
+            ? ChatbotReference::query()
+                ->with('updatedBy:id,name')
+                ->orderByDesc('is_active')
+                ->latest('id')
+                ->get()
+            : collect();
+
+        $reservations = $user->isAdmin() && Schema::hasTable('reservations')
+            ? Reservation::query()
+                ->with(['customer:id,name,email', 'pet:id,name,species,breed,color_markings,photo_path', 'doctor:id,name', 'payments'])
+                ->latest('id')
+                ->take(80)
+                ->get()
+            : collect();
+
+        $payments = $user->isAdmin() && Schema::hasTable('payments')
+            ? Payment::query()
+                ->with(['reservation:id,reservation_code', 'customer:id,name', 'verifier:id,name'])
+                ->latest('id')
+                ->take(80)
+                ->get()
+            : collect();
+
+        $notificationLogs = $user->isAdmin() && Schema::hasTable('notification_logs')
+            ? NotificationLog::query()
+                ->with('user:id,name')
+                ->latest('id')
+                ->take(60)
+                ->get()
+            : collect();
+
+        $paidPayments = $payments->where('status', Payment::STATUS_PAID);
+        $reportSummary = [
+            'reservationsTotal' => $reservations->count(),
+            'reservationsConfirmed' => $reservations->where('status', Reservation::STATUS_CONFIRMED)->count(),
+            'reservationsCheckedIn' => $reservations->where('status', Reservation::STATUS_CHECKED_IN)->count(),
+            'reservationsCompleted' => $reservations->where('status', Reservation::STATUS_COMPLETED)->count(),
+            'reservationsCancelled' => $reservations->where('status', Reservation::STATUS_CANCELLED)->count(),
+            'dpRevenueTotal' => (int) $paidPayments->where('type', Payment::TYPE_DP)->sum('amount'),
+            'finalRevenueTotal' => (int) $paidPayments->where('type', Payment::TYPE_PELUNASAN)->sum('amount'),
+            'pendingRevenueTotal' => (int) $payments->where('status', Payment::STATUS_PENDING)->sum('amount'),
+            'stockInTotal' => (int) $stockMovements->where('type', StockMovement::TYPE_IN)->sum('quantity'),
+            'stockOutTotal' => (int) $stockMovements->where('type', StockMovement::TYPE_OUT)->sum('quantity'),
+            'emailSentTotal' => $notificationLogs->where('status', NotificationLog::STATUS_SENT)->count(),
+            'emailFailedTotal' => $notificationLogs->where('status', NotificationLog::STATUS_FAILED)->count(),
+        ];
+
         return [
-            'storeName' => config('app.name', 'Cat Care Konsultasi'),
+            'storeName' => config('app.name', 'BCR Petcare'),
             'posEnabled' => $posEnabled,
+            'clinicRoomName' => PracticeSchedule::singleRoomName(),
+            'daysMap' => PracticeSchedule::DAYS,
             'dpAmount' => (int) config('catcare.dp_amount', 50000),
             'initialTab' => $overrides['initialTab'] ?? 'dashboard',
             'initialOrderId' => $initialOrderId,
@@ -194,11 +275,24 @@ class AdminWorkspaceService
                 'productsBase' => $user->isAdmin() ? url('/admin/products') : null,
                 'usersStore' => $user->isAdmin() ? route('admin.users.store') : null,
                 'usersBase' => $user->isAdmin() ? url('/admin/users') : null,
+                'practiceSchedulesStore' => $user->isAdmin() ? route('dokter.practice-schedules.store') : null,
+                'practiceSchedulesBase' => $user->isAdmin() ? url('/dokter/practice-schedules') : null,
+                'chatbotReferencesStore' => $user->isAdmin() ? route('admin.chatbot-references.store') : null,
+                'chatbotReferencesBase' => $user->isAdmin() ? url('/admin/chatbot-references') : null,
+                'reservationsBase' => $user->isAdmin() ? url('/admin/reservations') : null,
+                'reservationsScanQr' => $user->isAdmin() ? route('admin.reservations.scan-qr') : null,
+                'paymentsBase' => $user->isAdmin() ? url('/admin/payments') : null,
+                'reportsExportBase' => $user->isAdmin() ? route('admin.reports.export') : null,
                 'tabUrls' => [
                     'dashboard' => route('admin.dashboard'),
                     'pos' => $posEnabled ? route('admin.pos.index') : null,
                     'orders' => $posEnabled ? route('admin.transactions.index') : null,
                     'products' => route('admin.products.index'),
+                    'schedules' => $user->isAdmin() ? route('admin.schedules.index') : null,
+                    'reservations' => $user->isAdmin() ? route('admin.reservations.index') : null,
+                    'payments' => $user->isAdmin() ? route('admin.payments.index') : null,
+                    'references' => $user->isAdmin() ? route('admin.chatbot-references.index') : null,
+                    'reports' => $user->isAdmin() ? route('admin.reports.index') : null,
                     'users' => $user->isAdmin() ? route('admin.users.index') : null,
                 ],
             ],
@@ -212,6 +306,23 @@ class AdminWorkspaceService
             'products' => $products->map(fn (Product $p) => $this->formatProduct($p))->values()->all(),
             'orders' => $posEnabled ? $recentTransactions->map(fn (Transaction $tx) => $this->formatOrder($tx))->values()->all() : [],
             'managedUsers' => $allUsers->map(fn (User $u) => $this->formatManagedUser($u))->values()->all(),
+            'doctors' => $doctorUsers->map(fn (User $doc) => [
+                'id' => $doc->id,
+                'name' => $doc->name,
+                'email' => $doc->email,
+                'specialization' => $doc->doctorProfile?->specialization ?? 'Kucing & Anjing (Umum)',
+                'isAvailable' => $doc->doctorProfile ? (bool) $doc->doctorProfile->is_available : true,
+                'roomName' => PracticeSchedule::singleRoomName(),
+                'hue' => $this->hueFor($doc->name.$doc->email),
+            ])->values()->all(),
+            'practiceSchedules' => $practiceSchedules->map(fn (PracticeSchedule $s) => $s->toWorkspaceArray())->values()->all(),
+            'stockMovements' => $stockMovements->map(fn (StockMovement $m) => $m->toWorkspaceArray())->values()->all(),
+            'chatbotReferences' => $chatbotReferences->map(fn (ChatbotReference $r) => $r->toWorkspaceArray())->values()->all(),
+            'chatbotReferenceCategories' => ChatbotReference::CATEGORIES,
+            'reservations' => $reservations->map(fn (Reservation $r) => $r->toWorkspaceArray())->values()->all(),
+            'payments' => $payments->map(fn (Payment $p) => $p->toWorkspaceArray())->values()->all(),
+            'notificationLogs' => $notificationLogs->map(fn (NotificationLog $l) => $l->toWorkspaceArray())->values()->all(),
+            'reportSummary' => $reportSummary,
             'notices' => $recentTxNotices->concat($lowStockNotices)->values()->all(),
             'analytics' => [
                 'currentYear' => $currentYear,
@@ -235,6 +346,11 @@ class AdminWorkspaceService
                 'activeUsersCount' => $allUsers->filter(fn (User $u) => $u->isActive())->count(),
                 'doctorsCount' => $allUsers->where('role', User::ROLE_DOKTER)->count(),
                 'customersCount' => $allUsers->where('role', User::ROLE_CUSTOMER)->count(),
+                'activeSchedulesCount' => $practiceSchedules->where('is_active', true)->count(),
+                'activeReferencesCount' => $chatbotReferences->where('is_active', true)->count(),
+                'pendingDpCount' => $reservations->where('status', Reservation::STATUS_PENDING_DP)->count(),
+                'confirmedReservationsCount' => $reservations->whereIn('status', [Reservation::STATUS_CONFIRMED, Reservation::STATUS_CHECKED_IN])->count(),
+                'pendingPaymentsCount' => $payments->where('status', Payment::STATUS_PENDING)->count(),
                 'monthlyRevenue' => [
                     'cur' => $monthlyCur,
                     'prev' => $monthlyPrev,
@@ -289,11 +405,13 @@ class AdminWorkspaceService
     {
         return [
             'id' => $product->id,
+            'sku' => $product->sku,
             'name' => $product->name,
             'category' => $product->category,
             'price' => $product->price,
             'stock' => $product->stock,
             'description' => $product->description,
+            'isActive' => (bool) $product->is_active,
             'hue' => $this->hueFor($product->category.$product->name),
         ];
     }
@@ -313,7 +431,7 @@ class AdminWorkspaceService
             'id' => $tx->id,
             'invoiceCode' => $tx->invoice_code,
             'customer' => $customer,
-            'cashier' => $tx->user?->name ?? 'Kasir',
+            'cashier' => $tx->user?->name ?? 'Admin',
             'hue' => $this->hueFor($customer.$tx->invoice_code),
             'channel' => 'store',
             'payment' => $tx->payment_method,

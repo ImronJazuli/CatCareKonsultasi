@@ -12,81 +12,72 @@ class KasirRoleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_kasir_and_admin_are_redirected_to_unified_admin_workspace(): void
+    public function test_admin_can_access_all_kasir_routes_and_legacy_kasir_redirects(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
-        $kasir = User::factory()->kasir()->create();
         $admin = User::factory()->admin()->create();
+        $product = Product::factory()->create();
 
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->get('/dashboard')
-            ->assertRedirect(route('admin.dashboard', absolute: false));
-
-        $this->actingAs($kasir)
-            ->get('/kasir')
             ->assertRedirect(route('admin.dashboard', absolute: false));
 
         $this->actingAs($admin)
             ->get('/kasir')
             ->assertRedirect(route('admin.dashboard', absolute: false));
-    }
 
-    public function test_kasir_can_access_admin_workspace_data_and_chat_but_not_product_crud(): void
-    {
-        config(['catcare.pos_enabled' => true]);
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('admin-workspace-root');
+        $this->actingAs($admin)->get('/admin/pos')->assertOk()->assertSee('admin-workspace-root');
+        $this->actingAs($admin)->get('/admin/products')->assertOk();
+        $this->actingAs($admin)->get('/admin/transactions')->assertOk();
+        $this->actingAs($admin)->get('/chat')->assertOk();
 
-        $kasir = User::factory()->kasir()->create();
-        $product = Product::factory()->create();
-
-        $this->actingAs($kasir)->get('/admin')->assertOk()->assertSee('admin-workspace-root');
-        $this->actingAs($kasir)->get('/admin/products')->assertOk();
-
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->getJson('/admin/data')
             ->assertOk()
-            ->assertJsonPath('user.role', User::ROLE_KASIR)
-            ->assertJsonPath('user.canManageProducts', false)
-            ->assertJsonPath('urls.productsStore', null);
+            ->assertJsonPath('posEnabled', true)
+            ->assertJsonPath('user.role', User::ROLE_ADMIN)
+            ->assertJsonPath('user.canManageProducts', true)
+            ->assertJsonPath('urls.checkout', route('admin.pos.store'))
+            ->assertJsonPath('urls.productsStore', route('admin.products.store'));
 
-        $this->actingAs($kasir)->get('/chat')->assertOk();
-
-        // Product CRUD remains strictly admin-only
-        $this->actingAs($kasir)->get('/admin/products/create')->assertForbidden();
-        $this->actingAs($kasir)->postJson('/admin/products', [])->assertForbidden();
-        $this->actingAs($kasir)->get("/admin/products/{$product->id}/edit")->assertForbidden();
-        $this->actingAs($kasir)->patchJson("/admin/products/{$product->id}", [])->assertForbidden();
-        $this->actingAs($kasir)->deleteJson("/admin/products/{$product->id}")->assertForbidden();
+        $this->actingAs($admin)->get('/admin/products/create')->assertOk();
+        $this->actingAs($admin)->get("/admin/products/{$product->id}/edit")->assertOk();
     }
 
-    public function test_customer_cannot_access_admin_or_kasir_endpoints(): void
+    public function test_customer_and_retired_kasir_role_cannot_access_admin_or_kasir_endpoints(): void
     {
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $legacyKasir = User::factory()->create(['role' => 'kasir']);
         $product = Product::factory()->create(['price' => 30000, 'stock' => 5]);
 
-        $this->actingAs($customer)->get('/kasir')->assertForbidden();
-        $this->actingAs($customer)->get('/admin')->assertForbidden();
-        $this->actingAs($customer)->getJson('/admin/data')->assertForbidden();
-        $this->actingAs($customer)->postJson('/admin/pos', [
-            'payment_method' => 'Tunai',
-            'paid_amount' => 30000,
-            'items' => [['product_id' => $product->id, 'quantity' => 1]],
-        ])->assertForbidden();
-        $this->actingAs($customer)->patchJson('/admin/profile', [
-            'name' => 'Hacker',
-            'email' => $customer->email,
-        ])->assertForbidden();
+        foreach ([$customer, $legacyKasir] as $user) {
+            $this->actingAs($user)->get('/kasir')->assertForbidden();
+            $this->actingAs($user)->get('/admin')->assertForbidden();
+            $this->actingAs($user)->get('/admin/pos')->assertForbidden();
+            $this->actingAs($user)->getJson('/admin/data')->assertForbidden();
+            $this->actingAs($user)->postJson('/admin/pos', [
+                'payment_method' => 'Tunai',
+                'paid_amount' => 30000,
+                'items' => [['product_id' => $product->id, 'quantity' => 1]],
+            ])->assertForbidden();
+            $this->actingAs($user)->patchJson('/admin/profile', [
+                'name' => 'Unauthorized',
+                'email' => $user->email,
+            ])->assertForbidden();
+        }
+
+        // Peran 'kasir' yang sudah pensiun juga tidak bisa mengakses /dashboard ataupun /chat
+        $this->actingAs($legacyKasir)->get('/dashboard')->assertForbidden();
+        $this->actingAs($legacyKasir)->get('/chat')->assertForbidden();
     }
 
-    public function test_kasir_can_checkout_pos_transaction_and_view_receipt(): void
+    public function test_admin_can_checkout_pos_transaction_via_json_and_view_receipt(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
-        $kasir = User::factory()->kasir()->create(['name' => 'Siti Kasir']);
+        $admin = User::factory()->admin()->create(['name' => 'Admin Pengelola']);
         $p1 = Product::factory()->create(['name' => 'Royal Canin 400g', 'price' => 89000, 'stock' => 10]);
         $p2 = Product::factory()->create(['name' => 'Kalung Kucing', 'price' => 25000, 'stock' => 4]);
 
-        $response = $this->actingAs($kasir)->postJson('/admin/pos', [
+        $response = $this->actingAs($admin)->postJson('/admin/pos', [
             'customer_name' => 'Andi',
             'notes' => 'Titip pakan',
             'payment_method' => 'Tunai',
@@ -99,38 +90,36 @@ class KasirRoleTest extends TestCase
 
         $response->assertCreated()
             ->assertJsonPath('transaction.customer', 'Andi')
-            ->assertJsonPath('transaction.cashier', 'Siti Kasir')
+            ->assertJsonPath('transaction.cashier', 'Admin Pengelola')
             ->assertJsonPath('transaction.totalAmount', 139000)
             ->assertJsonPath('transaction.changeAmount', 11000)
             ->assertJsonPath('dashboard.analytics.todayTransactionsCount', 1)
             ->assertJsonPath('dashboard.analytics.todaySales', 139000);
 
         $transaction = Transaction::firstOrFail();
-        $this->assertSame($kasir->id, $transaction->user_id);
+        $this->assertSame($admin->id, $transaction->user_id);
         $this->assertSame(9, $p1->fresh()->stock);
         $this->assertSame(2, $p2->fresh()->stock);
 
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->get(route('kasir.transactions.receipt', $transaction))
             ->assertRedirect(route('admin.transactions.receipt', $transaction, absolute: false));
 
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->get(route('admin.transactions.receipt', $transaction))
             ->assertOk()
             ->assertSee($transaction->invoice_code)
-            ->assertSee('Siti Kasir')
+            ->assertSee('Admin Pengelola')
             ->assertSee('139.000')
             ->assertSee(route('admin.pos.index', absolute: false));
     }
 
-    public function test_kasir_pos_rejects_insufficient_stock_and_underpayment(): void
+    public function test_admin_pos_json_rejects_insufficient_stock_and_underpayment(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
-        $kasir = User::factory()->kasir()->create();
+        $admin = User::factory()->admin()->create();
         $product = Product::factory()->create(['name' => 'Pasir Kucing', 'price' => 60000, 'stock' => 2]);
 
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->postJson('/admin/pos', [
                 'payment_method' => 'QRIS',
                 'paid_amount' => 180000,
@@ -139,7 +128,7 @@ class KasirRoleTest extends TestCase
             ->assertStatus(422)
             ->assertJsonValidationErrors(['items']);
 
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->postJson('/admin/pos', [
                 'payment_method' => 'Tunai',
                 'paid_amount' => 50000,
@@ -152,24 +141,22 @@ class KasirRoleTest extends TestCase
         $this->assertSame(2, $product->fresh()->stock);
     }
 
-    public function test_kasir_can_update_profile_without_changing_role(): void
+    public function test_admin_can_update_profile_without_changing_role(): void
     {
-        config(['catcare.pos_enabled' => true]);
+        $admin = User::factory()->admin()->create(['email' => 'admin.shift@catcare.test']);
 
-        $kasir = User::factory()->kasir()->create(['email' => 'kasir@catcare.test']);
-
-        $this->actingAs($kasir)
+        $this->actingAs($admin)
             ->patchJson('/admin/profile', [
-                'name' => 'Kasir Shift Pagi',
-                'email' => 'kasir@catcare.test',
-                'role' => User::ROLE_ADMIN,
+                'name' => 'Admin Shift Pagi',
+                'email' => 'admin.shift@catcare.test',
+                'role' => User::ROLE_CUSTOMER,
             ])
             ->assertOk()
-            ->assertJsonPath('user.name', 'Kasir Shift Pagi')
-            ->assertJsonPath('user.role', User::ROLE_KASIR);
+            ->assertJsonPath('user.name', 'Admin Shift Pagi')
+            ->assertJsonPath('user.role', User::ROLE_ADMIN);
 
-        $this->assertSame('Kasir Shift Pagi', $kasir->fresh()->name);
-        $this->assertSame(User::ROLE_KASIR, $kasir->fresh()->role);
+        $this->assertSame('Admin Shift Pagi', $admin->fresh()->name);
+        $this->assertSame(User::ROLE_ADMIN, $admin->fresh()->role);
     }
 
     public function test_admin_can_manage_products_via_json_api_in_admin_workspace(): void
@@ -184,7 +171,7 @@ class KasirRoleTest extends TestCase
 
         $createRes = $this->actingAs($admin)->postJson('/admin/products', [
             'name' => 'Sampo Kucing Anti Jamur',
-            'category' => 'Perawatan & Kebersihan',
+            'category' => 'Aksesoris',
             'price' => 65000,
             'stock' => 12,
             'description' => 'Formulanya lembut untuk kulit sensitif.',
@@ -199,7 +186,7 @@ class KasirRoleTest extends TestCase
         $this->actingAs($admin)
             ->patchJson("/admin/products/{$productId}", [
                 'name' => 'Sampo Kucing Anti Jamur 250ml',
-                'category' => 'Perawatan & Kebersihan',
+                'category' => 'Aksesoris',
                 'price' => 70000,
                 'stock' => 8,
                 'description' => 'Kemasan baru 250ml.',
@@ -214,11 +201,10 @@ class KasirRoleTest extends TestCase
             ->assertJsonPath('dashboard.analytics.totalProductsCount', 0);
     }
 
-    public function test_kasir_and_pos_routes_are_blocked_when_pos_flag_is_disabled(): void
+    public function test_pos_routes_can_still_be_disabled_via_pos_flag(): void
     {
         config(['catcare.pos_enabled' => false]);
 
-        $kasir = User::factory()->kasir()->create();
         $admin = User::factory()->admin()->create();
         $product = Product::factory()->create(['price' => 30000, 'stock' => 5]);
 
@@ -232,14 +218,6 @@ class KasirRoleTest extends TestCase
             'change_amount' => 0,
         ]);
 
-        // Role kasir dinonaktifkan saat pos_enabled = false
-        $this->actingAs($kasir)->get('/dashboard')->assertForbidden();
-        $this->actingAs($kasir)->get('/kasir')->assertForbidden();
-        $this->actingAs($kasir)->get('/admin')->assertForbidden();
-        $this->actingAs($kasir)->get('/admin/products')->assertForbidden();
-        $this->actingAs($kasir)->get('/chat')->assertForbidden();
-
-        // Admin tetap bisa akses /admin & /admin/products, tetapi rute POS/Transaksi diblokir
         $this->actingAs($admin)->get('/admin')->assertOk();
         $this->actingAs($admin)->getJson('/admin/data')
             ->assertOk()

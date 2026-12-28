@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -17,11 +18,13 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'sku' => ['nullable', 'string', 'max:50', Rule::unique('products', 'sku')],
             'name' => ['required', 'string', 'max:150'],
-            'category' => ['required', 'string', 'max:80'],
+            'category' => ['required', 'string', Rule::in(config('catcare.product_categories', ['Aksesoris', 'Makanan']))],
             'price' => ['required', 'integer', 'min:0', 'max:1000000000'],
             'stock' => ['required', 'integer', 'min:0', 'max:1000000'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'is_active' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -31,9 +34,11 @@ class StoreProductRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'sku.unique' => 'Kode SKU sudah digunakan produk lain.',
             'name.required' => 'Nama produk wajib diisi.',
             'name.max' => 'Nama produk maksimal 150 karakter.',
             'category.required' => 'Kategori produk wajib diisi.',
+            'category.in' => 'Kategori gerai hanya mendukung Aksesoris dan Makanan.',
             'price.required' => 'Harga produk wajib diisi.',
             'price.integer' => 'Harga harus berupa angka bulat Rupiah.',
             'price.min' => 'Harga tidak boleh kurang dari 0.',

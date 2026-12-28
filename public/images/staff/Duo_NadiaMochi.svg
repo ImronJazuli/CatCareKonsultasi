@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180">
+  <title>Duo drh. Nadia &amp; Mochi</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M43 68C43 30 62 22 82 22C102 22 121 30 121 68C126 88 120 106 106 112L120 118C130 124 132 142 130 158L34 158C32 142 34 124 44 118L58 112C44 106 38 88 43 68Z"/>
+      <circle cx="164" cy="124" r="32"/>
+      <path d="M138 108L140 87L158 98ZM190 108L188 87L170 98Z"/>
+    </g>
+    <path d="M42 70C42 30 62 20 82 20C102 20 122 30 122 70C126 92 118 112 102 118L62 118C46 112 38 92 42 70Z" fill="#D8CFFC" stroke="#232142" stroke-width="4.5"/>
+    <path d="M36 158C35 126 47 110 64 108L100 108C117 110 129 126 128 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M64 108L82 142L100 108Z" fill="#8FD4C1" stroke="#232142" stroke-width="3.8"/>
+    <path d="M56 109L78 146L64 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M108 109L86 146L100 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="98" y="132" width="17" height="10" rx="3" fill="#F2B6DF" stroke="#232142" stroke-width="2.4"/>
+    <line x1="102" y1="137" x2="111" y2="137" stroke="#232142" stroke-width="2"/>
+    <path d="M55 68C55 48 68 42 82 42C96 42 109 48 109 68C109 88 98 99 82 99C66 99 55 88 55 68Z" fill="#FFE2CC" stroke="#232142" stroke-width="4"/>
+    <path d="M54 54Q82 36 110 54" fill="none" stroke="#B5A1F5" stroke-width="4.5" opacity="0.65"/>
+    <path d="M50 96C60 112 74 117 82 117C90 117 104 112 114 96" fill="none" stroke="#B5A1F5" stroke-width="3.5" opacity="0.55"/>
+    <path d="M64.0 74.0q6-9 12 0" fill="none" stroke="#232142" stroke-width="3.8"/>
+    <path d="M88.0 74.0q6-9 12 0" fill="none" stroke="#232142" stroke-width="3.8"/>
+    <ellipse cx="64" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="100" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M73 86q9 9 18 0" fill="none" stroke="#232142" stroke-width="3.6"/>
+    <path d="M65 61q5-3 9 0M90 61q4-3 9 0" fill="none" stroke="#232142" stroke-width="2.4"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M62 108C60 130 74 138 82 138C90 138 104 130 102 108" fill="none" stroke="#6E56CF" stroke-width="3.8"/>
+    <path d="M82 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="82" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="82" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <g transform="translate(164,126) scale(1.15)">
+      <path d="M-18 -10L-21 -26L-6 -18Q0 -20 6 -18L21 -26L18 -10C26 -2 26 12 18 20C12 26 -12 26 -18 20C-26 12 -26 -2 -18 -10Z" fill="#FFFFFF" stroke="#232142" stroke-width="3.13"/>
+      <path d="M-16 -12L-17 -21L-8 -16Z" fill="#F2B6DF" stroke="#232142" stroke-width="1.57"/>
+      <path d="M16 -12L17 -21L8 -16Z" fill="#F2B6DF" stroke="#232142" stroke-width="1.57"/>
+      <ellipse cx="-14" cy="6" rx="4.5" ry="2.6" fill="#F2B6DF" opacity="0.8"/>
+      <ellipse cx="14" cy="6" rx="4.5" ry="2.6" fill="#F2B6DF" opacity="0.8"/>
+      <path d="M-12 -1q4-6 8 0M4 -1q4-6 8 0" fill="none" stroke="#232142" stroke-width="3.1"/><path d="M-6 6q6 8 12 0Z" fill="#EC7EA6" stroke="#232142" stroke-width="2.2"/>
+      <path d="M-3 3h6l-3 3.5Z" fill="#EC7EA6" stroke="#232142" stroke-width="1.3"/>
+    </g>
+    <path d="M30.0 31.0L32.9 37.1L39.0 40.0L32.9 42.9L30.0 49.0L27.1 42.9L21.0 40.0L27.1 37.1Z" fill="#FCD34D" stroke="#232142" stroke-width="2.2"/>
+    <path d="M182.0 44.0L185.2 50.8L192.0 54.0L185.2 57.2L182.0 64.0L178.8 57.2L172.0 54.0L178.8 50.8Z" fill="#F2B6DF" stroke="#232142" stroke-width="2.2"/>
+    <path transform="translate(140,42) scale(0.85)" d="M0 7 C-9 1 -13 -6 -7 -10 C-3 -12 0 -9 0 -6 C0 -9 3 -12 7 -10 C13 -6 9 1 0 7Z" fill="#EC7EA6" stroke="#232142" stroke-width="3.06"/>
+  </g>
+</svg>

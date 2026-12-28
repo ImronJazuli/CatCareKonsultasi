@@ -1,9 +1,9 @@
 <x-guest-layout>
-    <x-slot name="title">Daftar Akun — Cat Care Konsultasi</x-slot>
+    <x-slot name="title">Daftar Akun — BCR Petcare</x-slot>
 
     <div class="mb-6">
         <h1 class="text-xl font-bold text-[#2a2a4a] tracking-tight">Daftar Akun Customer</h1>
-        <p class="mt-1 text-sm text-[#59597a]">Buat akun untuk berkonsultasi dengan Asisten Cat Care.</p>
+        <p class="mt-1 text-sm text-[#59597a]">Buat akun untuk berkonsultasi dengan Asisten BCR Petcare.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">

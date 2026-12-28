@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>drh. Nadia — Sehat &amp; Jempol</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M45 68C45 30 64 22 84 22C104 22 123 30 123 68C128 88 122 106 108 112L122 118C132 124 134 142 132 158L36 158C34 142 36 124 46 118L60 112C46 106 40 88 45 68Z"/>
+      <path d="M118 138Q134 130 140 116" stroke-width="22"/>
+      <circle cx="142" cy="112" r="14"/>
+      <circle cx="146" cy="56" r="16"/>
+    </g>
+    <path d="M44 70C44 30 64 20 84 20C104 20 124 30 124 70C128 92 120 112 104 118L64 118C48 112 40 92 44 70Z" fill="#F2B6DF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M38 158C37 126 49 110 66 108L102 108C119 110 131 126 130 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M66 108L84 142L102 108Z" fill="#8FD4C1" stroke="#232142" stroke-width="3.8"/>
+    <path d="M58 109L80 146L66 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M110 109L88 146L102 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="100" y="132" width="17" height="10" rx="3" fill="#F2B6DF" stroke="#232142" stroke-width="2.4"/>
+    <line x1="104" y1="137" x2="113" y2="137" stroke="#232142" stroke-width="2"/>
+    <path d="M57 68C57 48 70 42 84 42C98 42 111 48 111 68C111 88 100 99 84 99C68 99 57 88 57 68Z" fill="#FFE2CC" stroke="#232142" stroke-width="4"/>
+    <path d="M56 54Q84 36 112 54" fill="none" stroke="#D88CBE" stroke-width="4.5" opacity="0.65"/>
+    <path d="M52 96C62 112 76 117 84 117C92 117 106 112 116 96" fill="none" stroke="#D88CBE" stroke-width="3.5" opacity="0.55"/>
+    <path d="M66.0 74.0q6-9 12 0" fill="none" stroke="#232142" stroke-width="3.8"/>
+    <path d="M90.0 74.0q6-9 12 0" fill="none" stroke="#232142" stroke-width="3.8"/>
+    <ellipse cx="66" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="102" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M75 86q9 9 18 0" fill="none" stroke="#232142" stroke-width="3.6"/>
+    <path d="M67 61q5-3 9 0M92 61q4-3 9 0" fill="none" stroke="#232142" stroke-width="2.4"/>
+    <path d="M64 108C62 130 76 138 84 138C92 138 106 130 104 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M64 108C62 130 76 138 84 138C92 138 106 130 104 108" fill="none" stroke="#6E56CF" stroke-width="3.8"/>
+    <path d="M84 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="84" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="84" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <path d="M118 138Q134 130 140 116" fill="none" stroke="#232142" stroke-width="17"/>
+    <path d="M118 138Q134 130 140 116" fill="none" stroke="#FFFFFF" stroke-width="9.5"/>
+    <circle cx="142" cy="112" r="10.5" fill="#FFE2CC" stroke="#232142" stroke-width="3.8"/>
+    <path d="M138 104C138 91 146 88 148 96L146 108" fill="#FFE2CC" stroke="#232142" stroke-width="3.6"/>
+    <circle cx="146" cy="56" r="15" fill="#8FD4C1" stroke="#232142" stroke-width="3.6"/>
+    <path d="M139.5 56.5l4.5 4.8 8.5-9.5" fill="none" stroke="#134E4A" stroke-width="4"/>
+    <path d="M28.0 41.0L30.9 47.1L37.0 50.0L30.9 52.9L28.0 59.0L25.1 52.9L19.0 50.0L25.1 47.1Z" fill="#FCD34D" stroke="#232142" stroke-width="2.2"/>
+    <path d="M36.0 104.0L37.9 108.1L42.0 110.0L37.9 111.9L36.0 116.0L34.1 111.9L30.0 110.0L34.1 108.1Z" fill="#F2B6DF" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

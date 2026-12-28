@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Cone Bunga Pemulihan</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <circle cx="134.0" cy="90.0" r="22"/>
+      <circle cx="121.1" cy="121.1" r="22"/>
+      <circle cx="90.0" cy="134.0" r="22"/>
+      <circle cx="58.9" cy="121.1" r="22"/>
+      <circle cx="46.0" cy="90.0" r="22"/>
+      <circle cx="58.9" cy="58.9" r="22"/>
+      <circle cx="90.0" cy="46.0" r="22"/>
+      <circle cx="121.1" cy="58.9" r="22"/>
+    </g>
+    <ellipse cx="134.0" cy="90.0" rx="26" ry="19" transform="rotate(0 134.0 90.0)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="121.1" cy="121.1" rx="26" ry="19" transform="rotate(45 121.1 121.1)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="90.0" cy="134.0" rx="26" ry="19" transform="rotate(90 90.0 134.0)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="58.9" cy="121.1" rx="26" ry="19" transform="rotate(135 58.9 121.1)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="46.0" cy="90.0" rx="26" ry="19" transform="rotate(180 46.0 90.0)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="58.9" cy="58.9" rx="26" ry="19" transform="rotate(225 58.9 58.9)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="90.0" cy="46.0" rx="26" ry="19" transform="rotate(270 90.0 46.0)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <ellipse cx="121.1" cy="58.9" rx="26" ry="19" transform="rotate(315 121.1 58.9)" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <circle cx="90" cy="90" r="36" fill="#FCD34D" stroke="#232142" stroke-width="4.5"/>
+    <circle cx="90" cy="90" r="21" fill="#E9E5FF" stroke="#232142" stroke-width="4"/>
+    <path d="M76 90q14 14 28 0" fill="none" stroke="#232142" stroke-width="3" opacity="0.25"/>
+    <path d="M144.0 26.0L146.6 31.4L152.0 34.0L146.6 36.6L144.0 42.0L141.4 36.6L136.0 34.0L141.4 31.4Z" fill="#F2B6DF" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

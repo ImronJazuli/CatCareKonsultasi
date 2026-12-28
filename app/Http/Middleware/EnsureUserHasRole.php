@@ -31,16 +31,6 @@ class EnsureUserHasRole
             abort(403, 'Akun Anda sedang dinonaktifkan oleh Administrator.');
         }
 
-        if ($user->isKasir() && ! config('catcare.pos_enabled', false)) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'message' => 'Peran kasir dinonaktifkan saat modul Kasir POS dimatikan.',
-                ], 403);
-            }
-
-            abort(403, 'Peran kasir dinonaktifkan saat modul Kasir POS dimatikan.');
-        }
-
         if (! in_array($user->role, $roles, true)) {
             if ($request->expectsJson()) {
                 return response()->json([

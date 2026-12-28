@@ -23,6 +23,7 @@ class SendChatMessageRequest extends FormRequest
     {
         return [
             'message' => ['required', 'string', 'max:2000'],
+            'pet_id' => ['nullable', 'integer'],
         ];
     }
 

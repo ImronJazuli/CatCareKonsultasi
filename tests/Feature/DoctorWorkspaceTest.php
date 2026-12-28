@@ -56,12 +56,12 @@ class DoctorWorkspaceTest extends TestCase
         $this->actingAs($dokter)->get('/kasir')->assertForbidden();
     }
 
-    public function test_customer_and_kasir_cannot_access_dokter_endpoints(): void
+    public function test_customer_and_non_dokter_cannot_access_dokter_endpoints(): void
     {
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
-        $kasir = User::factory()->kasir()->create();
+        $legacyKasir = User::factory()->create(['role' => 'kasir']);
 
-        foreach ([$customer, $kasir] as $user) {
+        foreach ([$customer, $legacyKasir] as $user) {
             $this->actingAs($user)->get('/dokter')->assertForbidden();
             $this->actingAs($user)->getJson('/dokter/data')->assertForbidden();
             $this->actingAs($user)->postJson('/dokter/consultations', [])->assertForbidden();
@@ -159,7 +159,7 @@ class DoctorWorkspaceTest extends TestCase
             ])
             ->assertOk()
             ->assertJsonPath('user.role', User::ROLE_DOKTER)
-            ->assertJsonPath('user.profile.roomName', 'Poli Utama')
+            ->assertJsonPath('user.profile.roomName', config('catcare.clinic_room_name'))
             ->assertJsonPath('user.profile.isAvailable', false);
 
         $this->assertSame(User::ROLE_DOKTER, $dokter1->fresh()->role);
@@ -176,7 +176,7 @@ class DoctorWorkspaceTest extends TestCase
             ])
             ->assertOk();
 
-        $this->assertSame('Poli Bedah 3', $dokter2->fresh()->doctorProfile->room_name);
+        $this->assertSame(config('catcare.clinic_room_name'), $dokter2->fresh()->doctorProfile->room_name);
     }
 
     public function test_customer_can_request_consultation_and_see_it_on_dashboard(): void

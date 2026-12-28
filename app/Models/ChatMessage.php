@@ -12,13 +12,28 @@ class ChatMessage extends Model
 
     protected $fillable = [
         'user_id',
+        'pet_id',
         'role',
+        'response_mode',
         'content',
+        'reference_ids',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'reference_ids' => 'array',
+        ];
+    }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function pet(): BelongsTo
+    {
+        return $this->belongsTo(Pet::class);
     }
 
     /**

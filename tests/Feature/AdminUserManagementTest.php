@@ -79,7 +79,7 @@ class AdminUserManagementTest extends TestCase
         $this->actingAs($admin)->postJson('/admin/users', [
             'name' => 'Kasir Ditolak',
             'email' => 'kasir.ditolak@catcare.test',
-            'role' => User::ROLE_KASIR,
+            'role' => 'kasir',
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ])->assertStatus(422)->assertJsonValidationErrors('role');
@@ -128,12 +128,10 @@ class AdminUserManagementTest extends TestCase
     {
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
         $dokter = User::factory()->dokter()->create();
-        $kasir = User::factory()->kasir()->create();
+        $legacyKasir = User::factory()->create(['role' => 'kasir']);
         $target = User::factory()->create();
 
-        config(['catcare.pos_enabled' => true]);
-
-        foreach ([$customer, $dokter, $kasir] as $user) {
+        foreach ([$customer, $dokter, $legacyKasir] as $user) {
             $this->actingAs($user)->get('/admin/users')->assertForbidden();
             $this->actingAs($user)->postJson('/admin/users', [])->assertForbidden();
             $this->actingAs($user)->patchJson("/admin/users/{$target->id}", [])->assertForbidden();
@@ -151,6 +149,6 @@ class AdminUserManagementTest extends TestCase
             ->getJson('/admin/data')
             ->assertOk()
             ->assertJsonPath('dpAmount', 75000)
-            ->assertJsonPath('posEnabled', false);
+            ->assertJsonPath('posEnabled', true);
     }
 }

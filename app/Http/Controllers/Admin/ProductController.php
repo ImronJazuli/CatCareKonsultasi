@@ -6,10 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreProductRequest;
 use App\Http\Requests\Admin\UpdateProductRequest;
 use App\Models\Product;
+use App\Models\StockMovement;
 use App\Services\AdminWorkspaceService;
+use App\Services\StockMovementService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -33,9 +36,24 @@ class ProductController extends Controller
         ]);
     }
 
-    public function store(StoreProductRequest $request, AdminWorkspaceService $workspace): JsonResponse|RedirectResponse
-    {
+    public function store(
+        StoreProductRequest $request,
+        AdminWorkspaceService $workspace,
+        StockMovementService $stockService,
+    ): JsonResponse|RedirectResponse {
         $product = Product::create($request->validated());
+
+        if ((int) $product->stock > 0) {
+            $stockService->logDirectChange(
+                $product,
+                $request->user(),
+                0,
+                (int) $product->stock,
+                'admin_create',
+                $product->id,
+                'Stok awal saat tambah produk',
+            );
+        }
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -66,8 +84,23 @@ class ProductController extends Controller
         UpdateProductRequest $request,
         Product $product,
         AdminWorkspaceService $workspace,
+        StockMovementService $stockService,
     ): JsonResponse|RedirectResponse {
+        $stockBefore = (int) $product->stock;
         $product->update($request->validated());
+        $stockAfter = (int) $product->fresh()->stock;
+
+        if ($stockBefore !== $stockAfter) {
+            $stockService->logDirectChange(
+                $product,
+                $request->user(),
+                $stockBefore,
+                $stockAfter,
+                'admin_edit',
+                $product->id,
+                'Pembaruan jumlah stok melalui edit produk',
+            );
+        }
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -106,5 +139,45 @@ class ProductController extends Controller
         return redirect()
             ->route('admin.products.index')
             ->with('success', "Produk \"{$name}\" berhasil dihapus.");
+    }
+
+    public function adjustStock(
+        Request $request,
+        Product $product,
+        StockMovementService $stockService,
+        AdminWorkspaceService $workspace,
+    ): JsonResponse|RedirectResponse {
+        abort_unless($request->user()?->isAdmin(), 403);
+
+        $validated = $request->validate([
+            'type' => ['required', 'string', Rule::in(StockMovement::TYPES)],
+            'quantity' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'notes' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $movement = $stockService->adjustStock(
+            $product,
+            $request->user(),
+            $validated['type'],
+            (int) $validated['quantity'],
+            $validated['notes'] ?? null,
+        );
+
+        $freshProduct = $product->fresh();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => "Stok \"{$freshProduct->name}\" diperbarui ({$movement->stock_before} -> {$movement->stock_after}).",
+                'product' => $workspace->formatProduct($freshProduct),
+                'movement' => $movement->load(['product', 'user'])->toWorkspaceArray(),
+                'dashboard' => $workspace->buildPayload($request->user(), [
+                    'initialTab' => 'products',
+                ]),
+            ]);
+        }
+
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', "Stok \"{$freshProduct->name}\" berhasil disesuaikan.");
     }
 }

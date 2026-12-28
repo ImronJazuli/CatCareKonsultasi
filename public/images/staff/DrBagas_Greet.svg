@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>drh. Bagas — Menyapa</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M52 64C52 28 72 20 88 20C106 20 124 30 124 64L122 84C120 94 112 102 106 106L126 116C136 124 138 142 136 158L40 158C38 142 40 124 50 116L70 106C64 102 56 94 54 84Z"/>
+      <circle cx="146" cy="82" r="14"/>
+      <path d="M131 130C146 118 152 98 146 86" stroke-width="24"/>
+    </g>
+    <circle cx="58" cy="73" r="7.5" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <circle cx="118" cy="73" r="7.5" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <rect x="78" y="94" width="20" height="18" rx="6" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <path d="M42 158C41 126 53 110 70 108L106 108C123 110 135 126 134 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M70 108L88 142L106 108Z" fill="#6E56CF" stroke="#232142" stroke-width="3.8"/>
+    <path d="M62 109L84 146L70 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M114 109L92 146L106 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="104" y="132" width="17" height="10" rx="3" fill="#8FD4C1" stroke="#232142" stroke-width="2.4"/>
+    <line x1="108" y1="137" x2="117" y2="137" stroke="#232142" stroke-width="2"/>
+    <ellipse cx="88" cy="70" rx="29" ry="30" fill="#F5CBB0" stroke="#232142" stroke-width="4.4"/>
+    <path d="M57 66C54 38 72 23 90 23C110 23 123 37 119 66C114 52 104 45 93 48C82 51 72 46 64 58Z" fill="#3B2E47" stroke="#232142" stroke-width="4.2"/>
+    <path d="M76 33Q92 28 105 36" fill="none" stroke="#594869" stroke-width="3.6" opacity="0.8"/>
+    <ellipse cx="76" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="74.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="100" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="98.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+
+    <ellipse cx="69" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="107" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M79 86q9 9 18 0" fill="none" stroke="#232142" stroke-width="3.6"/>
+    <path d="M70 60q5-3.5 10-0.5M96 59.5q5-3 10 0.5" fill="none" stroke="#232142" stroke-width="2.8"/>
+    <path d="M68 108C66 130 80 138 88 138C96 138 110 130 108 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M68 108C66 130 80 138 88 138C96 138 110 130 108 108" fill="none" stroke="#8FD4C1" stroke-width="3.8"/>
+    <path d="M88 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="88" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="88" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <path d="M131 130C146 118 152 98 146 86" fill="none" stroke="#232142" stroke-width="18"/>
+    <path d="M131 130C146 118 152 98 146 86" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <circle cx="146" cy="82" r="10.5" fill="#F5CBB0" stroke="#232142" stroke-width="3.8"/>
+    <path d="M156 72q5-4 8-1M158 80q6 0 9 3" fill="none" stroke="#8FD4C1" stroke-width="2.8"/>
+
+    <path d="M28.0 36.0L30.6 41.4L36.0 44.0L30.6 46.6L28.0 52.0L25.4 46.6L20.0 44.0L25.4 41.4Z" fill="#8FD4C1" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

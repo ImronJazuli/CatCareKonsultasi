@@ -1,12 +1,12 @@
 <x-admin-layout>
-  <x-slot name="title">Tambah Produk — Cat Care Konsultasi</x-slot>
+  <x-slot name="title">Tambah Produk — BCR Petcare</x-slot>
 
   <x-slot name="header">
     <div class="flex items-start gap-3.5">
       <span class="m-shape-6 mt-1" style="--m-shape-size: 22px; background: var(--color-5);" aria-hidden="true"></span>
       <div>
         <h1 class="text-xl sm:text-2xl font-bold text-[#232142] tracking-tight">Tambah Produk Baru</h1>
-        <p class="text-sm text-[#55527a]">Lengkapi informasi produk yang akan dijual di kasir Cat Care.</p>
+        <p class="text-sm text-[#55527a]">Lengkapi informasi produk yang akan dijual di kasir BCR Petcare.</p>
       </div>
     </div>
     <a href="{{ route('admin.products.index') }}" class="m-btn-2"><span class="m-btn__label">Kembali</span></a>

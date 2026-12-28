@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>drh. Bagas — Resep Digital</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M44 64C44 28 64 20 80 20C98 20 116 30 116 64L114 84C112 94 104 102 98 106L118 116C128 124 130 142 128 158L32 158C30 142 32 124 42 116L62 106C56 102 48 94 46 84Z"/>
+      <rect x="116" y="88" width="46" height="58" rx="8"/>
+    </g>
+    <circle cx="50" cy="73" r="7.5" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <circle cx="110" cy="73" r="7.5" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <rect x="70" y="94" width="20" height="18" rx="6" fill="#F5CBB0" stroke="#232142" stroke-width="4"/>
+    <path d="M34 158C33 126 45 110 62 108L98 108C115 110 127 126 126 158Z" fill="#FFFFFF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M62 108L80 142L98 108Z" fill="#8FD4C1" stroke="#232142" stroke-width="3.8"/>
+    <path d="M54 109L76 146L62 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <path d="M106 109L84 146L98 158" fill="none" stroke="#232142" stroke-width="3.5"/>
+    <rect x="96" y="132" width="17" height="10" rx="3" fill="#8FD4C1" stroke="#232142" stroke-width="2.4"/>
+    <line x1="100" y1="137" x2="109" y2="137" stroke="#232142" stroke-width="2"/>
+    <ellipse cx="80" cy="70" rx="29" ry="30" fill="#F5CBB0" stroke="#232142" stroke-width="4.4"/>
+    <path d="M49 66C46 38 64 23 82 23C102 23 115 37 111 66C106 52 96 45 85 48C74 51 64 46 56 58Z" fill="#3B2E47" stroke="#232142" stroke-width="4.2"/>
+    <path d="M68 33Q84 28 97 36" fill="none" stroke="#594869" stroke-width="3.6" opacity="0.8"/>
+    <ellipse cx="68" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="66.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="92" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="90.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <circle cx="68" cy="72" r="9.2" fill="#DBEAFE" fill-opacity="0.22" stroke="#232142" stroke-width="2.6"/>
+    <circle cx="92" cy="72" r="9.2" fill="#DBEAFE" fill-opacity="0.22" stroke="#232142" stroke-width="2.6"/>
+    <line x1="77.2" y1="72" x2="82.8" y2="72" stroke="#232142" stroke-width="2.6"/>
+
+    <ellipse cx="61" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="99" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M71 86q9 9 18 0" fill="none" stroke="#232142" stroke-width="3.6"/>
+    <path d="M62 60q5-3.5 10-0.5M88 59.5q5-3 10 0.5" fill="none" stroke="#232142" stroke-width="2.8"/>
+    <path d="M60 108C58 130 72 138 80 138C88 138 102 130 100 108" fill="none" stroke="#232142" stroke-width="8"/>
+    <path d="M60 108C58 130 72 138 80 138C88 138 102 130 100 108" fill="none" stroke="#8FD4C1" stroke-width="3.8"/>
+    <path d="M80 138v10" fill="none" stroke="#232142" stroke-width="6"/>
+    <circle cx="80" cy="150" r="7.5" fill="#FCD34D" stroke="#232142" stroke-width="3.2"/>
+    <circle cx="80" cy="150" r="2.6" fill="#FFFFFF"/>
+
+    <rect x="116" y="88" width="46" height="58" rx="8" fill="#FFFFFF" stroke="#232142" stroke-width="4"/>
+    <rect x="116" y="88" width="46" height="16" rx="7" fill="#6E56CF" stroke="#232142" stroke-width="3.6"/>
+    <text x="139" y="100" text-anchor="middle" font-family="Google Sans, Arial, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF">Rx</text>
+    <line x1="125" y1="115" x2="152" y2="115" stroke="#8FD4C1" stroke-width="3.4"/>
+    <line x1="125" y1="125" x2="149" y2="125" stroke="#D8CFFC" stroke-width="3.4"/>
+    <line x1="125" y1="135" x2="142" y2="135" stroke="#F2B6DF" stroke-width="3.4"/>
+    <circle cx="116" cy="124" r="8.5" fill="#F5CBB0" stroke="#232142" stroke-width="3.4"/>
+
+  </g>
+</svg>

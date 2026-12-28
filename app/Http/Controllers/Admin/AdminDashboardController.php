@@ -20,6 +20,15 @@ class AdminDashboardController extends Controller
         ]);
     }
 
+    public function schedules(Request $request, AdminWorkspaceService $workspace): View
+    {
+        return view('admin.workspace', [
+            'bootstrapData' => $workspace->buildPayload($request->user(), [
+                'initialTab' => 'schedules',
+            ]),
+        ]);
+    }
+
     public function data(Request $request, AdminWorkspaceService $workspace): JsonResponse
     {
         return response()->json($workspace->buildPayload($request->user()));

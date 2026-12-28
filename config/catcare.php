@@ -6,7 +6,7 @@ return [
     | Feature Flags & Kebijakan TA BCR Petcare & Shop
     |--------------------------------------------------------------------------
     */
-    'pos_enabled' => filter_var(env('CATCARE_POS_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+    'pos_enabled' => filter_var(env('CATCARE_POS_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
 
     'dp_amount' => (int) env('CATCARE_DP_AMOUNT', 50000),
 
@@ -14,7 +14,11 @@ return [
         ? (int) env('CATCARE_DP_PERCENTAGE')
         : null,
 
+    'default_consultation_fee' => (int) env('CATCARE_DEFAULT_CONSULTATION_FEE', 150000),
+
     'allowed_pet_types' => ['Kucing', 'Anjing'],
+
+    'clinic_room_name' => env('CATCARE_CLINIC_ROOM', 'Ruang Pemeriksaan Klinik'),
 
     'product_categories' => ['Aksesoris', 'Makanan'],
 

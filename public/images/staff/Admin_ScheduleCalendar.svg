@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Admin — Atur Jadwal Klinik</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M45 62C45 28 64 20 80 20C98 20 115 29 115 62L114 84C112 94 104 102 98 106L118 116C128 124 130 142 128 158L32 158C30 142 32 124 42 116L62 106C56 102 48 94 46 84Z"/>
+      <rect x="116" y="88" width="46" height="52" rx="9"/>
+    </g>
+    <circle cx="50" cy="73" r="7" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <circle cx="110" cy="73" r="7" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <rect x="70" y="94" width="20" height="18" rx="6" fill="#F2C5A6" stroke="#232142" stroke-width="4"/>
+    <path d="M34 158C33 126 45 110 62 108L98 108C115 110 127 126 126 158Z" fill="#8FD4C1" stroke="#232142" stroke-width="4.5"/>
+    <path d="M56 116L104 116L106 158L54 158Z" fill="#6E56CF" stroke="#232142" stroke-width="3.6"/>
+    <path d="M62 108L62 118M98 108L98 118" stroke="#6E56CF" stroke-width="6"/>
+    <rect x="70" y="128" width="20" height="13" rx="3.5" fill="#FFFBEB" stroke="#232142" stroke-width="2.4"/>
+    <text x="80" y="138" text-anchor="middle" font-family="Google Sans, Arial, sans-serif" font-weight="800" font-size="8" fill="#232142">BCR</text>
+    <ellipse cx="80" cy="70" rx="28" ry="29" fill="#F2C5A6" stroke="#232142" stroke-width="4.2"/>
+    <path d="M49 65C48 36 65 23 80 23C96 23 112 35 111 65C105 52 94 44 82 46C68 43 58 50 49 65Z" fill="#3B2E47" stroke="#232142" stroke-width="4.2"/>
+    <path d="M72 24q6-7 13 0" fill="#3B2E47" stroke="#232142" stroke-width="3.2"/>
+    <ellipse cx="68" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="66.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="92" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="90.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="62" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="98" cy="82" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M72 85q8 9 16 0" fill="none" stroke="#232142" stroke-width="3.5"/>
+
+    <rect x="116" y="92" width="46" height="48" rx="9" fill="#FFFFFF" stroke="#232142" stroke-width="4"/>
+    <path d="M116 106h46" stroke="#232142" stroke-width="3.6"/>
+    <path d="M116 101a9 9 0 0 1 9-9h28a9 9 0 0 1 9 9v5h-46Z" fill="#6E56CF" stroke="#232142" stroke-width="3.6"/>
+    <line x1="128" y1="86" x2="128" y2="96" stroke="#232142" stroke-width="4.5"/>
+    <line x1="150" y1="86" x2="150" y2="96" stroke="#232142" stroke-width="4.5"/>
+    <rect x="125" y="114" width="8" height="8" rx="2" fill="#8FD4C1"/>
+    <rect x="137" y="114" width="8" height="8" rx="2" fill="#F2B6DF"/>
+    <rect x="149" y="114" width="6" height="8" rx="2" fill="#D8CFFC"/>
+    <rect x="125" y="126" width="8" height="8" rx="2" fill="#FCD34D"/>
+    <rect x="137" y="126" width="8" height="8" rx="2" fill="#D8CFFC"/>
+    <circle cx="115" cy="126" r="8.5" fill="#F2C5A6" stroke="#232142" stroke-width="3.4"/>
+
+  </g>
+</svg>

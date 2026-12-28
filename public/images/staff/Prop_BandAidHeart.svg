@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Plester Hati Klinik</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <rect x="28" y="64" width="124" height="52" rx="26" transform="rotate(-18 90 90)"/>
+    </g>
+    <g transform="rotate(-18 90 90)">
+      <rect x="26" y="62" width="128" height="56" rx="28" fill="#F2B6DF" stroke="#232142" stroke-width="4.8"/>
+      <rect x="64" y="62" width="52" height="56" rx="6" fill="#FFFFFF" stroke="#232142" stroke-width="4"/>
+      <circle cx="44" cy="82" r="3" fill="#EC7EA6"/><circle cx="44" cy="98" r="3" fill="#EC7EA6"/>
+      <circle cx="136" cy="82" r="3" fill="#EC7EA6"/><circle cx="136" cy="98" r="3" fill="#EC7EA6"/>
+    <path transform="translate(90,91) scale(1.05)" d="M0 7 C-9 1 -13 -6 -7 -10 C-3 -12 0 -9 0 -6 C0 -9 3 -12 7 -10 C13 -6 9 1 0 7Z" fill="#EC7EA6" stroke="#232142" stroke-width="2.48"/>
+    </g>
+    <path d="M40.0 36.0L42.6 41.4L48.0 44.0L42.6 46.6L40.0 52.0L37.4 46.6L32.0 44.0L37.4 41.4Z" fill="#FCD34D" stroke="#232142" stroke-width="2.2"/>
+    <path d="M142.0 126.0L144.6 131.4L150.0 134.0L144.6 136.6L142.0 142.0L139.4 136.6L134.0 134.0L139.4 131.4Z" fill="#8FD4C1" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

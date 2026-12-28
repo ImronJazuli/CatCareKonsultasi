@@ -19,23 +19,23 @@ class PosTransactionTest extends TestCase
         $this->actingAs($admin)->get('/admin/products/create')->assertOk();
 
         $createResponse = $this->actingAs($admin)->post('/admin/products', [
-            'name' => 'Vitamin Kucing Uji',
-            'category' => 'Vitamin & Kesehatan',
+            'name' => 'Snack Kucing Uji',
+            'category' => 'Makanan',
             'price' => 45000,
             'stock' => 10,
             'description' => 'Produk uji CRUD kasir.',
         ]);
 
         $createResponse->assertRedirect(route('admin.products.index'));
-        $product = Product::where('name', 'Vitamin Kucing Uji')->firstOrFail();
+        $product = Product::where('name', 'Snack Kucing Uji')->firstOrFail();
         $this->assertSame(45000, $product->price);
         $this->assertSame(10, $product->stock);
 
         $this->actingAs($admin)->get("/admin/products/{$product->id}/edit")->assertOk();
 
         $updateResponse = $this->actingAs($admin)->put("/admin/products/{$product->id}", [
-            'name' => 'Vitamin Kucing Uji v2',
-            'category' => 'Vitamin & Kesehatan',
+            'name' => 'Snack Kucing Uji v2',
+            'category' => 'Makanan',
             'price' => 50000,
             'stock' => 15,
             'description' => 'Updated.',
@@ -52,8 +52,6 @@ class PosTransactionTest extends TestCase
 
     public function test_admin_pos_transaction_decrements_stock_and_creates_receipt(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
         $admin = User::factory()->admin()->create();
         $p1 = Product::factory()->create(['name' => 'Pasir Kucing', 'price' => 50000, 'stock' => 10]);
         $p2 = Product::factory()->create(['name' => 'Kalung Kucing', 'price' => 25000, 'stock' => 6]);
@@ -94,8 +92,6 @@ class PosTransactionTest extends TestCase
 
     public function test_pos_rejects_insufficient_stock_and_rolls_back_transaction(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
         $admin = User::factory()->admin()->create();
         $p1 = Product::factory()->create(['name' => 'Makanan Kucing', 'price' => 40000, 'stock' => 10]);
         $p2 = Product::factory()->create(['name' => 'Sisir Bulu', 'price' => 30000, 'stock' => 2]);
@@ -121,8 +117,6 @@ class PosTransactionTest extends TestCase
 
     public function test_pos_rejects_underpayment(): void
     {
-        config(['catcare.pos_enabled' => true]);
-
         $admin = User::factory()->admin()->create();
         $product = Product::factory()->create(['price' => 50000, 'stock' => 5]);
 

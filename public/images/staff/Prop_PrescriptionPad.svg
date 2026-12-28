@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Resep Digital Rx</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <rect x="38" y="26" width="104" height="128" rx="16"/>
+    </g>
+    <rect x="38" y="26" width="104" height="128" rx="16" fill="#FFFFFF" stroke="#232142" stroke-width="5"/>
+    <path d="M38 42a16 16 0 0 1 16-16h72a16 16 0 0 1 16 16v18H38Z" fill="#6E56CF" stroke="#232142" stroke-width="4.5"/>
+    <text x="90" y="51" text-anchor="middle" font-family="Google Sans, Arial, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">Rx</text>
+    <line x1="56" y1="84" x2="124" y2="84" stroke="#8FD4C1" stroke-width="6"/>
+    <line x1="56" y1="102" x2="112" y2="102" stroke="#D8CFFC" stroke-width="6"/>
+    <g transform="translate(114,130) scale(1.2)" fill="#F2B6DF"><ellipse cx="0" cy="3" rx="5.5" ry="4.4"/><circle cx="-5.5" cy="-3.5" r="2.3"/><circle cx="-1.8" cy="-6" r="2.2"/><circle cx="2.2" cy="-6" r="2.2"/><circle cx="5.7" cy="-3.3" r="2.2"/></g>
+    <path d="M144.0 26.0L146.6 31.4L152.0 34.0L146.6 36.6L144.0 42.0L141.4 36.6L136.0 34.0L141.4 31.4Z" fill="#FCD34D" stroke="#232142" stroke-width="2.2"/>
+  </g>
+</svg>

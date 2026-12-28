@@ -1,5 +1,5 @@
 <x-admin-layout>
-  <x-slot name="title">Detail Transaksi {{ $transaction->invoice_code }} — Cat Care</x-slot>
+  <x-slot name="title">Detail Transaksi {{ $transaction->invoice_code }} — BCR Petcare</x-slot>
 
   <x-slot name="header">
     <div class="flex items-start gap-3.5">

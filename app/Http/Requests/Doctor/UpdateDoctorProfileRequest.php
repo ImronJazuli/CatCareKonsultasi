@@ -33,7 +33,7 @@ class UpdateDoctorProfileRequest extends FormRequest
             'specialization' => ['required', 'string', 'max:120'],
             'practice_days' => ['required', 'string', 'max:120'],
             'practice_hours' => ['required', 'string', 'max:80'],
-            'room_name' => ['required', 'string', 'max:60'],
+            'room_name' => ['sometimes', 'nullable', 'string', 'max:80'],
             'is_available' => ['required', 'boolean'],
             'bio' => ['nullable', 'string', 'max:1000'],
         ];

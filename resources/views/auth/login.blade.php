@@ -1,8 +1,8 @@
 <x-guest-layout>
-    <x-slot name="title">Masuk — Cat Care Konsultasi</x-slot>
+    <x-slot name="title">Masuk — BCR Petcare</x-slot>
 
     <div class="mb-6">
-        <h1 class="text-xl font-bold text-[#2a2a4a] tracking-tight">Masuk ke Cat Care</h1>
+        <h1 class="text-xl font-bold text-[#2a2a4a] tracking-tight">Masuk ke BCR Petcare</h1>
         <p class="mt-1 text-sm text-[#59597a]">Akses konsultasi dokter hewan, AI skrining, dan manajemen BCR Petcare &amp; Shop.</p>
     </div>
 
