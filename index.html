@@ -15,7 +15,7 @@ try {
   if (_ccTheme) _ccTheme.content = _ccIsDark ? '#131215' : '#f5f5ff';
 } catch (e) {}
 </script>
-<title>BCR Petcare — Skrining Awal Kucing &amp; Anjing</title>
+<title>BCR Petcare | Skrining Awal Kucing &amp; Anjing</title>
 <meta name="description" content="BCR Petcare membantu pemilik kucing dan anjing melakukan skrining awal gejala, memahami tingkat urgensi (DARURAT, SEGERA, PANTAU), dan mengecek katalog perlengkapan.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236e56cf'/%3E%3Cpath d='M18 46V31a14 14 0 0 1 28 0v15H18Z' fill='%23f5f5ff'/%3E%3Ccircle cx='32' cy='29' r='4.5' fill='%236e56cf'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -328,7 +328,13 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 @layer layout {
 .wrap { width: min(100% - 2 * var(--space-2), 1216px); margin-inline: auto; }
 .section-head { display: grid; justify-items: center; gap: 20px; text-align: center; }
+.section-head .m-text-2 { inline-size: 100%; }
 .section-head .m-text { max-width: 580px; }
+[data-8b-split="lines"] { inline-size: 100%; }
+@media (max-width: 640px) {
+  .m-text-2 { font-size: clamp(27px, 7.2vw, 36px); line-height: 1.14; }
+  .section-head { gap: 14px; }
+}
 }
 </style>
 <style data-8b-part="section:navigation">
@@ -386,7 +392,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   #navigation .nav__toggle:hover .nav__bars i:last-child { transform: translateX(3px); }
 }
 
-/* Native <dialog> Bottom Sheet Glass Navigation (U08 Pola 2 — Modern Web Guidance) */
+/* Native <dialog> Bottom Sheet Glass Navigation (U08 Pola 2: Modern Web Guidance) */
 .nav-drawer {
   position: fixed;
   inset: auto 0 0 0;
@@ -987,6 +993,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 }
 @media (max-width: 860px) {
   .cc-visit__head { grid-template-columns: 1fr; }
+  .cc-visit__head .m-text-2 { max-width: none; font-size: clamp(27px, 7.2vw, 38px); }
   .cc-visit__head .m-text { justify-self: start; }
   .cc-visit__in { grid-template-columns: 1fr; gap: 20px; }
   .cc-visit__media {
@@ -1780,7 +1787,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   #faq .fq-item summary:hover .fq-sign { transform: rotate(90deg); }
   #faq .fq-item[open] summary:hover .fq-sign { transform: rotate(135deg); }
 }
-@media (max-width: 900px) { #faq .fq-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { #faq .fq-grid { grid-template-columns: 1fr; } #faq .fq-head .m-text-2 { max-width: none; font-size: clamp(27px, 7.2vw, 38px); } }
 }
 </style>
 <style data-8b-part="section:contact">
@@ -1939,7 +1946,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 .jejak__cat:focus-visible { outline: 3px solid var(--color-5); outline-offset: 2px; border-radius: 50%; }
 .jejak__cat svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(35, 33, 66, 0.16)); }
 
-/* 2. #kuis — Interactive 3-Step Service & Urgency Matcher */
+/* 2. #kuis: Interactive 3-Step Service & Urgency Matcher */
 #kuis {
   padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-3);
@@ -2124,7 +2131,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   #kuis .ku-result { position: static; }
 }
 
-/* 4. #tips — Stacked Sticky Pastel-Framed First-Aid Tips Cards (Light Lavender — tanpa biru gelap) */
+/* 4. #tips: Stacked Sticky Pastel-Framed First-Aid Tips Cards (Light Lavender, tanpa biru gelap) */
 #tips {
   padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-1);
@@ -2188,6 +2195,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 @media (max-width: 900px) {
   #tips .tp-grid { grid-template-columns: 1fr; gap: 22px; }
   #tips .tp-head { position: static; }
+  #tips .tp-head .m-text-2 { max-width: none; font-size: clamp(27px, 7.2vw, 38px); }
   #tips .tp-stack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -2217,7 +2225,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   #tips .tp-stack { grid-template-columns: 1fr; }
 }
 
-/* 5. #biaya — Transparent Cost & Catalog Breakdown Bar */
+/* 5. #biaya: Transparent Cost & Catalog Breakdown Bar */
 #biaya {
   padding: clamp(44px, 4.5vw, 60px) 0 clamp(40px, 4.5vw, 56px);
   background: #ffffff;
@@ -2322,7 +2330,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   box-shadow: 0 14px 30px -18px rgba(35, 33, 66, 0.22);
   transition: transform 320ms cubic-bezier(.22, 1.35, .36, 1), border-color 220ms ease, box-shadow 240ms ease;
 }
-/* Organic asymmetric collage scatter — NOT a flat straight row! */
+/* Organic asymmetric collage scatter (NOT a flat straight row!) */
 #biaya .bi-ticket--100 {
   border-radius: 26px 14px 28px 16px;
   transform: translateY(-10px) rotate(-2.5deg);
@@ -2537,7 +2545,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   #biaya .bi-seg + .bi-seg { border-left: 0; border-top: 1.5px solid rgba(255, 255, 255, 0.7); }
 }
 
-/* 6. #jadwal — Live Single-Room Clinic Schedule Preview */
+/* 6. #jadwal: Live Single-Room Clinic Schedule Preview */
 #jadwal {
   padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: #ffffff;
@@ -2611,7 +2619,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   gap: 16px;
 }
 
-/* 7. #bawa — Interactive Clinic Preparation Checklist */
+/* 7. #bawa: Interactive Clinic Preparation Checklist */
 #bawa {
   padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-3);
@@ -2709,7 +2717,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 
 
 /* 10. #faq Enhancement
-/* 10. #faq Enhancement — Interactive "Tanya Mochi" Mascot Speech Bubble */
+/* 10. #faq Enhancement: Interactive "Tanya Mochi" Mascot Speech Bubble */
 #faq .tanya-box {
   margin-top: 24px;
   padding: 24px;
@@ -2785,7 +2793,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 </style>
 <style data-8b-part="theme-and-sel-buttons">
 @layer atoms {
-/* Selection Frame Button Kit — Bounding box selalu tampil (tanpa kursor mouse), kontras terhadap isi tombol + neon glow halus saat hover! */
+/* Selection Frame Button Kit: Bounding box selalu tampil (tanpa kursor mouse), kontras terhadap isi tombol + neon glow halus saat hover! */
 .btn-sel {
   position: relative;
   display: inline-flex;
@@ -2893,7 +2901,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 }
 }
 
-/* Warm Charcoal Glass Dark Mode (Opsi 1 — ambient glow + rim highlights + fixed hover wipes, ZERO dark blue!) */
+/* Warm Charcoal Glass Dark Mode (Opsi 1: ambient glow + rim highlights + fixed hover wipes, ZERO dark blue!) */
 @layer scenes {
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) body {
@@ -2923,7 +2931,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .m-btn-3:hover { box-shadow: 0 0 20px -2px rgba(143, 121, 245, 0.55); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .m-btn-3:hover .m-btn__label { color: #131215; }
 
-  /* Selection Frame CTA Buttons — bounding box kontras selalu tampil + neon glow HANYA saat hover */
+  /* Selection Frame CTA Buttons: bounding box kontras selalu tampil + neon glow HANYA saat hover */
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .btn-sel {
     border-color: rgba(255, 255, 255, 0.34);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -3761,7 +3769,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;">
                 <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
               </svg>
-              <span>Skrining awal non-diagnosis — konsultasikan ke dokter hewan.</span>
+              <span>Skrining awal non-diagnosis, konsultasikan ke dokter hewan.</span>
             </p>
             <button type="submit" id="landing-send" class="btn-sel btn-sel--violet">
               <span class="sel-h sel-h--tl" aria-hidden="true"></span>
@@ -3975,7 +3983,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
           <li class="vstep">
             <h3 class="vstep__title">Jawab pertanyaan lanjutan</h3>
-            <p>Asisten menggali detail penting secara terstruktur tanpa membebani—mulai dari nafsu makan, pola minum, BAB/BAK, hingga riwayat vaksinasi.</p>
+            <p>Asisten menggali detail penting secara terstruktur tanpa membebani, mulai dari nafsu makan, pola minum, BAB/BAK, hingga riwayat vaksinasi.</p>
             <ul class="vstep__list">
               <li>
                 <span class="vstep__tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -4063,7 +4071,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="wrap">
       <div class="section-head">
         <h2 id="kuis-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Cek langkah awal yang paling pas.</h2>
-        <p class="m-text">Pilih tiga jawaban singkat untuk mendapat saran alur — lanjut ke skrining AI, reservasi klinik, atau langsung ke katalog perawatan.</p>
+        <p class="m-text">Pilih tiga jawaban singkat untuk mendapat saran alur, lanjut ke skrining AI, reservasi klinik, atau langsung ke katalog perawatan.</p>
       </div>
 
       <div class="ku-shell">
@@ -5156,7 +5164,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
 
     <div class="ft-brand">
-      <p class="m-text-3">BCR Petcare — skrining awal kucing &amp; anjing, dokter hewan, dan pakan-aksesori.</p>
+      <p class="m-text-3">BCR Petcare: skrining awal kucing &amp; anjing, dokter hewan, dan pakan-aksesori.</p>
       <p class="m-text-4">Bukan diagnosis medis. Selalu konsultasikan kondisi serius ke dokter hewan profesional.</p>
     </div>
 
@@ -5486,7 +5494,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     };
   });
 
-  /* Band 2: Walking Cat (Kusut 0% -> Bersih & Ceria + Busa Sabun 100%) — now anchored to #tim hanging badges */
+  /* Band 2: Walking Cat (Kusut 0% -> Bersih & Ceria + Busa Sabun 100%), anchored to #tim hanging badges */
   const timGround = (x) => 168 + Math.sin(x / 185) * 13;
   let timOnRibbonTip = null;
   let lastTimTipX = 1540;
@@ -6357,7 +6365,7 @@ motionKit.scene('contact-arch', () => {
       const mascotName = petLower === 'anjing' ? 'Boba' : 'Mochi';
       if (kondisi === 'darurat') {
         resultEl.dataset.level = 'darurat';
-        levelEl.textContent = 'DARURAT — SEGERA KE KLINIK';
+        levelEl.textContent = 'DARURAT: SEGERA KE KLINIK';
         if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_darurat`];
         if (levelSubEl) levelSubEl.textContent = `${mascotName} siaga · butuh pemeriksaan langsung`;
         titleEl.textContent = `Jangan tunggu, bawa ${petLower}mu ke dokter hewan sekarang`;
@@ -6377,7 +6385,7 @@ motionKit.scene('contact-arch', () => {
         prefillMessage = `${pet} saya sehat dan ingin panduan perawatan rutin serta rekomendasi kebutuhan dasar.`;
       } else if (lama === 'lebih-3') {
         resultEl.dataset.level = 'segera';
-        levelEl.textContent = 'SEGERA — PERIKSA 24 JAM';
+        levelEl.textContent = 'SEGERA: PERIKSA 24 JAM';
         if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_segera`];
         if (levelSubEl) levelSubEl.textContent = `${mascotName} menyarankan cek dokter ≤ 24 jam`;
         titleEl.textContent = `Keluhan ${petLower} sudah lebih dari 3 hari`;
