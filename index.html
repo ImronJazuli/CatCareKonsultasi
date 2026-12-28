@@ -584,9 +584,11 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 <style data-8b-part="section:cara-kerja">
 @layer sections {
 #cara-kerja {
-  padding: clamp(72px, 8vw, 128px) 0 var(--space-1);
-  scroll-margin-top: var(--navigation-height, 84px);
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(56px, 6vw, 80px);
+  background: #ffffff;
+  scroll-margin-top: var(--navigation-height, 76px);
 }
+.cc-visit__scope { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--color-5); }
 .cc-visit__head {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -960,103 +962,303 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 @media (max-width: 760px) {
   .cc-band__inner { width: 720px; }
 }
+
+.cc-band--relief {
+  background: #ffffff;
+  padding-block: clamp(12px, 2vw, 28px);
 }
-</style>
-<style data-8b-part="section:doors">
-@layer sections {
-#doors { padding: var(--space-1) 0; overflow-x: clip; }
-#doors .dr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
-#doors .dr-door { position: relative; display: grid; justify-items: center; gap: 14px; }
-#doors .dr-door__frame { width: 100%; aspect-ratio: 3 / 4.2; overflow: hidden; border-radius: 999px 999px var(--radius-3) var(--radius-3); background: var(--color-3); }
-#doors .dr-door__frame img { width: 100%; height: 100%; object-fit: cover; }
-#doors .dr-door--cat img { object-position: 52% 62%; }
-#doors .dr-door--dog img { object-position: 50% 40%; }
-#doors .dr-copy { position: relative; z-index: 0; display: grid; justify-items: center; gap: 18px; text-align: center; }
-#doors .dr-copy .m-text-2 { font-size: clamp(32px, 3.6vw, 52px); max-width: 13ch; }
-#doors .dr-copy > .m-text { max-width: 40ch; color: var(--color-4); }
-#doors .dr-mark { --m-shape-size: 34px; background: var(--color-5); }
-#doors .dr-sides { display: grid; gap: 0; width: 100%; margin-top: 6px; text-align: left; }
-#doors .dr-side { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-top: 1.5px solid color-mix(in srgb, var(--color-2) 18%, transparent); }
-#doors .dr-side .m-shape-2, #doors .dr-side .m-shape-3, #doors .dr-side .m-shape-4 { --m-shape-size: 18px; margin-top: 4px; grid-row: span 2; }
-#doors .dr-side:nth-child(1) span:first-child { background: var(--color-5); }
-#doors .dr-side:nth-child(2) span:first-child { background: var(--color-6); }
-#doors .dr-side:nth-child(3) span:first-child { background: var(--color-9); }
-#doors .dr-side .m-text-3 { font-size: 19px; }
-@media (max-width: 900px) {
-  #doors .dr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
-  #doors .dr-copy { grid-column: 1 / -1; grid-row: 2; }
-  #doors .dr-door .m-badge { font-size: 12.5px; padding: 0 10px; }
+.cc-band--comb {
+  background: #ffffff;
 }
 }
 </style>
-<style data-8b-part="section:species">
+<style data-8b-part="section:tim">
 @layer sections {
-#species { padding: var(--space-1) 0; overflow-x: clip; }
-#species .sp-stage { position: relative; margin-top: clamp(44px, 5.5vw, 84px); }
-#species .sp-row { position: relative; display: flex; justify-content: center; align-items: center; }
-#species .sp-panel { position: relative; flex: none; display: grid; justify-items: center; align-content: center; gap: 10px; width: clamp(240px, 23vw, 300px); min-height: clamp(330px, 30vw, 400px); padding: 34px 40px; text-align: center; }
-#species .sp-panel + .sp-panel { margin-left: clamp(-40px, -2.8vw, -24px); }
-#species .sp-panel--darurat { background: var(--color-6); color: var(--color-2); border-radius: var(--radius-3); }
-#species .sp-panel--ai { z-index: 1; width: clamp(295px, 28vw, 370px); background: var(--color-7); color: var(--color-2); border-radius: 50%; aspect-ratio: 1; min-height: 0; padding: clamp(32px, 3.8vw, 48px) clamp(44px, 4.6vw, 58px); gap: 8px; }
-#species .sp-panel--ai .sp-photo { width: clamp(82px, 7.2vw, 100px); }
-#species .sp-panel--segera { background: var(--color-8); color: var(--on-accent); border-radius: 0 var(--radius-4) 0 0; }
-#species .sp-panel--segera .m-badge { background: rgba(255, 255, 255, 0.94); color: var(--color-2); }
-#species .sp-panel--pantau { background: var(--color-9); color: var(--color-2); border-radius: 999px 999px var(--radius-3) var(--radius-3); padding-top: 60px; }
-#species .sp-photo { width: clamp(90px, 8.6vw, 118px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--color-3); }
-#species .sp-photo img { width: 100%; height: 100%; object-fit: cover; }
-#species .sp-panel .m-text { font-size: 15.5px; max-width: 24ch; }
-#species .sp-accent { position: absolute; z-index: 2; pointer-events: none; }
-#species .sp-accent--a { --m-shape-size: 42px; left: 8%; top: -36px; background: var(--color-11); }
-#species .sp-accent--b { --m-shape-size: 44px; right: 10%; top: -48px; background: var(--color-10); }
-#species .sp-accent--c { --m-shape-size: 38px; left: 46%; bottom: -44px; background: var(--color-6); }
-#species .sp-accent--d { --m-shape-size: 36px; right: 4%; bottom: -28px; background: var(--color-5); }
-@media (max-width: 1060px) and (min-width: 721px) {
-  #species .sp-row { flex-wrap: wrap; row-gap: 12px; }
-  #species .sp-panel { width: 44%; }
-  #species .sp-panel:nth-child(3) { margin-left: 0; }
+#tim {
+  position: relative;
+  padding: clamp(44px, 4.5vw, 64px) 0 clamp(68px, 7.5vw, 100px);
+  background: var(--color-1);
+  color: var(--color-2);
+  overflow-x: clip;
+  scroll-margin-top: var(--navigation-height, 76px);
 }
-#species .section-head { position: relative; z-index: 3; }
-@media (max-width: 720px) {
-  #species .sp-row { flex-direction: column; gap: 16px; }
-  #species .sp-panel { width: min(100% - 2 * var(--space-2), 360px); min-height: 0; }
-  #species .sp-panel + .sp-panel { margin-left: 0; margin-top: 0; }
-  #species .sp-panel--segera, #species .sp-panel--pantau { padding-top: 40px; }
-  #species .sp-accent { display: none; }
+#tim .tim-head {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 36px;
 }
+#tim .tim-head__copy { max-width: 68ch; }
+#tim .tim-head .m-text { color: var(--color-4); margin-top: 10px; max-width: 62ch; }
+#tim .tim-stage {
+  position: relative;
+  margin-top: clamp(16px, 2vw, 28px);
+  padding-top: 20px;
 }
-</style>
-<style data-8b-part="section:care">
-@layer sections {
-#care { padding: var(--space-1) 0; }
-#care .ca-list { margin-top: clamp(44px, 5.5vw, 76px); border-bottom: 1.5px solid color-mix(in srgb, var(--color-2) 22%, transparent); }
-#care .ca-row { position: relative; display: grid; grid-template-columns: clamp(160px, 18vw, 240px) minmax(0, 1fr) minmax(150px, 215px); gap: clamp(20px, 3vw, 48px); align-items: center; padding: clamp(22px, 2.5vw, 32px) 0; }
-#care .ca-rule { position: absolute; inset: 0 0 auto 0; height: 1.5px; background: var(--color-2); transform-origin: 0 50%; }
-#care .ca-frame { aspect-ratio: 5 / 4; overflow: hidden; background: var(--color-3); }
-#care .ca-frame img { width: 100%; height: 100%; object-fit: cover; }
-#care .ca-row:nth-child(4n + 1) .ca-frame { border-radius: 50%; aspect-ratio: 1; width: 82%; }
-#care .ca-row:nth-child(4n + 2) .ca-frame { border-radius: 999px 999px 0 0; }
-#care .ca-row:nth-child(4n + 3) .ca-frame { border-radius: 0 var(--radius-4) 0 0; }
-#care .ca-row:nth-child(4n + 4) .ca-frame { border-radius: var(--radius-3); }
-#care .ca-text { display: grid; gap: 10px; }
-#care .ca-text .m-text-3 { font-size: clamp(23px, 2.4vw, 32px); }
-#care .ca-text .m-text { max-width: 54ch; color: var(--color-4); }
-#care .ca-note { display: grid; gap: 8px; justify-items: start; }
-#care .ca-note .m-shape-2, #care .ca-note .m-shape-3, #care .ca-note .m-shape-4, #care .ca-note .m-shape-5, #care .ca-note .m-shape-6, #care .ca-note .m-shape { --m-shape-size: 22px; }
-#care .ca-row:nth-child(4n + 1) .ca-note > span:first-child { background: var(--color-5); }
-#care .ca-row:nth-child(4n + 2) .ca-note > span:first-child { background: var(--color-6); }
-#care .ca-row:nth-child(4n + 3) .ca-note > span:first-child { background: var(--color-9); }
-#care .ca-row:nth-child(4n + 4) .ca-note > span:first-child { background: var(--color-10); }
-@media (max-width: 800px) {
-  #care .ca-row { grid-template-columns: 112px minmax(0, 1fr); gap: 14px 18px; align-items: start; }
-  #care .ca-row:nth-child(4n + 1) .ca-frame { width: 100%; }
-  #care .ca-note { grid-column: 2; }
-  #care .ca-note .m-shape-2, #care .ca-note .m-shape-3, #care .ca-note .m-shape-4, #care .ca-note .m-shape-5, #care .ca-note .m-shape-6, #care .ca-note .m-shape { display: none; }
+/* Live Walking Cat + 5-layer ribbon mounted across the top of the hanging badges */
+#tim .tim-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: min(100vw, 1440px);
+  translate: -50% 0;
+  padding: 0;
+  pointer-events: none;
+}
+#tim .tim-ribbon .cc-band__inner {
+  left: 0;
+  width: 100%;
+  translate: none;
+}
+#tim .tim-ribbon .tim-guide {
+  fill: none;
+  stroke: #d8cffc;
+  stroke-width: 4;
+  stroke-dasharray: 9 9;
+  stroke-linecap: round;
+}
+#tim .tim-badges {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  padding-top: 0;
+}
+#tim .tim-badge {
+  position: relative;
+  padding-top: var(--badge-drop, 168px);
+  transform-origin: 50% 120px;
+  will-change: transform;
+}
+/* Slight center breathing room on desktop so the Walking Cat rides gracefully between cards 2 & 3 */
+@media (min-width: 961px) {
+  #tim .tim-badges {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(18px, 2.2vw, 32px);
+  }
+  #tim .tim-badge:nth-child(2) { margin-right: clamp(10px, 1.4vw, 22px); }
+  #tim .tim-badge:nth-child(3) { margin-left: clamp(10px, 1.4vw, 22px); }
+}
+/* Strap, clasp, and card swing together from the ribbon anchor so nothing detaches */
+#tim .tim-badge__body {
+  position: relative;
+  padding-top: 44px;
+  transform-origin: 50% -18px;
+  rotate: calc(var(--a, 0) * 1deg);
+  transition: filter .25s ease;
+}
+#tim .tim-badge__strap {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 18px;
+  height: 62px;
+  margin-left: -9px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 24% 76%, rgba(0, 0, 0, 0.2)),
+    repeating-linear-gradient(0deg, var(--lan, #6e56cf) 0 14px, color-mix(in srgb, var(--lan, #6e56cf) 72%, #ffffff) 14px 16px);
+  border: 1.5px solid #232142;
+  border-top: 0;
+  z-index: 1;
+}
+#tim .tim-badge__clasp {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  z-index: 3;
+  width: 30px;
+  height: 36px;
+  margin-left: -15px;
+  filter: drop-shadow(0 2px 3px rgba(35, 33, 66, 0.26));
+}
+#tim .tim-badge__card {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 0 0 16px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: var(--color-2);
+  border: 1.5px solid #dcd8f5;
+  box-shadow: 0 26px 52px -28px rgba(35, 33, 66, 0.34);
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+/* Holographic light sheen that slides over the card as it swings (Mintbloom Dental) */
+#tim .tim-badge__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.36) 50%, transparent 60%) calc(var(--a, 0) * 13%) 0 / 250% 100% no-repeat;
+}
+#tim .tim-badge__card:hover {
+  border-color: var(--lan, #6e56cf);
+  box-shadow: 0 30px 60px -26px rgba(35, 33, 66, 0.42);
+}
+#tim .tim-badge__band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  height: 62px;
+  padding: 0 16px 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0 1.5px, transparent 1.5px 7px),
+    radial-gradient(120% 140% at 0 0, rgba(255, 255, 255, 0.18), transparent 60%),
+    var(--lan, #6e56cf);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -10px 16px -12px rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+}
+#tim .tim-badge__band::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 48px;
+  height: 9px;
+  margin-left: -24px;
+  border-radius: 999px;
+  background: var(--color-1);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+#tim .tim-badge__org {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#tim .tim-badge__kind {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--lan, #6e56cf);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@container (max-width: 225px) {
+  #tim .tim-badge__org { font-size: 11px; }
+}
+#tim .tim-badge__photo {
+  position: relative;
+  margin: 14px 14px 0;
+  aspect-ratio: 4 / 3.8;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: var(--tone, #ede9fe);
+}
+#tim .tim-badge:nth-child(even) .tim-badge__photo {
+  border-radius: 999px 999px 18px 18px;
+}
+#tim .tim-badge__photo img {
+  width: 100%;
+  height: 100%;
+  max-width: 188px;
+  max-height: 188px;
+  object-fit: contain;
+  display: block;
+}
+#tim .tim-badge__holo {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #232142;
+  background: conic-gradient(from calc(40deg + var(--a, 0) * 22deg), #c9f2e3, #d9e6ff, #f6d9f0, #fdf1c7, #c9f2e3);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 4px 10px -4px rgba(35, 33, 66, 0.35);
+}
+#tim .tim-badge__name {
+  margin-top: 14px;
+  padding-inline: 16px;
+  font-size: clamp(17px, 1.35vw, 19px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--color-2);
+}
+#tim .tim-badge__role {
+  margin-top: 3px;
+  padding-inline: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-4);
+}
+#tim .tim-badge__pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 11px 16px 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--pill-bg, #e4f6f0);
+  color: var(--pill-fg, #134e4a);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#tim .tim-badge__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 16px 0;
+  padding-top: 12px;
+  border-top: 1.5px dashed #dcd8f5;
+}
+#tim .tim-badge__qr {
+  width: 22px;
+  height: 22px;
+  color: var(--color-2);
+  flex: none;
+}
+#tim .tim-badge__id {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-4);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 960px) {
+  #tim .tim-ribbon { display: none; }
+  #tim .tim-stage { padding-top: 8px; }
+  #tim .tim-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+  #tim .tim-badge { padding-top: 0; }
+  #tim .tim-badge__body { padding-top: 0; rotate: 0deg; }
+  #tim .tim-badge__strap, #tim .tim-badge__clasp { display: none; }
+}
+@media (max-width: 560px) {
+  #tim .tim-badges { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tim .tim-badge, #tim .tim-badge__body {
+    transform: none !important;
+    rotate: 0deg !important;
+  }
 }
 }
 </style>
 <style data-8b-part="section:patients">
 @layer sections {
-#patients { padding: var(--space-1) 0; overflow-x: clip; }
+#patients { padding: var(--space-1) 0; background: #ffffff; overflow-x: clip; }
 #patients .pt-pin { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(24px, 3.8vw, 52px); }
 #patients .pt-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
 #patients .pt-head .m-text-2 { max-width: 12ch; }
@@ -1080,7 +1282,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 </style>
 <style data-8b-part="section:prices">
 @layer sections {
-#prices { padding: var(--space-1) 0; background: var(--color-3); color: var(--color-2); overflow-x: clip; }
+#prices { padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px); background: var(--color-3); color: var(--color-2); overflow-x: clip; }
 #prices :focus-visible { outline-color: var(--color-2); }
 #prices .pr-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; }
 #prices .pr-head { position: relative; display: grid; gap: 16px; max-width: 620px; }
@@ -1149,9 +1351,50 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 @media (max-width: 640px) { #prices .pr-cards { grid-template-columns: 1fr; } }
 }
 </style>
+<style data-8b-part="section:lokasi">
+@layer sections {
+#lokasi { padding: clamp(28px, 3vw, 38px) var(--space-2) clamp(56px, 6vw, 84px); }
+#lokasi .lk-head { margin-bottom: 14px; }
+#lokasi .lk-head .m-text-2 { font-size: clamp(32px, 3.6vw, 48px); }
+#lokasi .lk-head .m-text { max-width: 58ch; margin-top: 5px; font-size: 15px; }
+#lokasi .lk-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 28px); align-items: stretch; }
+#lokasi .lk-map-card { position: relative; min-height: 360px; height: 100%; border-radius: var(--radius-1); overflow: hidden; border: 1.5px solid #dcd8f5; background: #eceaf8; isolation: isolate; }
+#lokasi .lk-map-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+#lokasi .lk-map-float { position: absolute; right: 16px; top: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: #232142; border: 1.5px solid #dcd8f5; font-size: 13px; font-weight: 600; text-decoration: none; backdrop-filter: blur(8px); transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+#lokasi .lk-map-float:hover { background: #ffffff; border-color: #6e56cf; transform: translateY(-1px); }
+#lokasi .lk-info-card { display: flex; flex-direction: column; gap: 9px; padding: clamp(16px, 2vw, 20px) clamp(18px, 2.2vw, 24px); border-radius: var(--radius-1); background: var(--color-1); border: 1.5px solid #dcd8f5; }
+#lokasi .lk-sub { font-size: 12.5px; font-weight: 600; color: #134e4a; margin: 0; }
+#lokasi .lk-title { font-size: clamp(20px, 2vw, 25px); font-weight: 700; letter-spacing: -0.02em; color: var(--color-2); margin: 2px 0 0; }
+#lokasi .lk-box { padding: 9px 13px; border-radius: 14px; background: #f8f8ff; border: 1px solid #e4e0f8; margin: 0; }
+#lokasi .lk-box dt { font-size: 11.5px; font-weight: 700; color: #5441b2; margin-bottom: 3px; }
+#lokasi .lk-box dd { font-size: 13px; line-height: 1.42; color: var(--color-2); margin: 0; }
+#lokasi .lk-landmark { margin-top: 4px; font-size: 12px; line-height: 1.38; color: #5a577a; }
+#lokasi .lk-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; margin: 0; padding: 0; list-style: none; }
+#lokasi .lk-service-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; line-height: 1.3; color: var(--color-2); }
+#lokasi .lk-service-dot { width: 6px; height: 6px; margin-top: 4px; border-radius: 999px; background: #6e56cf; flex-shrink: 0; }
+#lokasi .lk-service-sub { display: block; font-size: 11px; color: #5a577a; margin-top: 1px; }
+#lokasi .lk-sched-groups { display: grid; gap: 2px; margin: 0; }
+#lokasi .lk-sched-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; line-height: 1.38; color: #4d496c; font-variant-numeric: tabular-nums; }
+#lokasi .lk-sched-row strong { font-weight: 600; color: var(--color-2); white-space: nowrap; }
+#lokasi .lk-sched-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 12px; font-weight: 600; color: #5441b2; text-decoration: none; }
+#lokasi .lk-sched-link:hover { text-decoration: underline; }
+#lokasi .lk-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: center; margin-top: auto; padding-top: 2px; }
+#lokasi .lk-actions .btn-sel, #lokasi .lk-actions .m-btn-2 { width: 100%; min-height: 50px; height: 50px; justify-content: center; text-align: center; }
+#lokasi .lk-note { font-size: 11.5px; line-height: 1.35; color: #5a577a; margin: 0; }
+@media (max-width: 960px) {
+  #lokasi .lk-grid { grid-template-columns: 1fr; }
+  #lokasi .lk-map-card { min-height: 320px; height: 320px; }
+  #lokasi .lk-map-card iframe { position: static; }
+}
+@media (max-width: 480px) {
+  #lokasi .lk-services { grid-template-columns: 1fr; }
+  #lokasi .lk-actions { grid-template-columns: 1fr; }
+}
+}
+</style>
 <style data-8b-part="section:faq">
 @layer sections {
-#faq { padding: var(--space-1) 0; }
+#faq { padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px); }
 #faq .fq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 #faq .fq-head { display: grid; gap: 18px; }
 #faq .fq-head .m-text-2 { font-size: clamp(38px, 4.4vw, 64px); max-width: 10ch; }
@@ -1243,7 +1486,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 <style data-8b-part="section:pelesir-kit">
 @layer sections {
 /* Scroll offset so floating header never obscures anchor targets */
-section[id] { scroll-margin-top: 96px; }
+section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 
 /* Shared interactive chip & soft badge tokens */
 .pk-status-pill {
@@ -1337,7 +1580,7 @@ section[id] { scroll-margin-top: 96px; }
 
 /* 2. #kuis — Interactive 3-Step Service & Urgency Matcher */
 #kuis {
-  padding: var(--space-1) 0;
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-3);
   overflow-x: clip;
 }
@@ -1568,7 +1811,7 @@ section[id] { scroll-margin-top: 96px; }
 
 /* 4. #tips — Stacked Sticky Pastel-Framed First-Aid Tips Cards (Light Lavender — tanpa biru gelap) */
 #tips {
-  padding: var(--space-1) 0;
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-1);
   color: var(--color-2);
   overflow-x: clip;
@@ -1645,7 +1888,7 @@ section[id] { scroll-margin-top: 96px; }
 
 /* 5. #biaya — Transparent Cost & Catalog Breakdown Bar */
 #biaya {
-  padding: var(--space-1) 0;
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(40px, 4.5vw, 56px);
   background: #ffffff;
   overflow-x: clip;
 }
@@ -1715,9 +1958,71 @@ section[id] { scroll-margin-top: 96px; }
   justify-content: space-between;
   gap: 10px 24px;
 }
+
+#biaya .bi-tickets {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#biaya .bi-ticket {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--color-2);
+  border: 1.5px solid #ddd8f5;
+  box-shadow: 0 8px 22px -16px rgba(35, 33, 66, 0.16);
+  transition: transform 220ms cubic-bezier(.16, 1, .3, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+#biaya .bi-ticket:hover {
+  transform: translateY(-2px);
+  border-color: #b7adeb;
+  box-shadow: 0 14px 28px -16px rgba(35, 33, 66, 0.22);
+}
+#biaya .bi-ticket__canvas {
+  flex: 0 0 156px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 12px;
+  background: #f8f8ff;
+}
+#biaya .bi-ticket__svg {
+  width: 100%;
+  max-width: 144px;
+  height: auto;
+  display: block;
+}
+#biaya .bi-ticket__copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+#biaya .bi-ticket__copy h3 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-2);
+}
+#biaya .bi-ticket__copy p {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-4);
+}
+@media (max-width: 1060px) {
+  #biaya .bi-tickets { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  #biaya .bi-ticket { flex-direction: column; align-items: stretch; }
+  #biaya .bi-ticket__canvas { flex: none; }
+}
 #biaya .bi-note {
-  margin-top: 14px;
-  font-size: 14px;
+  margin-top: 16px;
+  font-size: 13.5px;
   color: var(--color-4);
 }
 @media (max-width: 720px) {
@@ -1728,8 +2033,8 @@ section[id] { scroll-margin-top: 96px; }
 
 /* 6. #jadwal — Live Single-Room Clinic Schedule Preview */
 #jadwal {
-  padding: var(--space-1) 0;
-  background: var(--color-1);
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
+  background: #ffffff;
   overflow-x: clip;
 }
 #jadwal .jd-head {
@@ -1741,17 +2046,17 @@ section[id] { scroll-margin-top: 96px; }
 }
 #jadwal .jd-head .m-text { max-width: 48ch; color: var(--color-4); }
 #jadwal .jd-grid {
-  margin-top: clamp(32px, 4vw, 52px);
+  margin-top: clamp(22px, 2.8vw, 32px);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 #jadwal .jd-card {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   align-content: start;
-  padding: 24px;
-  border-radius: 24px;
+  padding: 18px 20px;
+  border-radius: 22px;
   background: #ffffff;
   border: 1px solid color-mix(in srgb, var(--color-2) 10%, transparent);
   box-shadow: 0 10px 28px rgba(35, 33, 66, 0.05);
@@ -1780,7 +2085,7 @@ section[id] { scroll-margin-top: 96px; }
 
 /* 7. #bawa — Interactive Clinic Preparation Checklist */
 #bawa {
-  padding: var(--space-1) 0;
+  padding: clamp(44px, 4.5vw, 60px) 0 clamp(64px, 7vw, 96px);
   background: var(--color-3);
   overflow-x: clip;
 }
@@ -1865,119 +2170,8 @@ section[id] { scroll-margin-top: 96px; }
   #bawa .bw-list { grid-template-columns: 1fr; }
 }
 
-/* 8. #batal — Perforated Policy Ticket Cards (Explicitly Example Draft) */
-#batal {
-  padding: var(--space-1) 0;
-  background: #ffffff;
-  overflow-x: clip;
-}
-#batal .bt-grid {
-  margin-top: clamp(32px, 4vw, 52px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-#batal .bt-ticket {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--bt-bg, var(--color-1));
-  color: var(--color-2);
-  border: 1.5px dashed color-mix(in srgb, var(--color-2) 24%, transparent);
-}
-#batal .bt-ticket__svg {
-  width: 100%;
-  max-width: 240px;
-  height: auto;
-}
-#batal .bt-ticket h3 { font-size: 21px; font-weight: 600; }
-#batal .bt-ticket p { font-size: 15px; color: var(--color-4); }
-#batal .bt-disclaimer {
-  margin-top: 22px;
-  padding: 16px 20px;
-  border-radius: 18px;
-  background: var(--color-1);
-  color: var(--color-4);
-  font-size: 14.5px;
-  border: 1px solid color-mix(in srgb, var(--color-2) 12%, transparent);
-}
-@media (max-width: 900px) {
-  #batal .bt-grid { grid-template-columns: 1fr; }
-}
 
-/* 9. #ragu — Sticky-Left + Alternating Chat Bubbles */
-#ragu {
-  padding: var(--space-1) 0;
-  background: var(--color-1);
-  overflow-x: clip;
-}
-#ragu .rg-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
-  gap: clamp(32px, 5vw, 84px);
-  align-items: start;
-}
-#ragu .rg-head {
-  position: sticky;
-  top: 112px;
-  display: grid;
-  gap: 18px;
-  justify-items: start;
-}
-#ragu .rg-head .m-text { color: var(--color-4); }
-#ragu .rg-chat {
-  display: grid;
-  gap: 14px;
-}
-#ragu .rg-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-#ragu .rg-row--bot {
-  flex-direction: row-reverse;
-  margin-bottom: 18px;
-}
-#ragu .rg-avatar {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid color-mix(in srgb, var(--color-2) 12%, transparent);
-  display: grid;
-  place-items: center;
-  padding: 6px;
-}
-#ragu .rg-bubble {
-  max-width: 42ch;
-  padding: 14px 20px;
-  border-radius: 22px 22px 22px 6px;
-  background: #ffffff;
-  border: 1px solid color-mix(in srgb, var(--color-2) 10%, transparent);
-  box-shadow: 0 8px 22px rgba(35, 33, 66, 0.05);
-  color: var(--color-2);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.48;
-}
-#ragu .rg-row--bot .rg-bubble {
-  background: var(--color-3);
-  border-radius: 22px 22px 6px 22px;
-}
-#ragu .rg-bubble a {
-  display: inline-block;
-  margin-top: 6px;
-  font-weight: 600;
-  color: var(--color-5);
-}
-@media (max-width: 900px) {
-  #ragu .rg-grid { grid-template-columns: 1fr; }
-  #ragu .rg-head { position: static; }
-}
-
+/* 10. #faq Enhancement
 /* 10. #faq Enhancement — Interactive "Tanya Mochi" Mascot Speech Bubble */
 #faq .tanya-box {
   margin-top: 24px;
@@ -2349,7 +2543,9 @@ section[id] { scroll-margin-top: 96px; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="segera"] { background: #2c271d; border-color: rgba(252, 211, 77, 0.32); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="pantau"] { background: #212a28; border-color: rgba(143, 212, 193, 0.34); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="rutin"] { background: #272333; border-color: rgba(163, 145, 247, 0.34); }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket { background: #242228 !important; border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket { background: #25232a !important; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.42); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.35); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #bawa .bw-item:has(:checked) { background: #222d2a; border-color: #8fd4c1; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .jejak { background: rgba(19, 18, 21, 0.92); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .ct-panel {
@@ -2376,15 +2572,79 @@ section[id] { scroll-margin-top: 96px; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="rutin"] .ku-level { background: #312a45; color: #d8cffc; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-ban__chip small { background: #322f3a; color: #d8cffc; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .nav-drawer__sheet { background: #1d1b21; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau { color: #232142; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat .m-text,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai .m-text,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau .m-text,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat .m-text-3,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai .m-text-3,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau .m-text-3 { color: #232142; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera { color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-text,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-text-3 { color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel .m-badge { background: rgba(255, 255, 255, 0.92); color: #232142; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-badge { background: rgba(29, 27, 33, 0.92); color: #f4f2f7; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fx-ticket__in { color: #232142; border-color: #232142; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket__svg path { fill: #1a181e; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(1) .bt-ticket__svg path { stroke: #8fd4c1; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(1) .bt-ticket__svg text { fill: #8fd4c1; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(2) .bt-ticket__svg path { stroke: #fcd34d; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(2) .bt-ticket__svg text { fill: #fcd34d; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(3) .bt-ticket__svg path { stroke: #d8cffc; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal .bt-ticket:nth-child(3) .bt-ticket__svg text { fill: #d8cffc; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #232a29; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#E4F6F0"] { fill: #1e2e2b; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#8FD4C1"] { fill: #2d4d46; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#134E4A"] { fill: #9be2cf; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[stroke="#134E4A"] { stroke: #8fd4c1; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #2b2720; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FEF3C7"] { fill: #352e1e; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FDE68A"] { fill: #2c2519; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#92400E"] { fill: #fde68a; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--50 .bi-ticket__svg path[stroke="#92400E"] { stroke: #fcd34d; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#E9E5FF"] { fill: #2d283d; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#F5F5FF"] { fill: #222029; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#4C35B0"] { fill: #d8cffc; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--0 .bi-ticket__svg path[stroke="#4C35B0"] { stroke: #a391f7; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-map-card { background: #1d1b21; border-color: #363342; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-map-card iframe { filter: invert(0.92) hue-rotate(180deg) brightness(0.90) contrast(0.95) saturate(0.75); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-map-float { background: rgba(29, 27, 33, 0.94); color: #f4f2f7; border-color: #3f3b4d; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-map-float:hover { background: #2a2732; border-color: #a391f7; box-shadow: 0 0 18px -4px rgba(163, 145, 247, 0.55); }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-info-card { background: #1d1b21; border-color: #363342; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-sub { color: #8fd4c1; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-box { background: #25232a; border-color: #3a3745; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-box dt { color: #c4b5fd; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-landmark,
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-service-sub { color: #b7b1c8; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-service-dot { background: #a391f7; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-sched-row { color: #c2bdd1; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-sched-link { color: #c4b5fd; }
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi .lk-note { color: #c2bdd1; }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #cara-kerja,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #patients,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #faq,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .cc-band--comb,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .cc-band--relief { background-color: #18171c; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim { background-color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-ribbon .tim-guide { stroke: rgba(163, 145, 247, 0.34); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__card {
+    background: #25232a;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f4f2f7;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 26px 52px -28px rgba(0, 0, 0, 0.72);
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__card::after { opacity: 0.3; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__card:hover {
+    border-color: #a391f7;
+    box-shadow: 0 0 26px -6px rgba(143, 121, 245, 0.45), 0 26px 52px -28px rgba(0, 0, 0, 0.72);
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__band::before { background: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__strap { border-color: rgba(255, 255, 255, 0.25); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__photo { background: var(--tone-d, #2e2a3c); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__pill { background: var(--pill-bg-d, #232f2c); color: var(--pill-fg-d, #9be2cf); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__foot { border-top-color: rgba(255, 255, 255, 0.14); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__qr { color: #f4f2f7; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #jadwal { background-color: #1d1b21; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket { background: #25232a; border-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.5); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.38); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tips .tp-stamp { opacity: 0.92; outline-color: rgba(35, 33, 66, 0.35); }
 }
 
@@ -2452,15 +2712,13 @@ section[id] { scroll-margin-top: 96px; }
     radial-gradient(ellipse 42% 48% at 6% 88%, rgba(242, 182, 223, 0.09), transparent 65%);
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #tips,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #jadwal,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #ragu {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi {
   background-color: #131215;
   background-image:
     radial-gradient(ellipse 46% 48% at 10% 18%, rgba(143, 212, 193, 0.08), transparent 66%),
     radial-gradient(ellipse 42% 42% at 90% 82%, rgba(143, 121, 245, 0.10), transparent 66%);
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal { background-color: #18171c; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya { background-color: #18171c; }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #navigation {
   background: rgba(19, 18, 21, 0.78);
@@ -2564,7 +2822,9 @@ section[id] { scroll-margin-top: 96px; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="segera"] { background: #2c271d; border-color: rgba(252, 211, 77, 0.32); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="pantau"] { background: #212a28; border-color: rgba(143, 212, 193, 0.34); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="rutin"] { background: #272333; border-color: rgba(163, 145, 247, 0.34); }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket { background: #242228 !important; border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket { background: #25232a !important; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.42); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.35); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #bawa .bw-item:has(:checked) { background: #222d2a; border-color: #8fd4c1; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .jejak { background: rgba(19, 18, 21, 0.92); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .ct-panel {
@@ -2591,15 +2851,79 @@ section[id] { scroll-margin-top: 96px; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="rutin"] .ku-level { background: #312a45; color: #d8cffc; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-ban__chip small { background: #322f3a; color: #d8cffc; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .nav-drawer__sheet { background: #1d1b21; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau { color: #232142; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat .m-text,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai .m-text,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau .m-text,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat .m-text-3,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai .m-text-3,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau .m-text-3 { color: #232142; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera { color: #131215; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-text,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-text-3 { color: #131215; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel .m-badge { background: rgba(255, 255, 255, 0.92); color: #232142; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-badge { background: rgba(29, 27, 33, 0.92); color: #f4f2f7; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fx-ticket__in { color: #232142; border-color: #232142; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket__svg path { fill: #1a181e; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(1) .bt-ticket__svg path { stroke: #8fd4c1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(1) .bt-ticket__svg text { fill: #8fd4c1; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(2) .bt-ticket__svg path { stroke: #fcd34d; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(2) .bt-ticket__svg text { fill: #fcd34d; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(3) .bt-ticket__svg path { stroke: #d8cffc; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #batal .bt-ticket:nth-child(3) .bt-ticket__svg text { fill: #d8cffc; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #232a29; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#E4F6F0"] { fill: #1e2e2b; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#8FD4C1"] { fill: #2d4d46; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#134E4A"] { fill: #9be2cf; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[stroke="#134E4A"] { stroke: #8fd4c1; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #2b2720; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FEF3C7"] { fill: #352e1e; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#FDE68A"] { fill: #2c2519; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--50 .bi-ticket__svg path[fill="#92400E"] { fill: #fde68a; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--50 .bi-ticket__svg path[stroke="#92400E"] { stroke: #fcd34d; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#E9E5FF"] { fill: #2d283d; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#F5F5FF"] { fill: #222029; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#4C35B0"] { fill: #d8cffc; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--0 .bi-ticket__svg path[stroke="#4C35B0"] { stroke: #a391f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-map-card { background: #1d1b21; border-color: #363342; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-map-card iframe { filter: invert(0.92) hue-rotate(180deg) brightness(0.90) contrast(0.95) saturate(0.75); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-map-float { background: rgba(29, 27, 33, 0.94); color: #f4f2f7; border-color: #3f3b4d; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-map-float:hover { background: #2a2732; border-color: #a391f7; box-shadow: 0 0 18px -4px rgba(163, 145, 247, 0.55); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-info-card { background: #1d1b21; border-color: #363342; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-sub { color: #8fd4c1; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-box { background: #25232a; border-color: #3a3745; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-box dt { color: #c4b5fd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-landmark,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-service-sub { color: #b7b1c8; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-service-dot { background: #a391f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-sched-row { color: #c2bdd1; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-sched-link { color: #c4b5fd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #lokasi .lk-note { color: #c2bdd1; }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #cara-kerja,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #patients,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #faq,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .cc-band--comb,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .cc-band--relief { background-color: #18171c; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim { background-color: #131215; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-ribbon .tim-guide { stroke: rgba(163, 145, 247, 0.34); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__card {
+    background: #25232a;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f4f2f7;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 26px 52px -28px rgba(0, 0, 0, 0.72);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__card::after { opacity: 0.3; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__card:hover {
+    border-color: #a391f7;
+    box-shadow: 0 0 26px -6px rgba(143, 121, 245, 0.45), 0 26px 52px -28px rgba(0, 0, 0, 0.72);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__band::before { background: #131215; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__strap { border-color: rgba(255, 255, 255, 0.25); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__photo { background: var(--tone-d, #2e2a3c); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__pill { background: var(--pill-bg-d, #232f2c); color: var(--pill-fg-d, #9be2cf); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__foot { border-top-color: rgba(255, 255, 255, 0.14); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__qr { color: #f4f2f7; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #jadwal { background-color: #1d1b21; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket { background: #25232a; border-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.5); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.38); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #tips .tp-stamp { opacity: 0.92; outline-color: rgba(35, 33, 66, 0.35); }
 }
 
@@ -2635,39 +2959,6 @@ section[id] { scroll-margin-top: 96px; }
 [data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
 [data-8b-live] #opening .op-photo { animation-name: opening-photo; animation-timeline: --opening-t1; animation-range: cover 100vh cover 195vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
 @keyframes opening-photo { 0% { scale: 1; translate: 0px 0px; } 100% { scale: 0.9; translate: 0px -4%; } }
-}
-</style>
-<style data-8b-part="scene:doors-open">
-@layer scenes {
-[data-8b-live] #doors .dr-grid { view-timeline: --doors-grid block; view-timeline-inset: 0; }
-[data-8b-live] #doors .dr-door, [data-8b-live] #doors .dr-door__frame, [data-8b-live] #doors .dr-door__frame img { animation-timeline: --doors-grid; animation-range: cover 18vh cover 78vh; }
-[data-8b-live] #doors .dr-door { animation-name: doors-door; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
-[data-8b-live] #doors .dr-door__frame { animation-name: doors-frame; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: backwards; }
-[data-8b-live] #doors .dr-door__frame img { animation-name: doors-image; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
-@keyframes doors-door { 0% { translate: calc(var(--doors-shift, 0px) * 0.92) 0px; } 100% { translate: 0px 0px; } }
-@keyframes doors-frame { 0% { clip-path: inset(0% 30% 0% 30% round 999px 999px 0px 0px); } 100% { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0px); } }
-@keyframes doors-image { 0% { translate: calc(-14% * var(--doors-side, 0)) 0px; scale: 1.18; } 100% { translate: 0px 0px; scale: 1; } }
-}
-</style>
-<style data-8b-part="scene:species-deal">
-@layer scenes {
-@media (min-width: 721px) {
-  [data-8b-live] #species .sp-row { view-timeline: --species-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #species .sp-row > li { animation-name: species-deal; animation-timeline: --species-t1; animation-range: cover calc(15vh - 12.2449vh * var(--i) + 16.3265% * var(--i)) cover calc(51.0204% + 16.3265% * var(--i) - 23.2653vh - 12.2449vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-}
-@keyframes species-deal { 0% { translate: var(--species-x, 0px) var(--species-y, 30px); rotate: var(--species-turn, 0deg); scale: 0.86; } 100% { translate: 0px 0px; rotate: 0deg; scale: 1; } }
-}
-</style>
-<style data-8b-part="scene:care-index">
-@layer scenes {
-[data-8b-live] #care .ca-list > li { view-timeline: --care-item block; view-timeline-inset: 0; }
-[data-8b-live] #care .ca-list > li > .ca-frame { animation-name: care-div-ca-frame-clippath; animation-timeline: --care-item; animation-range: cover 0% cover 100%; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
-[data-8b-live] #care .ca-list > li > .ca-frame > img { animation-name: care-div-ca-frame-img-scale; animation-timeline: --care-item; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #care .ca-list > li > .ca-rule { animation-name: care-span-ca-rule-scale, care-span-ca-rule-backgroundcolor; animation-timeline: --care-item; animation-range: cover 0% cover 36%, cover 0% cover 82%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear; animation-fill-mode: both; transform: none; }
-@keyframes care-div-ca-frame-clippath { 0% { clip-path: inset(38% 70% 38% 0% round 999px); } 36% { clip-path: inset(0%); } 64% { clip-path: inset(0%); } 100% { clip-path: inset(38% 70% 38% 0% round 999px); } }
-@keyframes care-div-ca-frame-img-scale { 0% { scale: 1.3; } 36% { scale: 1; } 64% { scale: 1; } 100% { scale: 1.3; } }
-@keyframes care-span-ca-rule-scale { 0% { scale: 0.08 1; } 100% { scale: 1; } }
-@keyframes care-span-ca-rule-backgroundcolor { 0% { background-color: var(--color-2); } 44% { background-color: rgb(var(--care-r, 110), var(--care-g, 86), var(--care-b, 207)); } 76% { background-color: rgb(var(--care-r, 110), var(--care-g, 86), var(--care-b, 207)); } 100% { background-color: var(--color-2); } }
 }
 </style>
 <style data-8b-part="scene:patients-track">
@@ -2719,7 +3010,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <nav class="nav__menu" aria-label="Navigasi utama">
     <a class="m-link-2" href="#cara-kerja">Cara Kerja</a>
     <a class="m-link-2" href="#kuis">Cek Keluhan</a>
+    <a class="m-link-2" href="#tim">Tim</a>
     <a class="m-link-2" href="#jadwal">Jadwal</a>
+    <a class="m-link-2" href="#lokasi">Lokasi</a>
     <a class="m-link-2" href="#biaya">Biaya</a>
     <a class="m-link-2" href="#prices">Produk</a>
     <a class="m-link-2" href="#faq">FAQ</a>
@@ -2757,11 +3050,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <a href="#cara-kerja">Cara Kerja</a>
         <a href="#kuis">Cek Keluhan Cepat</a>
         <a href="#tips">Tips Pertolongan Pertama</a>
+        <a href="#tim">Tim Dokter &amp; Layanan</a>
+        <a href="#jadwal">Jadwal Praktik</a>
+        <a href="#lokasi">Lokasi Klinik</a>
         <a href="#biaya">Rincian Biaya</a>
         <a href="#prices">Produk Gerai</a>
-        <a href="#jadwal">Jadwal Praktik</a>
         <a href="#bawa">Daftar Bawa ke Klinik</a>
-        <a href="#ragu">Masih Ragu?</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Mulai Konsultasi</a>
       </div>
@@ -3014,9 +3308,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <figure class="op-photo">
         <div class="op-photo__in">
           <img
-            src="./images/pets/hero-vet-cat-id.jpg"
-            width="1600" height="900"
-            alt="Dokter hewan Indonesia memeriksa kucing kampung oren dengan lembut menggunakan stetoskop di ruang klinik yang cerah"
+            src="./images/pets/unsplash/scene_hero_hands_cat.jpg"
+            width="1400" height="800"
+            alt="Dua tangan menopang dan membelai kucing tabby dengan lembut dalam cahaya hangat"
             fetchpriority="high">
         </div>
       </figure>
@@ -3027,22 +3321,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="wrap">
       <div class="cc-visit__head">
         <h2 id="cara-kerja-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Dari keluhan hingga rencana jelas.</h2>
-        <p class="m-text">Tanpa bingung dan tanpa menebak-nebak. Anda langsung memahami prioritas kondisi hewan kesayangan serta langkah perawatan aman berikutnya.</p>
+        <div>
+          <p class="m-text">Tanpa bingung dan tanpa menebak-nebak. Anda langsung memahami prioritas kondisi hewan kesayangan serta langkah perawatan aman berikutnya.</p>
+          <p class="cc-visit__scope">Khusus kucing &amp; anjing · Bukan pengganti dokter hewan.</p>
+        </div>
       </div>
 
       <div class="cc-visit__in">
         <div class="cc-visit__media">
           <figure class="cc-visit__img">
-            <img src="./images/pets/visit-step1-chat.jpg" width="1200" height="1600" alt="Pemilik hewan di Indonesia memangku kucing belang tiga sambil mengetik keluhan di ponsel" loading="lazy" decoding="async">
+            <img src="./images/pets/unsplash/scene_step1_cat_laptop.jpg" width="800" height="1000" alt="Kucing tabby mengamati layar laptop sambil duduk di meja" loading="lazy" decoding="async">
           </figure>
           <figure class="cc-visit__img">
-            <img src="./images/pets/visit-step2-check.jpg" width="1200" height="1600" alt="Kucing Persia putih berbulu lebat duduk tenang di dalam rumah" loading="lazy" decoding="async">
+            <img src="./images/pets/unsplash/scene_step2_cat_drink.jpg" width="800" height="1000" alt="Kucing abu-abu minum air dari mangkuk biru untuk menggambarkan pemantauan pola minum dan nafsu makan" loading="lazy" decoding="async">
           </figure>
           <figure class="cc-visit__img">
             <img src="./images/pets/visit-step3-triage.jpg" width="1200" height="900" alt="Anjing duduk tenang di atas meja pemeriksaan klinik hewan modern" loading="lazy" decoding="async">
           </figure>
           <figure class="cc-visit__img">
-            <img src="./images/pets/visit-step4-care.jpg" width="1200" height="1600" alt="Kucing British Shorthair abu-abu di samping rak perlengkapan grooming dan makanan hewan" loading="lazy" decoding="async">
+            <img src="./images/pets/unsplash/scene_step4_cat_carrier.jpg" width="800" height="1000" alt="Kucing di dalam tas carrier oranye siap dibawa menuju klinik hewan" loading="lazy" decoding="async">
           </figure>
           <div class="cc-visit__scrim" aria-hidden="true"></div>
           <div class="ruler" aria-hidden="true">
@@ -3122,55 +3419,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </section>
 
-  <section id="doors" data-8b-section="clinic-sides">
-    <div class="wrap dr-grid">
-      <figure class="dr-door dr-door--cat">
-        <div class="dr-door__frame">
-          <img
-            src="./images/pets/door-cat-id.jpg"
-            width="1200" height="1600"
-            alt="Kucing kampung oren putih duduk tenang di dekat jendela rumah yang cerah"
-            loading="lazy" decoding="async">
-        </div>
-        <figcaption class="m-badge">Fokus: Kucing &amp; Anak Kucing</figcaption>
-      </figure>
-
-      <div class="dr-copy">
-        <span class="m-shape dr-mark" aria-hidden="true"></span>
-        <h2 class="m-text-2">Khusus kucing &amp; anjing.</h2>
-        <p class="m-text">Asisten BCR Petcare berfokus pada skrining awal kesehatan kucing dan anjing agar pemilik tidak salah mengambil langkah pertama di rumah.</p>
-        <dl class="dr-sides">
-          <div class="dr-side">
-            <span class="m-shape-2" aria-hidden="true"></span>
-            <dt class="m-text-3">Keluhan Pencernaan &amp; Makan</dt>
-            <dd class="m-text-4">Muntah, diare, tidak mau makan, atau perubahan frekuensi minum.</dd>
-          </div>
-          <div class="dr-side">
-            <span class="m-shape-3" aria-hidden="true"></span>
-            <dt class="m-text-3">Kulit, Bulu &amp; Pernapasan</dt>
-            <dd class="m-text-4">Sering menggaruk, bulu rontok, bersin berulang, hingga mata berair.</dd>
-          </div>
-          <div class="dr-side">
-            <span class="m-shape-4" aria-hidden="true"></span>
-            <dt class="m-text-3">Bukan Pengganti Dokter Hewan</dt>
-            <dd class="m-text-4">Panduan bersifat skrining awal dan tetap memprioritaskan pemeriksaan langsung.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <figure class="dr-door dr-door--dog">
-        <div class="dr-door__frame">
-          <img
-            src="./images/pets/pet-golden-puppy.jpg"
-            width="1200" height="1600"
-            alt="Anak anjing Golden Retriever duduk rapi di ruang tamu yang cerah"
-            loading="lazy" decoding="async">
-        </div>
-        <figcaption class="m-badge">Fokus: Anjing &amp; Anak Anjing</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <div class="cc-band cc-band--comb" data-cc-comb aria-hidden="true">
     <div class="cc-band__inner">
       <svg viewBox="0 0 1440 230" width="1440" height="230">
@@ -3205,72 +3453,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </svg>
     </div>
   </div>
-
-  <section id="species" data-8b-section="species">
-    <div class="wrap section-head">
-      <h2 class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Tingkat urgensi yang jelas.</h2>
-      <p class="m-text">Di akhir sesi skrining, BCR Petcare membantu mengelompokkan prioritas penanganan sehingga Anda tahu kapan harus langsung ke klinik.</p>
-    </div>
-    <div class="sp-stage">
-      <ul class="sp-row" data-8b-items=":scope > li" data-8b-fixed="4">
-        <li class="sp-panel sp-panel--darurat" style="--species-turn: -9deg">
-          <div class="sp-photo">
-            <img
-              src="./images/pets/visit-step3-triage.jpg"
-              width="1200" height="900"
-              alt="Anjing duduk waspada di meja pemeriksaan klinik hewan"
-              loading="lazy" decoding="async">
-          </div>
-          <span class="m-badge">DARURAT</span>
-          <h3 class="m-text-3">Bawa sekarang</h3>
-          <p class="m-text">Sesak napas, kejang, perdarahan, tidak bisa buang air kecil, atau dugaan keracunan.</p>
-        </li>
-
-        <li class="sp-panel sp-panel--ai" style="--species-turn: 6deg">
-          <div class="sp-photo">
-            <img
-              src="./images/pets/pet-persian-white.jpg"
-              width="1200" height="900"
-              alt="Kucing Persia putih berwajah bulat menatap tenang"
-              loading="lazy" decoding="async">
-          </div>
-          <span class="m-badge">ASISTEN AI</span>
-          <h3 class="m-text-3">Skrining Bertahap</h3>
-          <p class="m-text">Tanya jawab terstruktur untuk kucing &amp; anjing, tersimpan otomatis di riwayat akun Anda.</p>
-        </li>
-
-        <li class="sp-panel sp-panel--segera" style="--species-turn: -4deg">
-          <div class="sp-photo">
-            <img
-              src="./images/pets/pet-poodle-calm.jpg"
-              width="900" height="1200"
-              alt="Anak anjing Pomeranian putih mungil duduk tenang"
-              loading="lazy" decoding="async">
-          </div>
-          <span class="m-badge">SEGERA</span>
-          <h3 class="m-text-3">Periksa &le; 24 jam</h3>
-          <p class="m-text">Muntah atau diare berulang, lemas berkepanjangan, atau keluhan tidak membaik.</p>
-        </li>
-
-        <li class="sp-panel sp-panel--pantau" style="--species-turn: 11deg">
-          <div class="sp-photo">
-            <img
-              src="./images/pets/pet-anggora-rest.jpg"
-              width="1200" height="1600"
-              alt="Anak kucing Anggora putih tidur nyaman di atas selimut rajut krem"
-              loading="lazy" decoding="async">
-          </div>
-          <span class="m-badge">PANTAU</span>
-          <h3 class="m-text-3">Observasi 1–2 hari</h3>
-          <p class="m-text">Kondisi relatif stabil; pantau asupan makan-minum dan segera periksa bila memburuk.</p>
-        </li>
-      </ul>
-      <span class="m-shape-2 sp-accent sp-accent--a" data-8b-motion="drift" aria-hidden="true" style="--drift-translate-y-from: 70px; --drift-translate-y-to: -70px; --drift-rotate-from: -40deg; --drift-rotate-to: 40deg"></span>
-      <span class="m-shape-6 sp-accent sp-accent--b" data-8b-motion="drift" data-drift="-1" aria-hidden="true" style="--drift-translate-y-from: -70px; --drift-translate-y-to: 70px; --drift-rotate-from: 40deg; --drift-rotate-to: -40deg"></span>
-      <span class="m-shape-5 sp-accent sp-accent--c" data-8b-motion="drift" aria-hidden="true" style="--drift-translate-y-from: 70px; --drift-translate-y-to: -70px; --drift-rotate-from: -40deg; --drift-rotate-to: 40deg"></span>
-      <span class="m-shape sp-accent sp-accent--d" data-8b-motion="drift" data-drift="-1" aria-hidden="true" style="--drift-translate-y-from: -70px; --drift-translate-y-to: 70px; --drift-rotate-from: 40deg; --drift-rotate-to: -40deg"></span>
-    </div>
-  </section>
 
   <section id="kuis" aria-labelledby="kuis-heading">
     <div class="wrap">
@@ -3351,179 +3533,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </section>
 
-  <div class="cc-band cc-band--walker" data-cc-walker aria-hidden="true">
-    <div class="cc-band__inner">
-      <svg viewBox="0 0 1440 225" width="1440" height="225"></svg>
-    </div>
-  </div>
-
-  <section id="care" data-8b-section="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Semua terhubung di BCR Petcare.</h2>
-        <p class="m-text">Konsultasi skrining awal untuk pemilik hewan dan pengelolaan produk serta kasir gerai dalam satu layanan BCR Petcare terpadu.</p>
-      </div>
-      <ol class="ca-list" data-8b-items=":scope > li">
-        <li class="ca-row" style="--care-r: 110; --care-g: 86; --care-b: 207;">
-          <span class="ca-rule" aria-hidden="true"></span>
-          <div class="ca-frame">
-            <img
-              src="./images/pets/visit-step1-chat.jpg"
-              width="1200" height="1600"
-              alt="Pemilik kucing belang tiga sedang berkonsultasi melalui ponsel"
-              loading="lazy" decoding="async">
-          </div>
-          <div class="ca-text">
-            <h3 class="m-text-3">Skrining Keluhan Awal</h3>
-            <p class="m-text">Asisten AI menggali gejala kucing atau anjing secara bertahap—mulai dari nafsu makan, pola BAB/BAK, hingga riwayat vaksinasi.</p>
-          </div>
-          <p class="ca-note m-text-4"><span class="m-shape-2" aria-hidden="true"></span>1–2 tanya per giliran</p>
-        </li>
-
-        <li class="ca-row" style="--care-r: 158; --care-g: 194; --care-b: 255;">
-          <span class="ca-rule" aria-hidden="true"></span>
-          <div class="ca-frame">
-            <img
-              src="./images/pets/door-dog-id.jpg"
-              width="900" height="1200"
-              alt="Anak anjing Golden Retriever sehat di halaman hijau"
-              loading="lazy" decoding="async">
-          </div>
-          <div class="ca-text">
-            <h3 class="m-text-3">Panduan Pertolongan Pertama</h3>
-            <p class="m-text">Saran observasi yang aman dilakukan di rumah tanpa memberikan dosis obat keras, disertai tanda peringatan kapan harus segera berangkat.</p>
-          </div>
-          <p class="ca-note m-text-4"><span class="m-shape" aria-hidden="true"></span>Aman &amp; non-diagnostik</p>
-        </li>
-
-        <li class="ca-row" style="--care-r: 143; --care-g: 212; --care-b: 193;">
-          <span class="ca-rule" aria-hidden="true"></span>
-          <div class="ca-frame">
-            <img
-              src="./images/pets/visit-step4-care.jpg"
-              width="1200" height="1600"
-              alt="Kucing British Shorthair abu-abu di samping rak perlengkapan perawatan hewan"
-              loading="lazy" decoding="async">
-          </div>
-          <div class="ca-text">
-            <h3 class="m-text-3">Riwayat Konsultasi Tersimpan</h3>
-            <p class="m-text">Semua percakapan tersimpan aman ke akun pelanggan sehingga mudah ditinjau ulang sebelum menemui dokter hewan, atau direset kapan saja.</p>
-          </div>
-          <p class="ca-note m-text-4"><span class="m-shape-4" aria-hidden="true"></span>Tombol Chat Baru kapan saja</p>
-        </li>
-
-        <li class="ca-row" style="--care-r: 242; --care-g: 182; --care-b: 223;">
-          <span class="ca-rule" aria-hidden="true"></span>
-          <div class="ca-frame">
-            <img
-              src="./images/pets/store-petcare.jpg"
-              width="1200" height="1600"
-              alt="Rak etalase gerai BCR Petcare berisi mangkuk keramik pastel, sisir slicker, sisir besi, dan toples makanan hewan"
-              loading="lazy" decoding="async">
-          </div>
-          <div class="ca-text">
-            <h3 class="m-text-3">Etalase &amp; Kasir Gerai Terintegrasi</h3>
-            <p class="m-text">Makanan, vitamin, perlengkapan grooming, dan kebutuhan harian kucing maupun anjing dikelola langsung lewat modul kasir &amp; stok BCR Petcare.</p>
-          </div>
-          <p class="ca-note m-text-4"><span class="m-shape-5" aria-hidden="true"></span>Stok terpantau real-time</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-    <section class="pk-ban" id="ban" aria-label="Ringkasan layanan dan produk gerai BCR Petcare">
-    <div class="wrap pk-ban__top">
-      <p class="pk-ban__title">Layanan klinik &amp; kebutuhan kucing–anjing dalam satu tempat</p>
-      <button type="button" class="pk-ban__toggle" id="ban-toggle" aria-controls="ban-viewport">Jeda animasi</button>
-    </div>
-    <div class="pk-ban__viewport" id="ban-viewport">
-      <ul class="pk-ban__track pk-ban__track--fwd">
-                  <li class="pk-ban__chip ">
-            <span>Royal Canin Hair &amp; Skin Care 400g</span>
-            <small>Makanan</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Whiskas Tuna Adult Wet Food Pouch 80g</span>
-            <small>Makanan</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Pasir Kucing Bentonite Lavender 10L</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Kalung Lonceng Reflektif Anti-Hilang</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Sisir Slicker Grooming Self-Cleaning</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Shampo Kucing &amp; Anjing Anti-Kutu Aloe Vera 250ml</span>
-            <small>Aksesoris</small>
-          </li>
-                          <li class="pk-ban__chip " aria-hidden="true">
-            <span>Royal Canin Hair &amp; Skin Care 400g</span>
-            <small>Makanan</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Whiskas Tuna Adult Wet Food Pouch 80g</span>
-            <small>Makanan</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Pasir Kucing Bentonite Lavender 10L</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Kalung Lonceng Reflektif Anti-Hilang</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Sisir Slicker Grooming Self-Cleaning</span>
-            <small>Aksesoris</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Shampo Kucing &amp; Anjing Anti-Kutu Aloe Vera 250ml</span>
-            <small>Aksesoris</small>
-          </li>
-              </ul>
-      <ul class="pk-ban__track pk-ban__track--rev">
-                  <li class="pk-ban__chip pk-ban__chip--mint">
-            <span>Rekam Medis &amp; Resep</span>
-            <small>Digital</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Makanan Kucing &amp; Anjing</span>
-            <small>Gerai</small>
-          </li>
-                  <li class="pk-ban__chip ">
-            <span>Aksesoris &amp; Grooming</span>
-            <small>Gerai</small>
-          </li>
-                  <li class="pk-ban__chip pk-ban__chip--mint">
-            <span>Tanda Urgensi Terarah</span>
-            <small>DARURAT / SEGERA / PANTAU</small>
-          </li>
-                          <li class="pk-ban__chip pk-ban__chip--mint" aria-hidden="true">
-            <span>Rekam Medis &amp; Resep</span>
-            <small>Digital</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Makanan Kucing &amp; Anjing</span>
-            <small>Gerai</small>
-          </li>
-                  <li class="pk-ban__chip " aria-hidden="true">
-            <span>Aksesoris &amp; Grooming</span>
-            <small>Gerai</small>
-          </li>
-                  <li class="pk-ban__chip pk-ban__chip--mint" aria-hidden="true">
-            <span>Tanda Urgensi Terarah</span>
-            <small>DARURAT / SEGERA / PANTAU</small>
-          </li>
-              </ul>
-    </div>
-  </section>
-
   <section id="patients" data-8b-section="patients">
     <div class="pt-pin">
       <div class="wrap pt-head">
@@ -3535,13 +3544,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-anggora-rest.jpg"
-                width="1200" height="1600"
-                alt="Anak kucing Anggora putih beristirahat di atas selimut rajut"
+                src="./images/pets/unsplash/scene_muntah_cat_tired.jpg"
+                width="800" height="1000"
+                alt="Kucing oren tabby berbaring lemas dengan mata terpejam di atas selimut"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Muntah &amp; Lesu</span><span class="m-text-4">Kucing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Muntah &amp; Lesu</span></p>
               <p class="m-text">Tidak mau makan sejak kemarin dan sempat muntah cairan bening atau makanan.</p>
               <button type="button" class="pt-action chip-example" data-teks="Kucing saya muntah dan tidak mau makan sejak kemarin">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3550,13 +3559,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-dog-cone.jpg"
-                width="900" height="1200"
-                alt="Anak anjing cokelat memakai bantal pelindung leher berwarna ungu pastel"
+                src="./images/pets/unsplash/scene_gatal_dog_groom.jpg"
+                width="800" height="1000"
+                alt="Pemeriksaan dan perawatan bulu pada anjing Golden Retriever saat grooming"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Gatal &amp; Rontok</span><span class="m-text-4">Anjing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Gatal &amp; Rontok</span></p>
               <p class="m-text">Sering menggaruk telinga atau punggung disertai kemerahan dan bulu rontok.</p>
               <button type="button" class="pt-action chip-example" data-teks="Anjing saya garuk-garuk terus dan bulunya rontok">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3565,13 +3574,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-persian-white.jpg"
-                width="1200" height="900"
-                alt="Kucing Persia putih berwajah bulat sedang menengok tenang"
+                src="./images/pets/unsplash/scene_bersin_cat_blanket.jpg"
+                width="800" height="1000"
+                alt="Kucing tabby dibungkus selimut hangat sambil beristirahat di dalam ruangan"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Bersin &amp; Berair</span><span class="m-text-4">Kucing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Bersin &amp; Berair</span></p>
               <p class="m-text">Bersin berulang dengan mata berair atau hidung tampak sedikit mampet.</p>
               <button type="button" class="pt-action chip-example" data-teks="Kucing saya bersin-bersin dan matanya berair">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3580,13 +3589,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-pomeranian.jpg"
-                width="1200" height="1600"
-                alt="Anjing Pomeranian krem duduk ceria di kursi kain abu-abu lembut"
+                src="./images/pets/unsplash/scene_diare_dog_tired.jpg"
+                width="800" height="1000"
+                alt="Anjing cokelat berbaring lemas di lantai dengan tatapan letih"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Diare Mendadak</span><span class="m-text-4">Anjing / Kucing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Diare Mendadak</span></p>
               <p class="m-text">Feses lebih encer dari biasanya dan perlu cek tanda dehidrasi awal.</p>
               <button type="button" class="pt-action chip-example" data-teks="Hewan peliharaan saya mengalami diare sejak pagi, bagaimana tanda dehidrasi yang harus diwaspadai?">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3595,13 +3604,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-tabby-litter.jpg"
-                width="1200" height="1600"
-                alt="Kucing domestik tabby cokelat beristirahat tenang di samping kotak pasir bersih"
+                src="./images/pets/unsplash/scene_pipis_cat_litter.jpg"
+                width="800" height="1000"
+                alt="Kucing domestik berada di dalam kotak pasir litter box"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Susah Pipis</span><span class="m-text-4">Kucing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Susah Pipis</span></p>
               <p class="m-text">Sering bolak-balik ke kotak pasir namun urin tidak keluar atau mengeong kesakitan.</p>
               <button type="button" class="pt-action chip-example" data-teks="Kucing saya sering ke litter box tapi susah buang air kecil dan tampak mengejan">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3610,13 +3619,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="pt-card">
             <div class="pt-frame">
               <img
-                src="./images/pets/pet-senior-dog.jpg"
-                width="900" height="1200"
-                alt="Anjing senior duduk tenang di atas rumput hijau"
+                src="./images/pets/unsplash/scene_senior_dog_grey.jpg"
+                width="800" height="1000"
+                alt="Anjing senior dengan moncong beruban abu-abu menatap lembut"
                 loading="lazy" decoding="async">
             </div>
             <div class="pt-body">
-              <p class="pt-meta"><span class="m-text-3">Hewan Senior</span><span class="m-text-4">Anjing / Kucing</span></p>
+              <p class="pt-meta"><span class="m-text-3">Hewan Senior</span></p>
               <p class="m-text">Aktivitas mulai melambat, kaku saat bangun tidur, atau perubahan pola minum.</p>
               <button type="button" class="pt-action chip-example" data-teks="Anjing senior saya mulai tampak kaku saat bangun tidur dan nafsu makannya menurun">Tanyakan keluhan ini &rarr;</button>
             </div>
@@ -3692,6 +3701,411 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </section>
 
+    <section id="tim" data-cc-tim aria-labelledby="tim-heading">
+    <div class="wrap">
+      <div class="tim-head">
+        <div class="tim-head__copy">
+          <h2 id="tim-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Tim dokter &amp; layanan BCR Petcare.</h2>
+          <p class="m-text">Dua dokter hewan terjadwal tetap bersama tim check-in QR dan gerai pakan-aksesori dalam satu ruang klinik di Warujayeng.</p>
+        </div>
+        <a class="btn-sel btn-sel--violet" href="#jadwal">
+          <span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span>
+          <span>Lihat Jadwal Praktik &rarr;</span>
+        </a>
+      </div>
+
+      <div class="tim-stage" id="tim-stage">
+        <div class="cc-band cc-band--walker tim-ribbon" data-cc-walker aria-hidden="true">
+          <div class="cc-band__inner">
+            <svg viewBox="0 0 1440 225" width="1440" height="225"></svg>
+          </div>
+        </div>
+
+        <ul class="tim-badges">
+                      <li class="tim-badge" style="--lan: #6e56cf; --tone: #e9e5ff; --tone-d: #2d2740; --pill-bg: #e4f6f0; --pill-fg: #134e4a; --pill-bg-d: #20312d; --pill-fg-d: #9be2cf;">
+              <div class="tim-badge__body">
+                <span class="tim-badge__strap" aria-hidden="true"></span>
+                <svg class="tim-badge__clasp" viewBox="0 0 30 36" fill="none" aria-hidden="true">
+                  <rect x="6" y="1" width="18" height="12" rx="4" fill="#d9e0ea" stroke="#232142" stroke-width="2.2"/>
+                  <rect x="10" y="11" width="10" height="10" rx="2.5" fill="#94a3b8" stroke="#232142" stroke-width="2"/>
+                  <path d="M9 19H21L19 32H11L9 19Z" fill="#cbd5e1" stroke="#232142" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="12" y1="24" x2="18" y2="24" stroke="#232142" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <article class="tim-badge__card">
+                  <div class="tim-badge__band">
+                    <span class="tim-badge__org">BCR Petcare</span>
+                    <span class="tim-badge__kind">DOKTER</span>
+                  </div>
+                  <div class="tim-badge__photo">
+                    <img src="./images/staff/DrNadia_StethoscopeCat.svg" width="180" height="180" alt="Ilustrasi drh. Nadia Putri memeriksa kucing dengan stetoskop" loading="lazy" decoding="async">
+                    <span class="tim-badge__holo" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="tim-badge__name">drh. Nadia Putri, M.Vet.</h3>
+                  <p class="tim-badge__role">Penyakit Dalam Kucing &amp; Nutrisi</p>
+                  <span class="tim-badge__pill tabular-nums">Senin – Sabtu · 08:00–13:00</span>
+                  <div class="tim-badge__foot">
+                    <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/>
+                    </svg>
+                    <span class="tim-badge__id">BCR-DR-01</span>
+                  </div>
+                </article>
+              </div>
+            </li>
+                      <li class="tim-badge" style="--lan: #4c35b0; --tone: #e4f6f0; --tone-d: #1f2f2b; --pill-bg: #ede9fe; --pill-fg: #4c35b0; --pill-bg-d: #2d2642; --pill-fg-d: #d8cffc;">
+              <div class="tim-badge__body">
+                <span class="tim-badge__strap" aria-hidden="true"></span>
+                <svg class="tim-badge__clasp" viewBox="0 0 30 36" fill="none" aria-hidden="true">
+                  <rect x="6" y="1" width="18" height="12" rx="4" fill="#d9e0ea" stroke="#232142" stroke-width="2.2"/>
+                  <rect x="10" y="11" width="10" height="10" rx="2.5" fill="#94a3b8" stroke="#232142" stroke-width="2"/>
+                  <path d="M9 19H21L19 32H11L9 19Z" fill="#cbd5e1" stroke="#232142" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="12" y1="24" x2="18" y2="24" stroke="#232142" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <article class="tim-badge__card">
+                  <div class="tim-badge__band">
+                    <span class="tim-badge__org">BCR Petcare</span>
+                    <span class="tim-badge__kind">DOKTER</span>
+                  </div>
+                  <div class="tim-badge__photo">
+                    <img src="./images/staff/DrBagas_CheckupDog.svg" width="180" height="180" alt="Ilustrasi drh. Bagas Prakoso memeriksa anjing di klinik" loading="lazy" decoding="async">
+                    <span class="tim-badge__holo" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="tim-badge__name">drh. Bagas Prakoso</h3>
+                  <p class="tim-badge__role">Dermatologi, Bedah Minor &amp; Anjing</p>
+                  <span class="tim-badge__pill tabular-nums">Selasa – Minggu · 09:00–19:00</span>
+                  <div class="tim-badge__foot">
+                    <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/>
+                    </svg>
+                    <span class="tim-badge__id">BCR-DR-02</span>
+                  </div>
+                </article>
+              </div>
+            </li>
+                      <li class="tim-badge" style="--lan: #1e7562; --tone: #fef3c7; --tone-d: #332c1d; --pill-bg: #fef3c7; --pill-fg: #92400e; --pill-bg-d: #362e1c; --pill-fg-d: #fde68a;">
+              <div class="tim-badge__body">
+                <span class="tim-badge__strap" aria-hidden="true"></span>
+                <svg class="tim-badge__clasp" viewBox="0 0 30 36" fill="none" aria-hidden="true">
+                  <rect x="6" y="1" width="18" height="12" rx="4" fill="#d9e0ea" stroke="#232142" stroke-width="2.2"/>
+                  <rect x="10" y="11" width="10" height="10" rx="2.5" fill="#94a3b8" stroke="#232142" stroke-width="2"/>
+                  <path d="M9 19H21L19 32H11L9 19Z" fill="#cbd5e1" stroke="#232142" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="12" y1="24" x2="18" y2="24" stroke="#232142" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <article class="tim-badge__card">
+                  <div class="tim-badge__band">
+                    <span class="tim-badge__org">BCR Petcare</span>
+                    <span class="tim-badge__kind">KLINIK</span>
+                  </div>
+                  <div class="tim-badge__photo">
+                    <img src="./images/staff/Admin_QRScanner.svg" width="180" height="180" alt="Ilustrasi admin memindai QR Code kedatangan pasien" loading="lazy" decoding="async">
+                    <span class="tim-badge__holo" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="tim-badge__name">Layanan Check-in QR</h3>
+                  <p class="tim-badge__role">Konfirmasi Reservasi &amp; Verifikasi DP</p>
+                  <span class="tim-badge__pill tabular-nums">1 Ruang Pemeriksaan Klinik</span>
+                  <div class="tim-badge__foot">
+                    <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/>
+                    </svg>
+                    <span class="tim-badge__id">BCR-AD-01</span>
+                  </div>
+                </article>
+              </div>
+            </li>
+                      <li class="tim-badge" style="--lan: #9b4b7e; --tone: #fce7f3; --tone-d: #352531; --pill-bg: #fce7f3; --pill-fg: #831843; --pill-bg-d: #382332; --pill-fg-d: #f9a8d4;">
+              <div class="tim-badge__body">
+                <span class="tim-badge__strap" aria-hidden="true"></span>
+                <svg class="tim-badge__clasp" viewBox="0 0 30 36" fill="none" aria-hidden="true">
+                  <rect x="6" y="1" width="18" height="12" rx="4" fill="#d9e0ea" stroke="#232142" stroke-width="2.2"/>
+                  <rect x="10" y="11" width="10" height="10" rx="2.5" fill="#94a3b8" stroke="#232142" stroke-width="2"/>
+                  <path d="M9 19H21L19 32H11L9 19Z" fill="#cbd5e1" stroke="#232142" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="12" y1="24" x2="18" y2="24" stroke="#232142" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <article class="tim-badge__card">
+                  <div class="tim-badge__band">
+                    <span class="tim-badge__org">BCR Petcare</span>
+                    <span class="tim-badge__kind">GERAI</span>
+                  </div>
+                  <div class="tim-badge__photo">
+                    <img src="./images/staff/Admin_StockCare.svg" width="180" height="180" alt="Ilustrasi tim gerai menyiapkan stok pakan dan aksesoris" loading="lazy" decoding="async">
+                    <span class="tim-badge__holo" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="tim-badge__name">Gerai Pakan &amp; Aksesoris</h3>
+                  <p class="tim-badge__role">Makanan &amp; Perlengkapan Harian</p>
+                  <span class="tim-badge__pill tabular-nums">Stok Terhubung ke Website</span>
+                  <div class="tim-badge__foot">
+                    <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/>
+                    </svg>
+                    <span class="tim-badge__id">BCR-SH-01</span>
+                  </div>
+                </article>
+              </div>
+            </li>
+                  </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="jadwal" aria-labelledby="jadwal-heading">
+    <div class="wrap">
+      <div class="jd-head">
+        <div>
+          <h2 id="jadwal-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Jadwal praktik klinik.</h2>
+          <p class="m-text">Seluruh pemeriksaan berlangsung di Ruang Pemeriksaan Klinik. Pilih jadwal yang sesuai setelah login ke akun customer.</p>
+        </div>
+        <a class="btn-sel btn-sel--mint" href="#jadwal" data-static-link="/reservations/create" data-static-label="Reservasi Klinik"><span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span><span>Buat Reservasi</span></a>
+      </div>
+
+      <div class="jd-grid">
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Senin</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Selasa</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Selasa</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Rabu</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Rabu</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Kamis</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Kamis</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Jumat</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Jumat</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Sabtu</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">08:00 – 12:00 WIB</p>
+            <p class="jd-meta">
+              drh. Nadia Putri, M.Vet.<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Sabtu</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">13:00 – 18:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+                  <article class="jd-card">
+            <div class="jd-top">
+              <h3 class="jd-day">Minggu</h3>
+              <span class="pk-status-pill">Aktif</span>
+            </div>
+            <p class="jd-time tabular-nums">09:00 – 15:00 WIB</p>
+            <p class="jd-meta">
+              drh. Bagas Prakoso<br>
+              Ruang Pemeriksaan Klinik
+            </p>
+          </article>
+              </div>
+    </div>
+  </section>
+
+  <section id="lokasi" aria-labelledby="lokasi-heading">
+    <div class="wrap">
+      <div class="lk-head">
+        <div>
+          <h2 id="lokasi-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Lokasi klinik &amp; gerai kami.</h2>
+          <p class="m-text">Datang langsung ke ruang pemeriksaan &amp; gerai BCR Petcare di Warujayeng, Tanjunganom, Kabupaten Nganjuk.</p>
+        </div>
+      </div>
+
+      <div class="lk-grid">
+        <div class="lk-map-card">
+          <iframe
+            src="https://maps.google.com/maps?q=-7.6047,112.022&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            title="Peta lokasi BCR Petshop dan Dokter Hewan di Warujayeng, Tanjunganom, Kabupaten Nganjuk"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <a class="lk-map-float" href="https://maps.app.goo.gl/UTp15JMweZS8YYPX7" target="_blank" rel="noopener noreferrer">
+            <span>Buka Google Maps penuh</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <aside class="lk-info-card" aria-label="Informasi alamat dan jadwal BCR Petcare">
+          <div>
+            <p class="lk-sub">Ruang Pemeriksaan Klinik &amp; Gerai</p>
+            <h3 class="lk-title">BCR Petcare &amp; Shop</h3>
+          </div>
+
+          <dl class="lk-box">
+            <dt>Alamat &amp; Patokan</dt>
+            <dd>
+              Jl. R.A. Kartini, Bulakrejo, Warujayeng, Kec. Tanjunganom, Kabupaten Nganjuk, Jawa Timur 64482
+              <p class="lk-landmark">Patokan: masuk dari Jl. Raya Madiun–Surabaya, dekat simpang Patung Jagung Warujayeng.</p>
+            </dd>
+          </dl>
+
+          <dl class="lk-box">
+            <dt>Layanan di Lokasi</dt>
+            <dd>
+              <ul class="lk-services">
+                <li class="lk-service-item">
+                  <span class="lk-service-dot" aria-hidden="true"></span>
+                  <span>Pemeriksaan Dokter<span class="lk-service-sub">Khusus kucing &amp; anjing</span></span>
+                </li>
+                <li class="lk-service-item">
+                  <span class="lk-service-dot" aria-hidden="true"></span>
+                  <span>Check-in QR<span class="lk-service-sub">Aktif setelah DP lunas</span></span>
+                </li>
+                <li class="lk-service-item">
+                  <span class="lk-service-dot" aria-hidden="true"></span>
+                  <span>Gerai Pakan &amp; Aksesori<span class="lk-service-sub">Cek stok lewat website</span></span>
+                </li>
+                <li class="lk-service-item">
+                  <span class="lk-service-dot" aria-hidden="true"></span>
+                  <span>1 Ruang Periksa<span class="lk-service-sub">Disarankan reservasi dulu</span></span>
+                </li>
+              </ul>
+            </dd>
+          </dl>
+
+          <dl class="lk-box">
+            <dt>Jam Operasional Klinik</dt>
+            <dd>
+                                            <div class="lk-sched-groups">
+                                      <div class="lk-sched-row">
+                      <span>Senin</span>
+                      <strong>08:00–13:00 WIB</strong>
+                    </div>
+                                      <div class="lk-sched-row">
+                      <span>Selasa – Jumat</span>
+                      <strong>08:00–19:00 WIB</strong>
+                    </div>
+                                      <div class="lk-sched-row">
+                      <span>Sabtu</span>
+                      <strong>08:00–18:00 WIB</strong>
+                    </div>
+                                      <div class="lk-sched-row">
+                      <span>Minggu</span>
+                      <strong>09:00–15:00 WIB</strong>
+                    </div>
+                                  </div>
+                <a class="lk-sched-link" href="#jadwal">Lihat jadwal tiap dokter &rarr;</a>
+                          </dd>
+          </dl>
+
+          <div class="lk-actions">
+            <a class="btn-sel btn-sel--violet" href="https://maps.app.goo.gl/UTp15JMweZS8YYPX7" target="_blank" rel="noopener noreferrer">
+              <span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span>
+              <span>Petunjuk Arah &nearr;</span>
+            </a>
+            <a class="m-btn-2" href="#jadwal" data-static-link="/reservations/create" data-static-label="Reservasi Klinik"><span class="m-btn__label">Buat Reservasi</span></a>
+          </div>
+
+          <p class="lk-note">Reservasi &amp; check-in QR dilakukan langsung melalui website (tanpa WhatsApp).</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
     <section id="biaya" aria-labelledby="biaya-heading">
     <div class="wrap">
       <div class="bi-head">
@@ -3729,9 +4143,38 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <span id="bi-detail-text">DP dibayar terlebih dahulu untuk mengamankan jadwal dan menerbitkan QR Code kehadiran.</span>
         <strong id="bi-detail-amount" class="tabular-nums">Rp 50.000</strong>
       </div>
-      <p class="bi-note" id="bi-note">Nominal di atas adalah nilai default konfigurasi sistem saat ini; tarif layanan dokter &amp; tindakan resmi menunggu konfirmasi pemilik klinik.</p>
+      <div class="bi-tickets" aria-label="Ilustrasi contoh aturan pembatalan dan reschedule">
+        <article class="bi-ticket bi-ticket--100">
+          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#134E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#E4F6F0"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(0 1 -1 0 230 26)" d="M0 0L96 0" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" stroke-dashoffset="3"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 66.5 43.859)" d="M18.891 44.141L12.305 44.141L12.305 19.32Q8.695 22.695 3.797 24.313L3.797 18.336Q6.375 17.492 9.398 15.137Q12.422 12.781 13.547 9.641L18.891 9.641ZM39.891 9.641Q44.883 9.641 47.695 13.203Q51.047 17.422 51.047 27.195Q51.047 36.945 47.672 41.211Q44.883 44.727 39.891 44.727Q34.875 44.727 31.805 40.871Q28.734 37.016 28.734 27.125Q28.734 17.422 32.109 13.156Q34.898 9.641 39.891 9.641ZM39.891 15.102Q38.695 15.102 37.758 15.863Q36.82 16.625 36.305 18.594Q35.625 21.148 35.625 27.195Q35.625 33.242 36.234 35.504Q36.844 37.766 37.77 38.516Q38.695 39.266 39.891 39.266Q41.086 39.266 42.023 38.504Q42.961 37.742 43.477 35.773Q44.156 33.242 44.156 27.195Q44.156 21.148 43.547 18.887Q42.938 16.625 42.012 15.863Q41.086 15.102 39.891 15.102ZM66.609 9.641Q71.602 9.641 74.414 13.203Q77.766 17.422 77.766 27.195Q77.766 36.945 74.391 41.211Q71.602 44.727 66.609 44.727Q61.594 44.727 58.523 40.871Q55.453 37.016 55.453 27.125Q55.453 17.422 58.828 13.156Q61.617 9.641 66.609 9.641ZM66.609 15.102Q65.414 15.102 64.477 15.863Q63.539 16.625 63.023 18.594Q62.344 21.148 62.344 27.195Q62.344 33.242 62.953 35.504Q63.563 37.766 64.488 38.516Q65.414 39.266 66.609 39.266Q67.805 39.266 68.742 38.504Q69.68 37.742 70.195 35.773Q70.875 33.242 70.875 27.195Q70.875 21.148 70.266 18.887Q69.656 16.625 68.73 15.863Q67.805 15.102 66.609 15.102ZM82.242 18.266Q82.242 13.648 84.27 11.422Q86.297 9.195 89.766 9.195Q93.352 9.195 95.379 11.41Q97.406 13.625 97.406 18.266Q97.406 22.883 95.379 25.109Q93.352 27.336 89.883 27.336Q86.297 27.336 84.27 25.121Q82.242 22.906 82.242 18.266ZM87.375 18.219Q87.375 21.57 88.148 22.719Q88.734 23.563 89.766 23.563Q90.82 23.563 91.406 22.719Q92.156 21.57 92.156 18.219Q92.156 14.867 91.406 13.742Q90.82 12.875 89.766 12.875Q88.734 12.875 88.148 13.719Q87.375 14.867 87.375 18.219ZM94.781 45.453L89.906 45.453L108.211 9.195L112.945 9.195ZM105.422 36.43Q105.422 31.813 107.449 29.586Q109.477 27.359 112.992 27.359Q116.531 27.359 118.559 29.586Q120.586 31.813 120.586 36.43Q120.586 41.07 118.559 43.297Q116.531 45.523 113.063 45.523Q109.477 45.523 107.449 43.297Q105.422 41.07 105.422 36.43ZM110.555 36.406Q110.555 39.758 111.328 40.883Q111.914 41.75 112.945 41.75Q114 41.75 114.563 40.906Q115.336 39.758 115.336 36.406Q115.336 33.055 114.586 31.906Q114 31.063 112.945 31.063Q111.891 31.063 111.328 31.906Q110.555 33.055 110.555 36.406Z" fill="#134E4A"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="#8FD4C1"/><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="none" stroke="#134E4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 262 67)" d="M0 7L7 14L20 0" fill="none" stroke="#134E4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-100"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
+          <div class="bi-ticket__copy">
+            <h3>H-2 atau lebih awal</h3>
+            <p>Refund penuh / reschedule gratis</p>
+          </div>
+        </article>
+        <article class="bi-ticket bi-ticket--50">
+          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#FEF3C7"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g opacity="0.38" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="#FDE68A"/><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="none" stroke="#92400E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 65.5 49.439)" d="M1.866 30.829L7.608 30.234Q7.854 32.183 9.064 33.321Q10.274 34.459 11.854 34.459Q13.658 34.459 14.909 32.993Q16.16 31.526 16.16 28.573Q16.16 25.805 14.919 24.42Q13.679 23.036 11.689 23.036Q9.208 23.036 7.239 25.23L2.563 24.554L5.517 8.906L20.754 8.906L20.754 14.3L9.885 14.3L8.982 19.406Q10.91 18.442 12.92 18.442Q16.755 18.442 19.421 21.231Q22.087 24.021 22.087 28.471Q22.087 32.183 19.934 35.095Q17.001 39.073 11.792 39.073Q7.629 39.073 5.004 36.838Q2.379 34.603 1.866 30.829ZM34.904 8.373Q39.272 8.373 41.733 11.49Q44.666 15.182 44.666 23.733Q44.666 32.265 41.713 35.997Q39.272 39.073 34.904 39.073Q30.516 39.073 27.829 35.7Q25.143 32.326 25.143 23.672Q25.143 15.182 28.096 11.449Q30.536 8.373 34.904 8.373ZM34.904 13.151Q33.858 13.151 33.038 13.818Q32.218 14.484 31.767 16.207Q31.172 18.442 31.172 23.733Q31.172 29.024 31.705 31.003Q32.238 32.982 33.048 33.639Q33.858 34.295 34.904 34.295Q35.95 34.295 36.771 33.628Q37.591 32.962 38.042 31.239Q38.637 29.024 38.637 23.733Q38.637 18.442 38.104 16.463Q37.57 14.484 36.76 13.818Q35.95 13.151 34.904 13.151ZM48.583 15.92Q48.583 11.88 50.357 9.932Q52.131 7.983 55.166 7.983Q58.304 7.983 60.078 9.921Q61.852 11.859 61.852 15.92Q61.852 19.96 60.078 21.908Q58.304 23.856 55.269 23.856Q52.131 23.856 50.357 21.918Q48.583 19.98 48.583 15.92ZM53.074 15.879Q53.074 18.812 53.751 19.816Q54.264 20.555 55.166 20.555Q56.089 20.555 56.602 19.816Q57.258 18.812 57.258 15.879Q57.258 12.946 56.602 11.962Q56.089 11.203 55.166 11.203Q54.264 11.203 53.751 11.941Q53.074 12.946 53.074 15.879ZM59.555 39.709L55.289 39.709L71.306 7.983L75.448 7.983ZM68.865 31.813Q68.865 27.773 70.639 25.825Q72.413 23.877 75.489 23.877Q78.586 23.877 80.36 25.825Q82.134 27.773 82.134 31.813Q82.134 35.874 80.36 37.822Q78.586 39.771 75.551 39.771Q72.413 39.771 70.639 37.822Q68.865 35.874 68.865 31.813ZM73.356 31.793Q73.356 34.726 74.033 35.71Q74.546 36.469 75.448 36.469Q76.371 36.469 76.863 35.73Q77.54 34.726 77.54 31.793Q77.54 28.86 76.884 27.855Q76.371 27.117 75.448 27.117Q74.525 27.117 74.033 27.855Q73.356 28.86 73.356 31.793Z" fill="#92400E"/></g><g opacity="0.4" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 244 56)" d="M0 18L36 18M18 0L18 36" fill="none" stroke="#92400E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-50"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
+          <div class="bi-ticket__copy">
+            <h3>H-1 sebelum jadwal</h3>
+            <p>Pengembalian sebagian DP</p>
+          </div>
+        </article>
+        <article class="bi-ticket bi-ticket--0">
+          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#E9E5FF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#4C35B0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0.5" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="#F5F5FF"/><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="none" stroke="#4C35B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/></g><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 53 51.133)" d="M10.977 8.117Q15.137 8.117 17.48 11.086Q20.273 14.602 20.273 22.746Q20.273 30.871 17.461 34.426Q15.137 37.355 10.977 37.355Q6.797 37.355 4.238 34.143Q1.68 30.93 1.68 22.688Q1.68 14.602 4.492 11.047Q6.816 8.117 10.977 8.117ZM10.977 12.668Q9.98 12.668 9.199 13.303Q8.418 13.938 7.988 15.578Q7.422 17.707 7.422 22.746Q7.422 27.785 7.93 29.67Q8.438 31.555 9.209 32.18Q9.98 32.805 10.977 32.805Q11.973 32.805 12.754 32.17Q13.535 31.535 13.965 29.895Q14.531 27.785 14.531 22.746Q14.531 17.707 14.023 15.822Q13.516 13.938 12.744 13.303Q11.973 12.668 10.977 12.668ZM24.004 15.305Q24.004 11.457 25.693 9.602Q27.383 7.746 30.273 7.746Q33.262 7.746 34.951 9.592Q36.641 11.438 36.641 15.305Q36.641 19.152 34.951 21.008Q33.262 22.863 30.371 22.863Q27.383 22.863 25.693 21.018Q24.004 19.172 24.004 15.305ZM28.281 15.266Q28.281 18.059 28.926 19.016Q29.414 19.719 30.273 19.719Q31.152 19.719 31.641 19.016Q32.266 18.059 32.266 15.266Q32.266 12.473 31.641 11.535Q31.152 10.813 30.273 10.813Q29.414 10.813 28.926 11.516Q28.281 12.473 28.281 15.266ZM34.453 37.961L30.391 37.961L45.645 7.746L49.59 7.746ZM43.32 30.441Q43.32 26.594 45.01 24.738Q46.699 22.883 49.629 22.883Q52.578 22.883 54.268 24.738Q55.957 26.594 55.957 30.441Q55.957 34.309 54.268 36.164Q52.578 38.02 49.688 38.02Q46.699 38.02 45.01 36.164Q43.32 34.309 43.32 30.441ZM47.598 30.422Q47.598 33.215 48.242 34.152Q48.73 34.875 49.59 34.875Q50.469 34.875 50.938 34.172Q51.582 33.215 51.582 30.422Q51.582 27.629 50.957 26.672Q50.469 25.969 49.59 25.969Q48.711 25.969 48.242 26.672Q47.598 27.629 47.598 30.422Z" fill="#4C35B0"/></g><g opacity="0.45" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 222 58)" d="M0 0L32 32M32 0L0 32" fill="none" stroke="#4C35B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-0"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
+          <div class="bi-ticket__copy">
+            <h3>Hari H / tidak hadir</h3>
+            <p>Potongan stub · DP hangus</p>
+          </div>
+        </article>
+      </div>
+      <p class="bi-note" id="bi-note">Catatan: nominal DP &amp; aturan batal adalah estimasi default sistem dan dikonfirmasi saat reservasi di klinik.</p>
     </div>
   </section>
+
+  <div class="cc-band cc-band--relief" data-cc-relief aria-hidden="true">
+    <div class="cc-band__inner">
+      <svg viewBox="0 0 1440 225" width="1440" height="225"></svg>
+    </div>
+  </div>
 
   <section id="prices" data-8b-section="prices" aria-labelledby="prices-heading">
     <div class="wrap">
@@ -3930,156 +4373,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
               </div>
 
       <aside class="pr-note">
-        <span>Konsultasi skrining AI tersedia gratis melalui akun BCR Petcare. Daftar tarif tindakan resmi dokter hewan akan dilengkapi sesuai data klinik.</span>
+        <span>Konsultasi skrining AI tersedia gratis melalui akun BCR Petcare. Nominal tindakan &amp; layanan tambahan dokter dikonfirmasi langsung saat pemeriksaan di klinik.</span>
         <a class="m-link" href="#prices" data-static-link="/products" data-static-label="Katalog Lengkap" style="color:var(--color-5); font-weight:600; white-space:nowrap;">Buka filter lengkap &rarr;</a>
       </aside>
-    </div>
-  </section>
-
-  <section id="jadwal" aria-labelledby="jadwal-heading">
-    <div class="wrap">
-      <div class="jd-head">
-        <div>
-          <h2 id="jadwal-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Jadwal praktik klinik.</h2>
-          <p class="m-text">Seluruh pemeriksaan berlangsung di Ruang Pemeriksaan Klinik. Pilih jadwal yang sesuai setelah login ke akun customer.</p>
-        </div>
-        <a class="btn-sel btn-sel--mint" href="#jadwal" data-static-link="/reservations/create" data-static-label="Reservasi Klinik"><span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span><span>Buat Reservasi</span></a>
-      </div>
-
-      <div class="jd-grid">
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Senin</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Selasa</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Selasa</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Rabu</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Rabu</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Kamis</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Kamis</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Jumat</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Jumat</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Sabtu</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">08:00 – 12:00 WIB</p>
-            <p class="jd-meta">
-              drh. Nadia Putri, M.Vet.<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Sabtu</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">13:00 – 18:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-                  <article class="jd-card">
-            <div class="jd-top">
-              <h3 class="jd-day">Minggu</h3>
-              <span class="pk-status-pill">Aktif</span>
-            </div>
-            <p class="jd-time tabular-nums">09:00 – 15:00 WIB</p>
-            <p class="jd-meta">
-              drh. Bagas Prakoso<br>
-              Ruang Pemeriksaan Klinik
-            </p>
-          </article>
-              </div>
     </div>
   </section>
 
@@ -4141,108 +4437,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </section>
 
-  <section id="batal" aria-labelledby="batal-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="batal-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Gambaran aturan pembatalan.</h2>
-        <p class="m-text">Struktur tiket di bawah ini merupakan rancangan contoh agar alur reservasi dan reschedule mudah dipahami sejak awal.</p>
-      </div>
-
-      <div class="bt-grid">
-        <article class="bt-ticket" style="--bt-bg:#E4F6F0">
-          <svg class="bt-ticket__svg" viewBox="0 0 240 86" fill="none" aria-hidden="true">
-            <path d="M8 10h224v23a10 10 0 0 0 0 20v23H8V53a10 10 0 0 0 0-20V10Z" fill="#ffffff" stroke="#134e4a" stroke-width="2" stroke-dasharray="6 5"/>
-            <text x="120" y="53" text-anchor="middle" fill="#134e4a" font-family="Google Sans, Arial, sans-serif" font-size="34" font-weight="700">100%</text>
-          </svg>
-          <h3>H-2 atau lebih awal</h3>
-          <p>Contoh skema pengembalian DP penuh atau penjadwalan ulang gratis ke slot praktik lain.</p>
-        </article>
-
-        <article class="bt-ticket" style="--bt-bg:#fef3c7">
-          <svg class="bt-ticket__svg" viewBox="0 0 240 86" fill="none" aria-hidden="true">
-            <path d="M8 10h224v23a10 10 0 0 0 0 20v23H8V53a10 10 0 0 0 0-20V10Z" fill="#ffffff" stroke="#92400e" stroke-width="2" stroke-dasharray="6 5"/>
-            <text x="120" y="53" text-anchor="middle" fill="#92400e" font-family="Google Sans, Arial, sans-serif" font-size="34" font-weight="700">50%</text>
-          </svg>
-          <h3>H-1 sebelum jadwal</h3>
-          <p>Contoh skema pengembalian sebagian atau penjadwalan ulang satu kali sesuai ketersediaan ruang klinik.</p>
-        </article>
-
-        <article class="bt-ticket" style="--bt-bg:#e9e5ff">
-          <svg class="bt-ticket__svg" viewBox="0 0 240 86" fill="none" aria-hidden="true">
-            <path d="M8 10h224v23a10 10 0 0 0 0 20v23H8V53a10 10 0 0 0 0-20V10Z" fill="#ffffff" stroke="#4c35b0" stroke-width="2" stroke-dasharray="6 5"/>
-            <text x="120" y="53" text-anchor="middle" fill="#4c35b0" font-family="Google Sans, Arial, sans-serif" font-size="34" font-weight="700">0%</text>
-          </svg>
-          <h3>Hari H / tidak hadir</h3>
-          <p>Contoh skema DP hangus bila pembatalan dilakukan mendadak atau tidak memindai QR kehadiran.</p>
-        </article>
-      </div>
-
-      <p class="bt-disclaimer" role="note">Catatan: Ketiga tiket di atas hanya <strong>ilustrasi contoh kebijakan</strong>. Aturan pembatalan, reschedule, dan pengembalian dana resmi menunggu konfirmasi dari pemilik klinik.</p>
-    </div>
-  </section>
-
-  <section id="ragu" aria-labelledby="ragu-heading">
-    <div class="wrap rg-grid">
-      <header class="rg-head">
-        <h2 id="ragu-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Masih ragu mulai dari mana?</h2>
-        <p class="m-text">Lima pertanyaan yang paling sering muncul di kepala pemilik kucing dan anjing sebelum mencoba BCR Petcare.</p>
-        <a class="btn-sel btn-sel--pink" href="#kuis"><span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span><span>Coba Cek Keluhan</span></a>
-      </header>
-
-      <ol class="rg-chat">
-        <li class="rg-row">
-          <span class="rg-avatar" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M14 26 L12 10 L25 18 Q32 16 39 18 L52 10 L50 26 C55 32 54 46 44 51 C38 54 26 54 20 51 C10 46 9 32 14 26 Z" fill="#f5f5ff" stroke="#232142" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="23" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><ellipse cx="41" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><path d="M29 37 L35 37 L32 41 Z" fill="#ec7ea6"/></svg>
-          </span>
-          <div class="rg-bubble">Apakah hasil chatbot itu diagnosis resmi?</div>
-        </li>
-        <li class="rg-row rg-row--bot">
-          <div class="rg-bubble">Bukan. Chatbot hanya membantu skrining awal dan tanda urgensi sebelum diperiksa dokter hewan. <a class="m-link" href="#cara-kerja">Lihat alur lengkap &rarr;</a></div>
-        </li>
-
-        <li class="rg-row">
-          <span class="rg-avatar" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M17 19 C7 22 6 40 12 44 C18 47 21 36 21 26 Z" fill="#d8cffc" stroke="#232142" stroke-width="3"/><path d="M47 19 C57 22 58 40 52 44 C46 47 43 36 43 26 Z" fill="#6e56cf" stroke="#232142" stroke-width="3"/><ellipse cx="32" cy="32" rx="16" ry="18" fill="#fffbeb" stroke="#232142" stroke-width="3.2"/><ellipse cx="26" cy="30" rx="2.8" ry="3.5" fill="#232142"/><ellipse cx="38" cy="30" rx="2.8" ry="3.5" fill="#232142"/><ellipse cx="32" cy="37" rx="4" ry="2.8" fill="#232142"/></svg>
-          </span>
-          <div class="rg-bubble">Berapa DP reservasi ke klinik?</div>
-        </li>
-        <li class="rg-row rg-row--bot">
-          <div class="rg-bubble">Konfigurasi default sistem memakai DP Rp 50.000 dari estimasi Rp 150.000, lalu QR Code terbit setelah DP terbayar. <a class="m-link" href="#biaya">Lihat rincian biaya &rarr;</a></div>
-        </li>
-
-        <li class="rg-row">
-          <span class="rg-avatar" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M14 26 L12 10 L25 18 Q32 16 39 18 L52 10 L50 26 C55 32 54 46 44 51 C38 54 26 54 20 51 C10 46 9 32 14 26 Z" fill="#f5f5ff" stroke="#232142" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="23" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><ellipse cx="41" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><path d="M29 37 L35 37 L32 41 Z" fill="#ec7ea6"/></svg>
-          </span>
-          <div class="rg-bubble">Hewan apa saja yang dilayani?</div>
-        </li>
-        <li class="rg-row rg-row--bot">
-          <div class="rg-bubble">Fokus layanan BCR Petcare saat ini khusus untuk kucing dan anjing dari segala usia. <a class="m-link" href="#kuis">Cek kondisi hewanmu &rarr;</a></div>
-        </li>
-
-        <li class="rg-row">
-          <span class="rg-avatar" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M17 19 C7 22 6 40 12 44 C18 47 21 36 21 26 Z" fill="#d8cffc" stroke="#232142" stroke-width="3"/><path d="M47 19 C57 22 58 40 52 44 C46 47 43 36 43 26 Z" fill="#6e56cf" stroke="#232142" stroke-width="3"/><ellipse cx="32" cy="32" rx="16" ry="18" fill="#fffbeb" stroke="#232142" stroke-width="3.2"/><ellipse cx="26" cy="30" rx="2.8" ry="3.5" fill="#232142"/><ellipse cx="38" cy="30" rx="2.8" ry="3.5" fill="#232142"/><ellipse cx="32" cy="37" rx="4" ry="2.8" fill="#232142"/></svg>
-          </span>
-          <div class="rg-bubble">Bagaimana kalau harus batal atau reschedule?</div>
-        </li>
-        <li class="rg-row rg-row--bot">
-          <div class="rg-bubble">Pembatalan tersedia dari halaman reservasi, dan rancangan contoh skemanya sudah kami tampilkan terbuka. <a class="m-link" href="#batal">Cek contoh aturan &rarr;</a></div>
-        </li>
-
-        <li class="rg-row">
-          <span class="rg-avatar" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M14 26 L12 10 L25 18 Q32 16 39 18 L52 10 L50 26 C55 32 54 46 44 51 C38 54 26 54 20 51 C10 46 9 32 14 26 Z" fill="#f5f5ff" stroke="#232142" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="23" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><ellipse cx="41" cy="32.5" rx="3.2" ry="3.8" fill="#232142"/><path d="M29 37 L35 37 L32 41 Z" fill="#ec7ea6"/></svg>
-          </span>
-          <div class="rg-bubble">Perlu akun untuk mulai skrining?</div>
-        </li>
-        <li class="rg-row rg-row--bot">
-          <div class="rg-bubble">Ya, agar riwayat chat, profil hewan, rekam medis, dan QR Code tersimpan aman atas namamu. <a class="m-link" href="#contact">Tulis keluhan pertamamu &rarr;</a></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
   <section id="faq" data-8b-section="faq" aria-labelledby="faq-heading">
     <div class="wrap fq-grid">
       <div class="fq-head">
@@ -4293,26 +4487,24 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="m-text">DARURAT berarti perlu dibawa ke dokter hewan segera saat itu juga. SEGERA berarti disarankan pemeriksaan dalam 24 jam. PANTAU berarti bisa diobservasi 1–2 hari di rumah sambil mengawasi tanda memburuk.</p>
         </details>
         <details class="fq-item">
+          <summary><span class="m-text-3">Kapan QR Code check-in terbit dan bagaimana aturan batalnya?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+          <p class="m-text">Konfigurasi default memakai DP Rp 50.000 dari estimasi Rp 150.000. Begitu DP terverifikasi, QR Code check-in langsung terbit otomatis. Contoh skema pembatalan &amp; reschedule H-2 / H-1 / Hari H tersedia di bagian <a class="m-link" href="#biaya">Rincian Biaya</a>.</p>
+        </details>
+        <details class="fq-item">
           <summary><span class="m-text-3">Apakah riwayat chat konsultasi saya tersimpan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">Ya. Setelah masuk ke akun Anda, riwayat percakapan di /chat otomatis tersimpan ke database dan bisa Anda hapus atau mulai ulang kapan pun lewat tombol Chat Baru.</p>
         </details>
         <details class="fq-item">
           <summary><span class="m-text-3">Bagaimana cara melihat atau membeli perlengkapan gerai?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
-          <p class="m-text">Produk yang tersedia di gerai tampil otomatis di bagian Produk Gerai di halaman ini dan dapat dibeli langsung melalui kasir BCR Petcare.</p>
+          <p class="m-text">Produk yang tersedia di gerai tampil otomatis di bagian Produk Gerai di halaman ini dan dapat dibeli langsung di gerai BCR Petcare saat kunjungan klinik.</p>
         </details>
         <details class="fq-item">
-          <summary><span class="m-text-3">Kapan alamat, jam buka, dan daftar dokter klinik ditampilkan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
-          <p class="m-text">Informasi klinik fisik (alamat lengkap, nomor kontak resmi, jam operasional, daftar dokter hewan, dan tarif tindakan) disiapkan untuk diisi sesuai data asli klinik Anda agar tetap akurat.</p>
+          <summary><span class="m-text-3">Di mana alamat klinik dan kapan jadwal dokter ditampilkan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+          <p class="m-text">Alamat lengkap serta peta lokasi BCR Petcare &amp; Shop di Warujayeng, Tanjunganom, Kabupaten Nganjuk sudah tersedia di bagian <a class="m-link" href="#lokasi">Lokasi Klinik</a>, dan jadwal praktik aktif ditarik langsung dari sistem.</p>
         </details>
       </div>
     </div>
   </section>
-
-  <div class="cc-band cc-band--relief" data-cc-relief aria-hidden="true">
-    <div class="cc-band__inner">
-      <svg viewBox="0 0 1440 225" width="1440" height="225"></svg>
-    </div>
-  </div>
 
   <section id="contact" data-8b-section="contact">
     <div class="ct-panel">
@@ -4336,15 +4528,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             </div>
             <div class="ct-fact">
               <dt>Alamat Klinik</dt>
-              <dd>Menunggu data alamat resmi klinik dari pemilik</dd>
+              <dd>Jl. R.A. Kartini, Bulakrejo, Warujayeng, Kec. Tanjunganom, Nganjuk 64482 · <a class="m-link" href="#lokasi">Lihat peta &rarr;</a></dd>
             </div>
             <div class="ct-fact">
               <dt>Jam Operasional</dt>
-              <dd>Menunggu jadwal operasional resmi klinik</dd>
+              <dd><a class="m-link" href="#jadwal">Sesuai jadwal praktik aktif di sistem</a></dd>
             </div>
             <div class="ct-fact">
               <dt>Kontak Resmi</dt>
-              <dd>Menunggu nomor telepon &amp; email resmi klinik</dd>
+              <dd>Melalui formulir konsultasi &amp; halaman akun website (tanpa WhatsApp)</dd>
             </div>
           </dl>
         </div>
@@ -4383,7 +4575,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
 
     <div class="ft-brand">
-      <p class="m-text-3">BCR Petcare — skrining awal kucing &amp; anjing serta kasir gerai terpadu.</p>
+      <p class="m-text-3">BCR Petcare — skrining awal kucing &amp; anjing, dokter hewan, dan gerai pakan-aksesori.</p>
       <p class="m-text-4">Bukan diagnosis medis. Selalu konsultasikan kondisi serius ke dokter hewan profesional.</p>
     </div>
 
@@ -4391,7 +4583,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-4">Layanan</p>
       <a class="m-link-2" href="#cara-kerja">Cara Kerja</a>
       <a class="m-link-2" href="#kuis">Cek Keluhan Cepat</a>
+      <a class="m-link-2" href="#tim">Tim Dokter</a>
       <a class="m-link-2" href="#jadwal">Jadwal Praktik</a>
+      <a class="m-link-2" href="#lokasi">Lokasi Klinik</a>
       <a class="m-link-2" href="#biaya">Rincian Biaya</a>
       <a class="m-link-2" href="#prices">Produk Gerai</a>
     </nav>
@@ -4407,8 +4601,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-4">Informasi</p>
       <a class="m-link-2" href="#tips">Tips Pertolongan Pertama</a>
       <a class="m-link-2" href="#bawa">Daftar ke Klinik</a>
-      <a class="m-link-2" href="#batal">Contoh Aturan Batal</a>
-      <a class="m-link-2" href="#ragu">Masih Ragu?</a>
       <a class="m-link-2" href="#faq">FAQ</a>
       <a class="m-link-2" href="#contact">Form Keluhan</a>
     </div>
@@ -4713,16 +4905,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     };
   });
 
-  /* Band 2: Walking Cat (Kusut 0% -> Bersih & Ceria + Busa Sabun 100%) */
+  /* Band 2: Walking Cat (Kusut 0% -> Bersih & Ceria + Busa Sabun 100%) — now anchored to #tim hanging badges */
+  const timGround = (x) => 168 + Math.sin(x / 185) * 13;
   mountBand('[data-cc-walker]', (svg) => {
-    const ground = (x) => 168 + Math.sin(x / 165) * 16;
     const pts = [];
-    for (let x = 1380; x >= 220; x -= 10) pts.push(`${x} ${ground(x).toFixed(1)}`);
+    for (let x = 1490; x >= -50; x -= 12) pts.push(`${x} ${timGround(x).toFixed(1)}`);
+    const fullPath = `M${pts.join('L')}`;
     const legMarkup = '<g class="cc-leg"><path fill="none" stroke="#232142" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="11" ry="5.5" fill="#ec7ea6" stroke="#232142" stroke-width="2"/></g>';
     const armMarkup = '<path class="cc-arm cc-arm--back" fill="none" stroke="#232142" stroke-width="4.5" stroke-linecap="round"/>';
     const CAT_PATH = 'M24 62 L16 32 L44 48 Q60 44 76 48 L104 32 L96 62 C114 80 112 136 60 136 C8 136 6 80 24 62 Z';
 
-    svg.innerHTML = ribbonSvg(0.9, `M${pts.join('L')}`)
+    svg.innerHTML = `<path class="tim-guide" d="${fullPath}"/>` + ribbonSvg(0.86, fullPath)
       + `<g class="cc-walker">
           <path class="cc-tail" d="M16 116 C-14 112 -18 76 4 76" fill="none" stroke="#232142" stroke-width="5" stroke-linecap="round"/>
           ${armMarkup}
@@ -4785,7 +4978,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       const k = ramp(u, 0.22, 0.78);
       const bob = Math.abs(Math.sin(step)) * 5.5;
 
-      walker.setAttribute('transform', `translate(${(x - 60).toFixed(1)} ${(ground(x) - 134).toFixed(1)})`);
+      walker.setAttribute('transform', `translate(${(x - 60).toFixed(1)} ${(timGround(x) - 134).toFixed(1)})`);
       body.setAttribute('transform', `translate(0 ${(-bob).toFixed(1)}) rotate(${(-2.5 + Math.sin(step) * 3.5).toFixed(1)} 60 120)`);
       stain.style.opacity = (1 - k).toFixed(3);
       spots.style.opacity = (1 - k).toFixed(3);
@@ -4879,6 +5072,130 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       glad.style.opacity = ramp(u, 0.65, 0.92).toFixed(3);
     };
   });
+
+  /* 2b. #tim Hanging Lanyard ID Badges (Mintbloom Dental motion: ribbon anchor sync + scroll sway + damped spring pendulum) */
+  const timStage = document.getElementById('tim-stage');
+  if (timStage) {
+    const badges = [...timStage.querySelectorAll('.tim-badge')];
+    const ribbonBox = timStage.querySelector('.tim-ribbon');
+    const ribbonSvgEl = ribbonBox?.querySelector('svg');
+    const desktopMQ = matchMedia('(min-width: 961px)');
+    const swingPairs = [[-7, -1.5], [5, 1.2], [-4, -0.8], [6, 1.6]];
+    const reach = [1, 0.8, 1.1, 0.9];
+
+    const syncRibbonAnchors = () => {
+      if (!desktopMQ.matches || !ribbonSvgEl) {
+        badges.forEach((b) => b.style.removeProperty('--badge-drop'));
+        return;
+      }
+      const rRect = ribbonSvgEl.getBoundingClientRect();
+      if (!rRect.width) return;
+      const scaleX = 1440 / rRect.width;
+      const scaleY = rRect.height / 225;
+      badges.forEach((b) => {
+        const bRect = b.getBoundingClientRect();
+        const cx = bRect.left + bRect.width / 2;
+        const svgX = clamp((cx - rRect.left) * scaleX, 0, 1440);
+        const yPx = Math.round(timGround(svgX) * scaleY);
+        b.style.setProperty('--badge-drop', `${yPx}px`);
+      });
+    };
+
+    syncRibbonAnchors();
+    addEventListener('resize', syncRibbonAnchors, { passive: true });
+    if (document.fonts?.ready) document.fonts.ready.then(syncRibbonAnchors);
+
+    if (!reduced) {
+      let lastScroll = scrollY;
+      let lastTime = performance.now();
+      let scrollVel = 0;
+      let seen = false;
+      let raf = 0;
+      const state = badges.map((b, i) => ({
+        b,
+        body: b.querySelector('.tim-badge__body'),
+        a: 0,
+        w: 0,
+        shown: 999,
+        from: swingPairs[i % 4][0],
+        to: swingPairs[i % 4][1],
+        reach: reach[i % 4],
+      }));
+
+      badges.forEach((b, i) => {
+        b.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse' || !desktopMQ.matches) return;
+          state[i].w -= clamp(e.movementX || 0, -14, 14) * 0.016;
+        }, { passive: true });
+      });
+
+      const applyScrollSway = () => {
+        if (!desktopMQ.matches) {
+          badges.forEach((b) => { b.style.transform = ''; b.style.rotate = ''; });
+          return;
+        }
+        const rect = timStage.getBoundingClientRect();
+        const vh = innerHeight || 800;
+        const p = clamp((vh * 0.95 - rect.top) / Math.max(1, vh * 0.6), 0, 1);
+        const y = (1 - p) * 44;
+        state.forEach((s) => {
+          const rot = s.from + (s.to - s.from) * p;
+          s.b.style.rotate = `${rot.toFixed(2)}deg`;
+          s.b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        });
+      };
+
+      const tick = (now) => {
+        raf = 0;
+        if (!seen) return;
+        const dt = clamp((now - lastTime) / 16.6667, 0.2, 2.5);
+        lastTime = now;
+        const curY = scrollY;
+        const rawV = (curY - lastScroll) / dt;
+        const dv = rawV - scrollVel;
+        scrollVel = rawV;
+        lastScroll = curY;
+
+        applyScrollSway();
+
+        const tSec = now * 0.001;
+        state.forEach((s, i) => {
+          if (!desktopMQ.matches) {
+            s.body?.style.setProperty('--a', '0');
+            return;
+          }
+          s.w += (-s.a * 0.011 + clamp(dv, -6, 6) * 0.008 * s.reach + Math.sin(tSec * 1.1 + i * 1.7) * 0.0035) * dt;
+          s.w *= Math.pow(0.965, dt);
+          s.a += s.w * dt;
+          if (Math.abs(s.a) > 7) {
+            s.a = Math.sign(s.a) * 7;
+            s.w *= -0.25;
+          }
+          if (Math.abs(s.a - s.shown) > 0.015) {
+            s.shown = s.a;
+            s.body?.style.setProperty('--a', s.a.toFixed(2));
+          }
+        });
+
+        raf = requestAnimationFrame(tick);
+      };
+
+      new IntersectionObserver(([entry]) => {
+        seen = entry.isIntersecting;
+        if (seen && !raf) {
+          lastScroll = scrollY;
+          lastTime = performance.now();
+          syncRibbonAnchors();
+          raf = requestAnimationFrame(tick);
+        }
+      }, { rootMargin: '160px 0px' }).observe(timStage);
+
+      addEventListener('scroll', () => {
+        if (seen && desktopMQ.matches) applyScrollSway();
+      }, { passive: true });
+      applyScrollSway();
+    }
+  }
 
   /* 3. Cara Kerja Sticky Media + Vertical Ruler + Clip-Path Wipe (Mintbloom #visit adaptation) */
   const visitSec = document.querySelector('[data-cc-visit]');
@@ -5013,12 +5330,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     });
   }
 
-  let last = window.scrollY, travel = 0, frame = 0;
+  let last = window.scrollY, travel = 0, frame = 0, anchorLockUntil = 0;
   const update = () => {
     frame = 0;
     const y = window.scrollY, delta = y - last;
     last = y;
     if (!delta) return;
+    if (performance.now() < anchorLockUntil) {
+      nav.dataset.hidden = 'false';
+      travel = 0;
+      return;
+    }
     travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
     if (y < 120 || travel < -24) nav.dataset.hidden = 'false';
     else if (travel > 24 && (!drawer || !drawer.open) && !nav.contains(document.activeElement)) nav.dataset.hidden = 'true';
@@ -5028,6 +5350,32 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   const height = () => document.documentElement.style.setProperty('--navigation-height', `${nav.offsetHeight}px`);
   height();
   new ResizeObserver(height).observe(nav);
+
+  /* Precision anchor navigation: keep navbar visible, cancel wheel inertia, refresh layout, reveal heading immediately */
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const id = hash.slice(1);
+    const targetEl = document.getElementById(id);
+    if (!targetEl) return;
+    event.preventDefault();
+    window.motionKit?.wheel?.cancel?.();
+    window.motionKit?.remeasure?.();
+    anchorLockUntil = performance.now() + 1200;
+    nav.dataset.hidden = 'false';
+    height();
+    targetEl.querySelectorAll('[data-8b-motion]').forEach((el) => el.classList.add('is-in'));
+    if (targetEl.hasAttribute('data-8b-motion')) targetEl.classList.add('is-in');
+    const offset = nav.offsetHeight;
+    const top = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - offset));
+    window.scrollTo({ top, behavior: prefersReduced.matches ? 'instant' : 'smooth' });
+    last = top;
+    travel = 0;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+  });
 })();
 </script>
 
@@ -5055,6 +5403,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     },
     set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
     measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+    remeasure() { if (live) measures.forEach(run); },
     scene(id, fn) {
       if (!live) return;
       try { fn(); } catch (error) {
@@ -5103,7 +5452,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
   }, { passive: false });
-  kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+  kit.wheel = {
+    stop() { paused = true; },
+    start() { paused = false; },
+    cancel() { running = false; target = current = scrollY; }
+  };
 })();
 (() => {
   const kit = window.motionKit;
@@ -5231,32 +5584,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     kit.measure(run);
   };
 })();
-</script>
-<script data-8b-part="scene-script:doors-open">
-motionKit.scene('doors-open', () => {
-  const grid = document.querySelector('#doors .dr-grid');
-  const doors = [...grid.querySelectorAll('.dr-door')];
-  motionKit.measure(() => {
-    const g = motionKit.box(grid);
-    doors.forEach((door, index) => {
-      const d = motionKit.box(door);
-      motionKit.set(door, { '--doors-shift': `${g.w / 2 - (d.x + d.w / 2)}px`, '--doors-side': index ? 1 : -1 });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:species-deal">
-motionKit.scene('species-deal', () => {
-  const row = document.querySelector('#species .sp-row');
-  const panels = [...row.querySelectorAll(':scope > li')];
-  motionKit.measure(() => {
-    const r = motionKit.box(row);
-    panels.forEach(panel => {
-      const p = motionKit.box(panel);
-      motionKit.set(panel, { '--species-x': `${r.w / 2 - (p.x - r.x + p.w / 2)}px`, '--species-y': `${r.h / 2 - (p.y - r.y + p.h / 2) + 30}px` });
-    });
-  });
-});
 </script>
 <script data-8b-part="scene-script:patients-track">
 motionKit.scene('patients-track', () => {
@@ -5426,7 +5753,7 @@ motionKit.scene('contact-arch', () => {
   /* 4. #biaya tabs & proportional bar interaction */
   const biayaSection = document.getElementById('biaya');
   if (biayaSection) {
-        const BIAYA_DATA = JSON.parse('{\u0022reservasi\u0022:{\u0022label\u0022:\u0022Total default konsultasi klinik\u0022,\u0022total\u0022:\u0022Rp 150.000\u0022,\u0022note\u0022:\u0022Nominal di atas adalah nilai default konfigurasi sistem saat ini; tarif layanan dokter \\u0026 tindakan resmi menunggu konfirmasi pemilik klinik.\u0022,\u0022a\u0022:{\u0022name\u0022:\u0022DP Reservasi (Online)\u0022,\u0022pct\u0022:33,\u0022sub\u0022:\u0022Rp 50.000\u0022,\u0022detail\u0022:\u0022DP dibayar terlebih dahulu untuk mengamankan jadwal dan menerbitkan QR Code kehadiran.\u0022},\u0022b\u0022:{\u0022name\u0022:\u0022Sisa Pelunasan\u0022,\u0022pct\u0022:67,\u0022sub\u0022:\u0022Rp 100.000\u0022,\u0022detail\u0022:\u0022Sisa biaya diselesaikan setelah DP diverifikasi atau saat kunjungan pemeriksaan di klinik.\u0022}},\u0022katalog\u0022:{\u0022label\u0022:\u0022Total produk aktif berstok di gerai\u0022,\u0022total\u0022:\u00229 produk (180 unit)\u0022,\u0022note\u0022:\u0022Data ditarik langsung dari katalog aktif gerai BCR Petcare untuk kategori Makanan dan Aksesoris.\u0022,\u0022a\u0022:{\u0022name\u0022:\u0022Kategori Makanan\u0022,\u0022pct\u0022:22,\u0022sub\u0022:\u00222 jenis produk\u0022,\u0022detail\u0022:\u0022Pakan kering dan basah untuk kebutuhan harian kucing maupun anjing yang saat ini tersedia stoknya.\u0022},\u0022b\u0022:{\u0022name\u0022:\u0022Kategori Aksesoris\u0022,\u0022pct\u0022:78,\u0022sub\u0022:\u00227 jenis produk\u0022,\u0022detail\u0022:\u0022Perlengkapan grooming, kebersihan, kandang, dan aksesoris harian yang tersedia stoknya di gerai.\u0022}}}');
+        const BIAYA_DATA = JSON.parse('{\u0022reservasi\u0022:{\u0022label\u0022:\u0022Total default konsultasi klinik\u0022,\u0022total\u0022:\u0022Rp 150.000\u0022,\u0022note\u0022:\u0022Catatan: nominal DP \\u0026 aturan batal adalah estimasi default sistem dan dikonfirmasi saat reservasi di klinik.\u0022,\u0022a\u0022:{\u0022name\u0022:\u0022DP Reservasi (Online)\u0022,\u0022pct\u0022:33,\u0022sub\u0022:\u0022Rp 50.000\u0022,\u0022detail\u0022:\u0022DP dibayar terlebih dahulu untuk mengamankan jadwal dan menerbitkan QR Code kehadiran.\u0022},\u0022b\u0022:{\u0022name\u0022:\u0022Sisa Pelunasan\u0022,\u0022pct\u0022:67,\u0022sub\u0022:\u0022Rp 100.000\u0022,\u0022detail\u0022:\u0022Sisa biaya diselesaikan setelah DP diverifikasi atau saat kunjungan pemeriksaan di klinik.\u0022}},\u0022katalog\u0022:{\u0022label\u0022:\u0022Total produk aktif berstok di gerai\u0022,\u0022total\u0022:\u00229 produk (180 unit)\u0022,\u0022note\u0022:\u0022Data ditarik langsung dari katalog aktif gerai BCR Petcare untuk kategori Makanan dan Aksesoris.\u0022,\u0022a\u0022:{\u0022name\u0022:\u0022Kategori Makanan\u0022,\u0022pct\u0022:22,\u0022sub\u0022:\u00222 jenis produk\u0022,\u0022detail\u0022:\u0022Pakan kering dan basah untuk kebutuhan harian kucing maupun anjing yang saat ini tersedia stoknya.\u0022},\u0022b\u0022:{\u0022name\u0022:\u0022Kategori Aksesoris\u0022,\u0022pct\u0022:78,\u0022sub\u0022:\u00227 jenis produk\u0022,\u0022detail\u0022:\u0022Perlengkapan grooming, kebersihan, kandang, dan aksesoris harian yang tersedia stoknya di gerai.\u0022}}}');
 
     const segA = document.getElementById('bi-seg-a');
     const segB = document.getElementById('bi-seg-b');

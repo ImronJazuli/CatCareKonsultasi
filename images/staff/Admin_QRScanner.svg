@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>Admin — Pindai QR Check-In</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16">
+      <path d="M42 68C42 28 62 20 80 20C98 20 118 28 118 68C122 86 118 102 104 108L118 118C128 126 130 142 128 158L32 158C30 142 32 126 42 118L56 108C42 102 38 86 42 68Z"/>
+      <rect x="118" y="84" width="42" height="58" rx="8"/>
+      <circle cx="150" cy="62" r="14"/>
+    </g>
+    <path d="M41 68C41 28 62 20 80 20C98 20 119 28 119 68C122 88 116 104 104 107L56 107C44 104 38 88 41 68Z" fill="#3B2E47" stroke="#232142" stroke-width="4.4"/>
+    <path d="M34 158C33 126 45 110 62 108L98 108C115 110 127 126 126 158Z" fill="#E9E5FF" stroke="#232142" stroke-width="4.5"/>
+    <path d="M54 109L58 158L102 158L106 109L92 108L80 134L68 108Z" fill="#6E56CF" stroke="#232142" stroke-width="3.6"/>
+    <path d="M68 108L76 138M92 108L84 138" stroke="#8FD4C1" stroke-width="3.6"/>
+    <rect x="70" y="136" width="20" height="16" rx="4" fill="#FFFFFF" stroke="#232142" stroke-width="2.8"/>
+    <circle cx="80" cy="144" r="4" fill="#FCD34D"/>
+    <path d="M62 108L74 118L80 111L86 118L98 108" fill="#FFFFFF" stroke="#232142" stroke-width="2.6"/>
+    <ellipse cx="80" cy="70" rx="27" ry="28" fill="#FDE0CE" stroke="#232142" stroke-width="4.2"/>
+    <path d="M51 62C52 40 66 31 80 31C96 31 108 42 109 62C100 48 88 54 78 46C68 54 58 48 51 62Z" fill="#3B2E47" stroke="#232142" stroke-width="3.8"/>
+    <rect x="92" y="42" width="12" height="5" rx="2.5" transform="rotate(18 98 44.5)" fill="#F2B6DF" stroke="#232142" stroke-width="2"/>
+    <ellipse cx="68" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="66.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="92" cy="72" rx="4.5" ry="5.6" fill="#232142"/><circle cx="90.4" cy="70.0" r="1.9" fill="#FFFFFF"/>
+    <ellipse cx="63" cy="81" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <ellipse cx="97" cy="81" rx="6.5" ry="3.8" fill="#F2B6DF" opacity="0.82"/>
+    <path d="M72 85q8 8 16 0" fill="none" stroke="#232142" stroke-width="3.4"/>
+
+    <rect x="118" y="84" width="42" height="58" rx="8" fill="#232142" stroke="#232142" stroke-width="3.5"/>
+    <rect x="123" y="92" width="32" height="40" rx="4" fill="#FFFFFF"/>
+    <rect x="127" y="96" width="9" height="9" rx="1.5" fill="none" stroke="#6E56CF" stroke-width="2.4"/>
+    <rect x="142" y="96" width="9" height="9" rx="1.5" fill="none" stroke="#6E56CF" stroke-width="2.4"/>
+    <rect x="127" y="111" width="9" height="9" rx="1.5" fill="none" stroke="#6E56CF" stroke-width="2.4"/>
+    <rect x="142" y="111" width="4" height="4" fill="#232142"/>
+    <rect x="147" y="116" width="4" height="4" fill="#232142"/>
+    <line x1="124" y1="108" x2="154" y2="108" stroke="#8FD4C1" stroke-width="3"/>
+    <circle cx="116" cy="126" r="8.5" fill="#FDE0CE" stroke="#232142" stroke-width="3.4"/>
+    <circle cx="150" cy="62" r="13" fill="#8FD4C1" stroke="#232142" stroke-width="3.6"/>
+    <path d="M143.5 62.5l4.5 4.8 8.5-9.5" fill="none" stroke="#134E4A" stroke-width="4"/>
+  </g>
+</svg>
