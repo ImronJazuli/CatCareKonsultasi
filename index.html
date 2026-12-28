@@ -160,6 +160,119 @@ button, input, select, textarea { font: inherit; color: inherit; }
 input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #be123c; }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 .catcare-accent-word { font-style: normal; color: var(--color-5); }
+/* Context-matched non-pill action patterns (Mintbloom / Editorial) */
+.lk-box-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid #e4e0f8;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4c35b0;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.lk-box-action__ic {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #ede9fe;
+  color: #4c35b0;
+  transition: background-color .2s ease, color .2s ease, transform .24s cubic-bezier(.16, 1, .3, 1);
+}
+.lk-box-action__ic svg { width: 13px; height: 13px; }
+.lk-box-action:hover { color: #232142; }
+.lk-box-action:hover .lk-box-action__ic { background: #6e56cf; color: #ffffff; transform: translateX(2px); }
+
+.pr-note-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  border: 1px solid #d8cffc;
+  color: #232142;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.pr-note-action__disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #6e56cf;
+  color: #ffffff;
+  transition: transform .24s cubic-bezier(.16, 1, .3, 1), background-color .2s ease;
+}
+.pr-note-action__disc svg { width: 14px; height: 14px; }
+.pr-note-action:hover { background: #ede9fe; border-color: #6e56cf; transform: translateY(-1px); }
+.pr-note-action:hover .pr-note-action__disc { background: #4c35b0; transform: translateX(2px); }
+
+.fq-ref-wrap { padding: 0 0 22px; margin-top: -10px; }
+.fq-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: var(--color-1);
+  border: 1px solid #e4e0f8;
+  color: var(--color-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.fq-ref__glyph { color: var(--color-5); font-size: 14px; line-height: 1; }
+.fq-ref svg { width: 13px; height: 13px; color: var(--color-5); transition: transform .2s ease; }
+.fq-ref:hover { background: #ede9fe; border-color: #6e56cf; color: #232142; }
+.fq-ref:hover svg { transform: translateX(3px); }
+
+#contact .ct-fact--link {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 12px;
+  margin-inline: -12px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color .22s ease;
+}
+#contact .ct-fact--link:hover { background: rgba(255, 255, 255, 0.12); }
+#contact .ct-fact__body { display: grid; gap: 2px; min-width: 0; }
+#contact .ct-fact__label { font-weight: 600; color: #ffffff; }
+#contact .ct-fact__val { color: rgba(255, 255, 255, 0.9); font-size: 14.5px; line-height: 1.4; }
+#contact .ct-fact__disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transition: background-color .22s ease, color .22s ease, transform .24s cubic-bezier(.16, 1, .3, 1);
+}
+#contact .ct-fact__disc svg { width: 14px; height: 14px; }
+#contact .ct-fact--link:hover .ct-fact__disc { background: #ffffff; color: #232142; transform: translateX(3px); }
+@media (max-width: 900px) {
+  #contact .ct-fact--link { grid-template-columns: minmax(0, 1fr) 34px; gap: 8px 12px; }
+  #contact .ct-fact--link .ct-fact__label { grid-column: 1; }
+  #contact .ct-fact--link .ct-fact__val { grid-column: 1; }
+  #contact .ct-fact__disc { grid-column: 2; grid-row: 1 / span 2; }
+}
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: fixed; left: 12px; top: 12px; z-index: 60; padding: 10px 16px; background: var(--color-2); color: var(--color-1); border-radius: var(--radius-3); text-decoration: none; transform: translateY(-160%); }
 .skip:focus-visible { transform: none; }
@@ -560,7 +673,8 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   #opening .op-studio__submit:hover svg { transform: translateX(3px); }
 }
 #opening .op-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 4px; }
-#opening .op-chat-link { font-size: 0.9375rem; font-weight: 600; color: var(--color-2); }
+#opening .op-chat-btn { gap: 8px; min-height: 48px; padding: 0 22px; }
+#opening .op-chat-btn:hover svg { transform: translateX(3px); }
 
 #opening .op-photo { position: relative; z-index: 0; width: 100%; max-width: 1216px; margin-top: clamp(32px, 4vw, 50px); border-radius: var(--radius-1) var(--radius-4) var(--radius-1) var(--radius-1); overflow: hidden; background: var(--color-3); }
 #opening .op-photo__in { aspect-ratio: 16 / 7.8; overflow: hidden; }
@@ -737,16 +851,6 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 .vstep:last-child { border-bottom: 0; }
 .cc-visit-ready .vstep { opacity: 0.34; }
 .cc-visit-ready .vstep.is-on { opacity: 1; }
-.vstep__time {
-  align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--color-3);
-  color: var(--color-8);
-  font-family: var(--font-1);
-  font-size: 13px;
-  font-weight: 700;
-}
 .vstep__title {
   font-family: var(--font-1);
   font-size: clamp(28px, 3vw, 46px);
@@ -779,8 +883,8 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--color-9) 46%, #e9e5ff);
-  color: var(--color-2);
+  background: #e4f6f0;
+  color: #134e4a;
   display: grid;
   place-items: center;
 }
@@ -951,24 +1055,35 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 }
 .cc-band__inner {
   position: relative;
-  left: 50%;
-  width: min(100%, 1440px);
-  translate: -50% 0;
+  left: 0;
+  width: 100%;
+  translate: none;
 }
 .cc-band svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cc-band .paste__l { fill: none; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
 .cc-band .paste__o { fill: none; stroke: var(--color-2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .cc-band .cc-bubble { fill: #ffffff; stroke-width: 2; }
 @media (max-width: 760px) {
-  .cc-band__inner { width: 720px; }
+  .cc-band__inner { width: 100%; min-width: 520px; left: 50%; translate: -50% 0; }
 }
 
-.cc-band--relief {
-  background: #ffffff;
-  padding-block: clamp(12px, 2vw, 28px);
+.cc-band .cc-wave-fill {
+  fill: var(--color-3);
+  stroke: none;
 }
 .cc-band--comb {
+  position: relative;
+  z-index: 1;
   background: #ffffff;
+  padding: clamp(16px, 2.2vw, 34px) 0 0;
+  margin-bottom: -2px;
+}
+.cc-band--relief {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  padding: clamp(44px, 5vw, 76px) 0 0;
+  margin-bottom: -2px;
 }
 }
 </style>
@@ -976,7 +1091,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 @layer sections {
 #tim {
   position: relative;
-  padding: clamp(44px, 4.5vw, 64px) 0 clamp(68px, 7.5vw, 100px);
+  padding: clamp(28px, 3vw, 40px) 0 clamp(56px, 6vw, 84px);
   background: var(--color-1);
   color: var(--color-2);
   overflow-x: clip;
@@ -991,12 +1106,13 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   justify-content: space-between;
   gap: 20px 36px;
 }
-#tim .tim-head__copy { max-width: 68ch; }
-#tim .tim-head .m-text { color: var(--color-4); margin-top: 10px; max-width: 62ch; }
+#tim .tim-head__copy { flex: 1 1 560px; max-width: 78ch; }
+#tim .tim-head .m-text-2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; }
+#tim .tim-head .m-text { color: var(--color-4); margin-top: 6px; max-width: 64ch; }
 #tim .tim-stage {
   position: relative;
-  margin-top: clamp(16px, 2vw, 28px);
-  padding-top: 20px;
+  margin-top: clamp(-52px, -3.2vw, -22px);
+  padding-top: 0;
 }
 /* Live Walking Cat + 5-layer ribbon mounted across the top of the hanging badges */
 #tim .tim-ribbon {
@@ -1004,7 +1120,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   top: 0;
   left: 50%;
   z-index: 3;
-  width: min(100vw, 1440px);
+  width: 100vw;
   translate: -50% 0;
   padding: 0;
   pointer-events: none;
@@ -1151,13 +1267,13 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 }
 #tim .tim-badge__photo {
   position: relative;
-  margin: 14px 14px 0;
-  aspect-ratio: 4 / 3.8;
-  border-radius: 18px;
+  margin: 12px 12px 0;
+  aspect-ratio: 4 / 3.35;
+  border-radius: 16px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  padding: 14px;
+  padding: 10px;
   background: var(--tone, #ede9fe);
 }
 #tim .tim-badge:nth-child(even) .tim-badge__photo {
@@ -1166,8 +1282,8 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 #tim .tim-badge__photo img {
   width: 100%;
   height: 100%;
-  max-width: 188px;
-  max-height: 188px;
+  max-width: 164px;
+  max-height: 164px;
   object-fit: contain;
   display: block;
 }
@@ -1201,16 +1317,13 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
   color: var(--color-4);
 }
 #tim .tim-badge__pill {
-  display: inline-flex;
-  align-items: center;
-  margin: 11px 16px 0;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--pill-bg, #e4f6f0);
+  display: block;
+  margin: 9px 16px 0;
+  padding: 0;
   color: var(--pill-fg, #134e4a);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 #tim .tim-badge__foot {
   display: flex;
@@ -1236,7 +1349,7 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 }
 @media (max-width: 960px) {
   #tim .tim-ribbon { display: none; }
-  #tim .tim-stage { padding-top: 8px; }
+  #tim .tim-stage { margin-top: 20px; padding-top: 0; }
   #tim .tim-badges {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 18px;
@@ -1248,7 +1361,30 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 @media (max-width: 560px) {
   #tim .tim-badges { grid-template-columns: 1fr; }
 }
+#tim .tim-stage.is-ribbon-synced .tim-badge {
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% var(--badge-drop, 168px);
+}
+#tim .tim-stage.is-ribbon-synced .tim-badge.is-revealed {
+  pointer-events: auto;
+}
+#tim .tim-stage.is-ribbon-synced .tim-badge__card {
+  transform-origin: 50% 0%;
+}
+@media (max-width: 960px) {
+  #tim .tim-stage.is-ribbon-synced .tim-badge {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    rotate: 0deg !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  #tim .tim-stage.is-ribbon-synced .tim-badge {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
   #tim .tim-badge, #tim .tim-badge__body {
     transform: none !important;
     rotate: 0deg !important;
@@ -1271,10 +1407,37 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 #patients .pt-card:nth-child(3n + 2) .pt-frame { border-radius: 999px 999px var(--radius-1) var(--radius-1); }
 #patients .pt-card:nth-child(3n + 3) .pt-frame { border-radius: var(--radius-1) var(--radius-1) var(--radius-4) var(--radius-1); }
 #patients .pt-frame img { width: 100%; height: 100%; object-fit: cover; }
-#patients .pt-body { display: grid; gap: 8px; }
 #patients .pt-body .m-text { font-size: 15.5px; color: var(--color-4); }
 #patients .pt-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-#patients .pt-action { justify-self: start; padding: 0; border: 0; background: transparent; font-size: 14.5px; font-weight: 600; color: var(--color-5); cursor: pointer; }
+#patients .pt-body { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+#patients .pt-action {
+  margin-top: auto;
+  justify-self: start;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #dcd8f5;
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-5);
+  cursor: pointer;
+  box-shadow: 0 4px 12px -6px rgba(35, 33, 66, 0.14);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s ease;
+}
+#patients .pt-action svg { width: 14px; height: 14px; flex: none; transition: transform .2s ease; }
+#patients .pt-action:hover {
+  background: var(--color-5);
+  border-color: var(--color-5);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(110, 86, 207, 0.5);
+}
+#patients .pt-action:hover svg { transform: translateX(3px); }
 @media (max-width: 720px) {
   #patients .pt-card { width: 72vw; }
 }
@@ -1378,7 +1541,9 @@ textarea.m-field__input { min-height: 104px; resize: vertical; }
 #lokasi .lk-sched-row strong { font-weight: 600; color: var(--color-2); white-space: nowrap; }
 #lokasi .lk-sched-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 12px; font-weight: 600; color: #5441b2; text-decoration: none; }
 #lokasi .lk-sched-link:hover { text-decoration: underline; }
-#lokasi .lk-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: center; margin-top: auto; padding-top: 2px; }
+#lokasi .lk-actions { display: grid; grid-template-columns: 1fr; align-items: center; margin-top: auto; padding-top: 2px; }
+#lokasi .lk-cta-arrow svg { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+#lokasi .lk-cta-arrow:hover svg { transform: translateX(4px); }
 #lokasi .lk-actions .btn-sel, #lokasi .lk-actions .m-btn-2 { width: 100%; min-height: 50px; height: 50px; justify-content: center; text-align: center; }
 #lokasi .lk-note { font-size: 11.5px; line-height: 1.35; color: #5a577a; margin: 0; }
 @media (max-width: 960px) {
@@ -1686,23 +1851,59 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   width: 34px;
   background: var(--color-5);
 }
-#kuis .ku-level {
-  display: inline-flex;
-  justify-self: start;
+#kuis .ku-head-row {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 30px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: #E4F6F0;
-  color: #134e4a;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  gap: 14px;
 }
-#kuis .ku-result[data-level="darurat"] .ku-level { background: #ffe4e6; color: #881337; }
-#kuis .ku-result[data-level="segera"] .ku-level { background: #fef3c7; color: #92400e; }
-#kuis .ku-result[data-level="rutin"] .ku-level { background: var(--color-3); color: var(--color-8); }
+#kuis .ku-mascot {
+  appearance: none;
+  flex: none;
+  width: 72px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: visible;
+  transform-origin: 50% 80%;
+  -webkit-tap-highlight-color: transparent;
+}
+#kuis .ku-mascot:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 4px;
+}
+#kuis .ku-mascot svg {
+  display: block;
+  width: 70px;
+  height: 60px;
+  overflow: visible;
+  transition: transform .55s cubic-bezier(.16, 1, .3, 1);
+}
+@media (hover: hover) {
+  #kuis .ku-mascot:hover svg { transform: rotate(-6deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #kuis .ku-mascot.is-pop svg { animation: cc-fx-pop .56s cubic-bezier(.16, 1, .3, 1); }
+}
+#kuis .ku-head-copy { display: grid; gap: 2px; min-width: 0; }
+#kuis .ku-level {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #134e4a;
+}
+#kuis .ku-level-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-4);
+}
+#kuis .ku-result[data-level="darurat"] .ku-level { color: #9f1239; }
+#kuis .ku-result[data-level="segera"] .ku-level { color: #92400e; }
+#kuis .ku-result[data-level="rutin"] .ku-level { color: #4c35b0; }
 #kuis .ku-result .m-text { color: var(--color-4); }
 #kuis .ku-actions { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
 #kuis .ku-reset {
@@ -1726,88 +1927,6 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   #kuis .ku-shell { grid-template-columns: 1fr; }
   #kuis .ku-result { position: static; }
 }
-
-/* 3. #ban — Dual Opposing Marquee Ticker with Pause/Play (WCAG 2.2.2) */
-.pk-ban {
-  padding: clamp(28px, 3.6vw, 48px) 0;
-  background: var(--color-3);
-  overflow: clip;
-  border-block: 1px solid color-mix(in srgb, var(--color-2) 10%, transparent);
-}
-.pk-ban__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 18px;
-}
-.pk-ban__title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-2);
-}
-.pk-ban__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1.5px solid color-mix(in srgb, var(--color-2) 20%, transparent);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--color-2);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.pk-ban__toggle:hover { border-color: var(--color-5); }
-.pk-ban__viewport {
-  overflow: hidden;
-  display: grid;
-  gap: 12px;
-}
-.pk-ban__track {
-  display: flex;
-  width: max-content;
-  gap: 12px;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pk-ban__track--fwd { animation: pk-marquee 34s linear infinite; }
-  .pk-ban__track--rev { animation: pk-marquee 40s linear infinite reverse; }
-}
-.pk-ban.is-paused .pk-ban__track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .pk-ban__viewport { overflow-x: auto; }
-  .pk-ban__toggle { display: none; }
-}
-@keyframes pk-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.pk-ban__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid color-mix(in srgb, var(--color-2) 10%, transparent);
-  color: var(--color-2);
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.pk-ban__chip small {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--color-3);
-  color: var(--color-8);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.pk-ban__chip--mint small { background: #E4F6F0; color: #134e4a; }
 
 /* 4. #tips — Stacked Sticky Pastel-Framed First-Aid Tips Cards (Light Lavender — tanpa biru gelap) */
 #tips {
@@ -1938,9 +2057,13 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   color: var(--bi-fg, var(--color-2));
   transition: flex-basis .55s cubic-bezier(.16, 1, .3, 1), filter .2s ease;
 }
+#biaya .bi-seg:first-child { border-radius: 22.5px 0 0 22.5px; }
+#biaya .bi-seg:last-child { border-radius: 0 22.5px 22.5px 0; }
 #biaya .bi-seg + .bi-seg { border-left: 1.5px solid rgba(255, 255, 255, 0.7); }
 #biaya .bi-seg:hover { filter: brightness(0.97); }
+#biaya .bi-seg:focus-visible { outline: 3px solid var(--color-5); outline-offset: -5px; }
 #biaya .bi-seg[aria-pressed="true"] {
+  z-index: 1;
   box-shadow: inset 0 0 0 3px var(--color-2);
 }
 #biaya .bi-seg__name { font-size: 14.5px; font-weight: 600; }
@@ -1959,28 +2082,58 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   gap: 10px 24px;
 }
 
+#biaya .bi-tickets-stage {
+  position: relative;
+  margin-top: 28px;
+  padding-block: 18px 26px;
+}
 #biaya .bi-tickets {
-  margin-top: 22px;
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px;
+  align-items: start;
 }
 #biaya .bi-ticket {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 16px 12px 12px;
-  border-radius: 18px;
+  padding: 13px 16px 13px 12px;
+  text-align: left;
+  cursor: pointer;
   background: #ffffff;
   color: var(--color-2);
-  border: 1.5px solid #ddd8f5;
-  box-shadow: 0 8px 22px -16px rgba(35, 33, 66, 0.16);
-  transition: transform 220ms cubic-bezier(.16, 1, .3, 1), border-color 200ms ease, box-shadow 220ms ease;
+  border: 1.5px solid #dcd8f5;
+  box-shadow: 0 14px 30px -18px rgba(35, 33, 66, 0.22);
+  transition: transform 320ms cubic-bezier(.22, 1.35, .36, 1), border-color 220ms ease, box-shadow 240ms ease;
 }
-#biaya .bi-ticket:hover {
-  transform: translateY(-2px);
-  border-color: #b7adeb;
-  box-shadow: 0 14px 28px -16px rgba(35, 33, 66, 0.22);
+/* Organic asymmetric collage scatter — NOT a flat straight row! */
+#biaya .bi-ticket--100 {
+  border-radius: 26px 14px 28px 16px;
+  transform: translateY(-10px) rotate(-2.5deg);
+}
+#biaya .bi-ticket--50 {
+  border-radius: 16px 28px 14px 26px;
+  transform: translateY(16px) rotate(2deg);
+}
+#biaya .bi-ticket--0 {
+  border-radius: 24px 18px 26px 14px;
+  transform: translateY(-6px) rotate(-1.7deg);
+}
+#biaya .bi-ticket:hover,
+#biaya .bi-ticket:focus-visible {
+  z-index: 3;
+  transform: translateY(-8px) rotate(0deg) scale(1.025);
+  border-color: var(--color-5);
+  box-shadow: 0 22px 38px -18px rgba(110, 86, 207, 0.32);
+}
+#biaya .bi-ticket[aria-pressed="true"] {
+  z-index: 2;
+  border-color: var(--color-5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-5) 22%, transparent), 0 18px 32px -18px rgba(35, 33, 66, 0.26);
 }
 #biaya .bi-ticket__canvas {
   flex: 0 0 156px;
@@ -1989,12 +2142,45 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   padding: 6px;
   border-radius: 12px;
   background: #f8f8ff;
+  overflow: visible;
 }
 #biaya .bi-ticket__svg {
   width: 100%;
   max-width: 144px;
   height: auto;
   display: block;
+  overflow: visible;
+}
+#biaya .bi-part {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 340ms cubic-bezier(.22, 1.4, .36, 1), opacity 240ms ease;
+}
+#biaya .bi-ticket--100 .bi-part--stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#biaya .bi-ticket--100:hover .bi-part--stamp,
+#biaya .bi-ticket--100[aria-pressed="true"] .bi-part--stamp {
+  transform: scale(1.18) rotate(-8deg);
+}
+#biaya .bi-ticket--50:hover .bi-part--left,
+#biaya .bi-ticket--50[aria-pressed="true"] .bi-part--left {
+  transform: translate(-6px, -2px) rotate(-2.4deg);
+}
+#biaya .bi-ticket--50:hover .bi-part--right,
+#biaya .bi-ticket--50[aria-pressed="true"] .bi-part--right {
+  transform: translate(8px, 3px) rotate(3deg);
+  opacity: 0.72;
+}
+#biaya .bi-ticket--0:hover .bi-part--left,
+#biaya .bi-ticket--0[aria-pressed="true"] .bi-part--left {
+  transform: translate(-4px, 1px) rotate(-2.5deg);
+}
+#biaya .bi-ticket--0:hover .bi-part--right,
+#biaya .bi-ticket--0[aria-pressed="true"] .bi-part--right {
+  transform: translate(10px, -2px) rotate(3.2deg);
+  opacity: 0.5;
 }
 #biaya .bi-ticket__copy {
   min-width: 0;
@@ -2013,12 +2199,54 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   line-height: 1.4;
   color: var(--color-4);
 }
+#biaya .bi-ticket__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(.16, 1, .3, 1), opacity 220ms ease;
+}
+#biaya .bi-ticket__more > span {
+  overflow: hidden;
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-2);
+  padding-top: 0;
+  transition: padding-top 280ms ease;
+}
+#biaya .bi-ticket[aria-pressed="true"] {
+  z-index: 4;
+  transform: translateY(-6px) rotate(0deg) scale(1.02);
+}
+#biaya .bi-ticket[aria-pressed="true"] .bi-ticket__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+#biaya .bi-ticket[aria-pressed="true"] .bi-ticket__more > span {
+  padding-top: 7px;
+  margin-top: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--color-2) 18%, transparent);
+}
 @media (max-width: 1060px) {
-  #biaya .bi-tickets { grid-template-columns: 1fr; }
+  #biaya .bi-tickets-stage { padding-block: 4px 8px; }
+  #biaya .bi-tickets { grid-template-columns: 1fr; gap: 14px; }
+  #biaya .bi-ticket--100,
+  #biaya .bi-ticket--50,
+  #biaya .bi-ticket--0 { transform: none; border-radius: 18px; }
 }
 @media (max-width: 440px) {
   #biaya .bi-ticket { flex-direction: column; align-items: stretch; }
   #biaya .bi-ticket__canvas { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #biaya .bi-ticket,
+  #biaya .bi-part,
+  #biaya .bi-ticket__more,
+  #biaya .bi-ticket__more > span { transition: none !important; }
+  #biaya .bi-ticket--100,
+  #biaya .bi-ticket--50,
+  #biaya .bi-ticket--0,
+  #biaya .bi-ticket:hover { transform: none !important; }
 }
 #biaya .bi-note {
   margin-top: 16px;
@@ -2028,6 +2256,8 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 @media (max-width: 720px) {
   #biaya .bi-bar { flex-direction: column; min-height: 0; }
   #biaya .bi-seg { flex: none; width: 100%; }
+  #biaya .bi-seg:first-child { border-radius: 22.5px 22.5px 0 0; }
+  #biaya .bi-seg:last-child { border-radius: 0 0 22.5px 22.5px; }
   #biaya .bi-seg + .bi-seg { border-left: 0; border-top: 1.5px solid rgba(255, 255, 255, 0.7); }
 }
 
@@ -2068,6 +2298,7 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   gap: 10px;
 }
 #jadwal .jd-day { font-size: 21px; font-weight: 600; color: var(--color-2); }
+#jadwal .jd-clock { color: var(--color-5); opacity: 0.8; flex: none; }
 #jadwal .jd-time { font-size: 16.5px; font-weight: 600; color: var(--color-5); }
 #jadwal .jd-meta { font-size: 14.5px; color: var(--color-4); line-height: 1.45; }
 #jadwal .jd-empty {
@@ -2420,19 +2651,18 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #bawa {
     background-color: #1d1b21;
     background-image:
-      radial-gradient(ellipse 48% 55% at 92% 12%, rgba(143, 121, 245, 0.15), transparent 68%),
+      linear-gradient(to bottom, #1d1b21 0%, transparent 18%),
+      radial-gradient(ellipse 48% 55% at 92% 32%, rgba(143, 121, 245, 0.15), transparent 68%),
       radial-gradient(ellipse 42% 48% at 6% 88%, rgba(242, 182, 223, 0.09), transparent 65%);
   }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tips,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #jadwal,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #ragu {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #lokasi {
     background-color: #131215;
     background-image:
       radial-gradient(ellipse 46% 48% at 10% 18%, rgba(143, 212, 193, 0.08), transparent 66%),
       radial-gradient(ellipse 42% 42% at 90% 82%, rgba(143, 121, 245, 0.10), transparent 66%);
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #batal {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya {
     background-color: #18171c;
   }
 
@@ -2498,8 +2728,6 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #jadwal .jd-card,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #bawa .bw-side,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #bawa .bw-item,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #ragu .rg-bubble,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #ragu .rg-avatar,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #faq .tanya-speech,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #faq .tanya-pill,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-ban__chip,
@@ -2564,28 +2792,13 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #prices .pr-media__fallback { background: #1d1b21; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-status-pill,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #prices .pr-stock,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-ban__chip--mint small,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-level { background: #232f2c; color: #9be2cf; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="darurat"] .ku-level { background: #3f2429; color: #fda4af; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="segera"] .ku-level,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #prices .pr-stock--low { background: #382f1d; color: #fde68a; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="rutin"] .ku-level { background: #312a45; color: #d8cffc; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-ban__chip--mint small { background: #21302c; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-level { color: #9be2cf; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="darurat"] .ku-level { color: #fda4af; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="segera"] .ku-level { color: #fde68a; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #kuis .ku-result[data-level="rutin"] .ku-level { color: #d8cffc; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pk-ban__chip small { background: #322f3a; color: #d8cffc; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .nav-drawer__sheet { background: #1d1b21; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau { color: #232142; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat .m-text,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai .m-text,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau .m-text,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--darurat .m-text-3,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--ai .m-text-3,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--pantau .m-text-3 { color: #232142; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera { color: #131215; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-text,
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-text-3 { color: #131215; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel .m-badge { background: rgba(255, 255, 255, 0.92); color: #232142; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #species .sp-panel--segera .m-badge { background: rgba(29, 27, 33, 0.92); color: #f4f2f7; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fx-ticket__in { color: #232142; border-color: #232142; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #232a29; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#E4F6F0"] { fill: #1e2e2b; }
@@ -2638,13 +2851,32 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__band::before { background: #131215; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__strap { border-color: rgba(255, 255, 255, 0.25); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__photo { background: var(--tone-d, #2e2a3c); }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__pill { background: var(--pill-bg-d, #232f2c); color: var(--pill-fg-d, #9be2cf); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__pill { color: var(--pill-fg-d, #9be2cf); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__foot { border-top-color: rgba(255, 255, 255, 0.14); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tim .tim-badge__qr { color: #f4f2f7; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #jadwal { background-color: #1d1b21; }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket { background: #25232a; border-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.5); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.38); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #patients .pt-action { background: #25232a; border-color: rgba(255, 255, 255, 0.14); color: #d8cffc; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #patients .pt-action:hover { background: #6e56cf; border-color: #a391f7; color: #ffffff; box-shadow: 0 0 20px -4px rgba(143, 121, 245, 0.55); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lk-box-action { border-top-color: #3a3745; color: #c4b5fd; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lk-box-action__ic { background: #312b42; color: #c4b5fd; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lk-box-action:hover { color: #f4f2f7; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lk-box-action:hover .lk-box-action__ic { background: #8f79f5; color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pr-note-action { background: #1d1b21; border-color: rgba(255, 255, 255, 0.13); color: #f4f2f7; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pr-note-action__disc { background: #322b46; color: #d8cffc; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pr-note-action:hover { border-color: #a391f7; background: #282433; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .pr-note-action:hover .pr-note-action__disc { background: #8f79f5; color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-ref { background: #25232a; border-color: rgba(255, 255, 255, 0.12); color: #f4f2f7; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-ref__glyph,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-ref svg { color: #c4b5fd; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-ref:hover { background: #302b3d; border-color: #a391f7; color: #ffffff; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .ct-fact--link { border-top-color: rgba(255, 255, 255, 0.14); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .ct-fact--link:hover { background: rgba(143, 121, 245, 0.14); }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .ct-fact__disc { background: rgba(255, 255, 255, 0.09); color: #f4f2f7; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .ct-fact--link:hover .ct-fact__disc { background: #8f79f5; color: #131215; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .vstep__tick { background: #20312d; color: #9be2cf; box-shadow: inset 0 0 0 1px rgba(143, 212, 193, 0.28); }
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #tips .tp-stamp { opacity: 0.92; outline-color: rgba(35, 33, 66, 0.35); }
 }
 
@@ -2708,7 +2940,8 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #bawa {
   background-color: #1d1b21;
   background-image:
-    radial-gradient(ellipse 48% 55% at 92% 12%, rgba(143, 121, 245, 0.15), transparent 68%),
+    linear-gradient(to bottom, #1d1b21 0%, transparent 18%),
+    radial-gradient(ellipse 48% 55% at 92% 32%, rgba(143, 121, 245, 0.15), transparent 68%),
     radial-gradient(ellipse 42% 48% at 6% 88%, rgba(242, 182, 223, 0.09), transparent 65%);
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #tips,
@@ -2777,8 +3010,6 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #jadwal .jd-card,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #bawa .bw-side,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #bawa .bw-item,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #ragu .rg-bubble,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #ragu .rg-avatar,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #faq .tanya-speech,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #faq .tanya-pill,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-ban__chip,
@@ -2843,28 +3074,13 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #prices .pr-media__fallback { background: #1d1b21; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-status-pill,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #prices .pr-stock,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-ban__chip--mint small,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-level { background: #232f2c; color: #9be2cf; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="darurat"] .ku-level { background: #3f2429; color: #fda4af; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="segera"] .ku-level,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #prices .pr-stock--low { background: #382f1d; color: #fde68a; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="rutin"] .ku-level { background: #312a45; color: #d8cffc; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-ban__chip--mint small { background: #21302c; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-level { color: #9be2cf; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="darurat"] .ku-level { color: #fda4af; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="segera"] .ku-level { color: #fde68a; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #kuis .ku-result[data-level="rutin"] .ku-level { color: #d8cffc; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .pk-ban__chip small { background: #322f3a; color: #d8cffc; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .nav-drawer__sheet { background: #1d1b21; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau { color: #232142; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat .m-text,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai .m-text,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau .m-text,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--darurat .m-text-3,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--ai .m-text-3,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--pantau .m-text-3 { color: #232142; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera { color: #131215; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-text,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-text-3 { color: #131215; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel .m-badge { background: rgba(255, 255, 255, 0.92); color: #232142; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) #species .sp-panel--segera .m-badge { background: rgba(29, 27, 33, 0.92); color: #f4f2f7; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fx-ticket__in { color: #232142; border-color: #232142; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#FFFFFF"] { fill: #232a29; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket--100 .bi-ticket__svg path[fill="#E4F6F0"] { fill: #1e2e2b; }
@@ -2917,13 +3133,32 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__band::before { background: #131215; }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__strap { border-color: rgba(255, 255, 255, 0.25); }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__photo { background: var(--tone-d, #2e2a3c); }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__pill { background: var(--pill-bg-d, #232f2c); color: var(--pill-fg-d, #9be2cf); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__pill { color: var(--pill-fg-d, #9be2cf); }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__foot { border-top-color: rgba(255, 255, 255, 0.14); }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #tim .tim-badge__qr { color: #f4f2f7; }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #jadwal { background-color: #1d1b21; }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket { background: #25232a; border-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.5); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.38); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket:hover { border-color: rgba(163, 145, 247, 0.5); box-shadow: 0 0 22px -6px rgba(143, 121, 245, 0.38); }
   :root:has(> head > meta[name="color-scheme"][content="dark"]) #biaya .bi-ticket__canvas { background: #1d1b21; border: 1px solid rgba(255, 255, 255, 0.06); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #patients .pt-action { background: #25232a; border-color: rgba(255, 255, 255, 0.14); color: #d8cffc; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #patients .pt-action:hover { background: #6e56cf; border-color: #a391f7; color: #ffffff; box-shadow: 0 0 20px -4px rgba(143, 121, 245, 0.55); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-box-action { border-top-color: #3a3745; color: #c4b5fd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-box-action__ic { background: #312b42; color: #c4b5fd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-box-action:hover { color: #f4f2f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-box-action:hover .lk-box-action__ic { background: #8f79f5; color: #131215; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pr-note-action { background: #1d1b21; border-color: rgba(255, 255, 255, 0.13); color: #f4f2f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pr-note-action__disc { background: #322b46; color: #d8cffc; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pr-note-action:hover { border-color: #a391f7; background: #282433; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pr-note-action:hover .pr-note-action__disc { background: #8f79f5; color: #131215; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-ref { background: #25232a; border-color: rgba(255, 255, 255, 0.12); color: #f4f2f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-ref__glyph,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-ref svg { color: #c4b5fd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-ref:hover { background: #302b3d; border-color: #a391f7; color: #ffffff; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .ct-fact--link { border-top-color: rgba(255, 255, 255, 0.14); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .ct-fact--link:hover { background: rgba(143, 121, 245, 0.14); }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .ct-fact__disc { background: rgba(255, 255, 255, 0.09); color: #f4f2f7; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .ct-fact--link:hover .ct-fact__disc { background: #8f79f5; color: #131215; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .vstep__tick { background: #20312d; color: #9be2cf; box-shadow: inset 0 0 0 1px rgba(143, 212, 193, 0.28); }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) #tips .tp-stamp { opacity: 0.92; outline-color: rgba(35, 33, 66, 0.35); }
 }
 
@@ -3177,7 +3412,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <span class="sel-h sel-h--br" aria-hidden="true"></span>
             <span>Lihat Produk Gerai</span>
           </a>
-          <a class="m-link op-chat-link" href="#chat" data-static-link="/chat" data-static-label="Ruang Konsultasi AI">Buka ruang konsultasi &rarr;</a>
+          <a class="m-btn-2 op-chat-btn" href="#chat" data-static-link="/chat" data-static-label="Ruang Konsultasi AI"><span class="m-btn__label">Buka Ruang Konsultasi</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative;z-index:1;transition:transform .2s ease;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
       </div>
 
@@ -3352,7 +3587,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
         <ol class="cc-visit__steps">
           <li class="vstep is-on">
-            <span class="vstep__time">1 menit</span>
             <h3 class="vstep__title">Ceritakan keluhan</h3>
             <p>Ketik kondisi kucing atau anjing Anda lewat kolom skrining di atas, lengkap dengan gejala yang terlihat dan sudah berapa lama dialami.</p>
             <ul class="vstep__list">
@@ -3368,7 +3602,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           </li>
 
           <li class="vstep">
-            <span class="vstep__time">2 menit</span>
             <h3 class="vstep__title">Jawab pertanyaan lanjutan</h3>
             <p>Asisten menggali detail penting secara terstruktur tanpa membebani—mulai dari nafsu makan, pola minum, BAB/BAK, hingga riwayat vaksinasi.</p>
             <ul class="vstep__list">
@@ -3384,7 +3617,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           </li>
 
           <li class="vstep">
-            <span class="vstep__time">Instan</span>
             <h3 class="vstep__title">Terima status urgensi</h3>
             <p>Dapatkan saran pertolongan pertama yang aman dilakukan di rumah bersama pengelompokan prioritas DARURAT, SEGERA, atau PANTAU.</p>
             <ul class="vstep__list">
@@ -3400,7 +3632,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           </li>
 
           <li class="vstep">
-            <span class="vstep__time">Lanjutan</span>
             <h3 class="vstep__title">Lanjut ke dokter &amp; gerai</h3>
             <p>Bawa ringkasan keluhan saat berkonsultasi langsung dengan dokter hewan, buat reservasi kunjungan, atau cek kebutuhan harian di gerai BCR Petcare.</p>
             <ul class="vstep__list">
@@ -3422,13 +3653,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="cc-band cc-band--comb" data-cc-comb aria-hidden="true">
     <div class="cc-band__inner">
       <svg viewBox="0 0 1440 230" width="1440" height="230">
+        <!-- Wavy top edge merged seamlessly into #kuis below -->
+        <path class="cc-wave-fill" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112 L1520 238 L-80 238 Z"/>
         <!-- Subtle uncombed wavy guide trail ahead of the grooming comb -->
-        <path d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114" fill="none" stroke="#d8cffc" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
-        <path class="paste__l" pathLength="1" d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1225 114" stroke-width="42" stroke="#232142"/>
-        <path class="paste__l" pathLength="1" d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1225 114" stroke-width="36" stroke="#ffffff"/>
-        <path class="paste__l" pathLength="1" d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1225 114" stroke-width="22" stroke="#6e56cf"/>
-        <path class="paste__l" pathLength="1" d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1225 114" stroke-width="12" stroke="#8fd4c1"/>
-        <path class="paste__l" pathLength="1" d="M-60 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1225 114" stroke-width="5" stroke="#f2b6df"/>
+        <path d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" fill="none" stroke="#d8cffc" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <path class="paste__l" pathLength="1" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" stroke-width="42" stroke="#232142"/>
+        <path class="paste__l" pathLength="1" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" stroke-width="36" stroke="#ffffff"/>
+        <path class="paste__l" pathLength="1" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" stroke-width="22" stroke="#6e56cf"/>
+        <path class="paste__l" pathLength="1" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" stroke-width="12" stroke="#8fd4c1"/>
+        <path class="paste__l" pathLength="1" d="M-80 116 C120 42 270 52 440 122 S720 208 895 124 1085 50 1320 114 S1440 142 1520 112" stroke-width="5" stroke="#f2b6df"/>
         <!-- Greyhound Dual-Density Pet Grooming Comb (center pin bottom near origin (0, 0) for curve tracking) -->
         <g class="cc-comb__tool" transform="translate(1225 114) rotate(8)">
           <g transform="translate(-76 -40)">
@@ -3520,7 +3753,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <span class="ku-dot is-filled"></span>
             <span class="ku-dot is-filled"></span>
           </div>
-          <span id="kuis-level" class="ku-level">PANTAU &amp; SKRINING</span>
+          <div class="ku-head-row">
+            <button id="kuis-mascot" type="button" class="ku-mascot" aria-label="Sapa maskot Mochi" title="Klik maskot Mochi!"></button>
+            <div class="ku-head-copy">
+              <span id="kuis-level" class="ku-level">PANTAU &amp; SKRINING</span>
+              <span id="kuis-level-sub" class="ku-level-sub">Maskot Mochi siap menemani</span>
+            </div>
+          </div>
           <h3 id="kuis-title" class="m-text-3">Mulai skrining AI dan pantau kondisi di rumah</h3>
           <p id="kuis-desc" class="m-text">Ceritakan gejala kucingmu secara lengkap di ruang chat AI agar kamu tahu tanda bahaya apa yang perlu diawasi selama 24 jam ke depan.</p>
           <div class="ku-actions">
@@ -3552,7 +3791,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Muntah &amp; Lesu</span></p>
               <p class="m-text">Tidak mau makan sejak kemarin dan sempat muntah cairan bening atau makanan.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Kucing saya muntah dan tidak mau makan sejak kemarin">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Kucing saya muntah dan tidak mau makan sejak kemarin"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
 
@@ -3567,7 +3806,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Gatal &amp; Rontok</span></p>
               <p class="m-text">Sering menggaruk telinga atau punggung disertai kemerahan dan bulu rontok.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Anjing saya garuk-garuk terus dan bulunya rontok">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Anjing saya garuk-garuk terus dan bulunya rontok"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
 
@@ -3582,7 +3821,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Bersin &amp; Berair</span></p>
               <p class="m-text">Bersin berulang dengan mata berair atau hidung tampak sedikit mampet.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Kucing saya bersin-bersin dan matanya berair">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Kucing saya bersin-bersin dan matanya berair"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
 
@@ -3597,7 +3836,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Diare Mendadak</span></p>
               <p class="m-text">Feses lebih encer dari biasanya dan perlu cek tanda dehidrasi awal.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Hewan peliharaan saya mengalami diare sejak pagi, bagaimana tanda dehidrasi yang harus diwaspadai?">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Hewan peliharaan saya mengalami diare sejak pagi, bagaimana tanda dehidrasi yang harus diwaspadai?"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
 
@@ -3612,7 +3851,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Susah Pipis</span></p>
               <p class="m-text">Sering bolak-balik ke kotak pasir namun urin tidak keluar atau mengeong kesakitan.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Kucing saya sering ke litter box tapi susah buang air kecil dan tampak mengejan">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Kucing saya sering ke litter box tapi susah buang air kecil dan tampak mengejan"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
 
@@ -3627,7 +3866,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <div class="pt-body">
               <p class="pt-meta"><span class="m-text-3">Hewan Senior</span></p>
               <p class="m-text">Aktivitas mulai melambat, kaku saat bangun tidur, atau perubahan pola minum.</p>
-              <button type="button" class="pt-action chip-example" data-teks="Anjing senior saya mulai tampak kaku saat bangun tidur dan nafsu makannya menurun">Tanyakan keluhan ini &rarr;</button>
+              <button type="button" class="pt-action chip-example" data-teks="Anjing senior saya mulai tampak kaku saat bangun tidur dan nafsu makannya menurun"><span>Tanyakan keluhan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
             </div>
           </li>
         </ul>
@@ -3640,7 +3879,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <header class="tp-head">
         <h2 id="tips-heading" class="m-text-2" data-8b-motion="rise" data-8b-split="lines">Langkah aman sebelum tiba di klinik.</h2>
         <p class="m-text">Empat prinsip pertolongan pertama yang aman untuk kucing dan anjing sambil menyiapkan konsultasi ke dokter hewan.</p>
-        <a class="btn-sel btn-sel--violet" href="#chat" data-static-link="/chat" data-static-label="Ruang Konsultasi AI"><span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span><span>Tanya Keluhan Sekarang</span></a>
       </header>
 
       <ul class="tp-stack">
@@ -3744,7 +3982,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   </div>
                   <h3 class="tim-badge__name">drh. Nadia Putri, M.Vet.</h3>
                   <p class="tim-badge__role">Penyakit Dalam Kucing &amp; Nutrisi</p>
-                  <span class="tim-badge__pill tabular-nums">Senin – Sabtu · 08:00–13:00</span>
+                  <span class="tim-badge__pill tabular-nums">Sen–Sab · Pagi (08:00–13:00)</span>
                   <div class="tim-badge__foot">
                     <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -3777,7 +4015,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   </div>
                   <h3 class="tim-badge__name">drh. Bagas Prakoso</h3>
                   <p class="tim-badge__role">Dermatologi, Bedah Minor &amp; Anjing</p>
-                  <span class="tim-badge__pill tabular-nums">Selasa – Minggu · 09:00–19:00</span>
+                  <span class="tim-badge__pill tabular-nums">Sel–Min · Siang &amp; Akhir Pekan</span>
                   <div class="tim-badge__foot">
                     <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -3800,7 +4038,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                 <article class="tim-badge__card">
                   <div class="tim-badge__band">
                     <span class="tim-badge__org">BCR Petcare</span>
-                    <span class="tim-badge__kind">KLINIK</span>
+                    <span class="tim-badge__kind">ADMIN</span>
                   </div>
                   <div class="tim-badge__photo">
                     <img src="./images/staff/Admin_QRScanner.svg" width="180" height="180" alt="Ilustrasi admin memindai QR Code kedatangan pasien" loading="lazy" decoding="async">
@@ -3808,8 +4046,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     </span>
                   </div>
-                  <h3 class="tim-badge__name">Layanan Check-in QR</h3>
-                  <p class="tim-badge__role">Konfirmasi Reservasi &amp; Verifikasi DP</p>
+                  <h3 class="tim-badge__name">Admin Reservasi &amp; QR</h3>
+                  <p class="tim-badge__role">Verifikasi DP &amp; Check-in Pasien</p>
                   <span class="tim-badge__pill tabular-nums">1 Ruang Pemeriksaan Klinik</span>
                   <div class="tim-badge__foot">
                     <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -3833,7 +4071,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                 <article class="tim-badge__card">
                   <div class="tim-badge__band">
                     <span class="tim-badge__org">BCR Petcare</span>
-                    <span class="tim-badge__kind">GERAI</span>
+                    <span class="tim-badge__kind">ADMIN</span>
                   </div>
                   <div class="tim-badge__photo">
                     <img src="./images/staff/Admin_StockCare.svg" width="180" height="180" alt="Ilustrasi tim gerai menyiapkan stok pakan dan aksesoris" loading="lazy" decoding="async">
@@ -3841,15 +4079,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     </span>
                   </div>
-                  <h3 class="tim-badge__name">Gerai Pakan &amp; Aksesoris</h3>
-                  <p class="tim-badge__role">Makanan &amp; Perlengkapan Harian</p>
+                  <h3 class="tim-badge__name">Admin Gerai &amp; Stok</h3>
+                  <p class="tim-badge__role">Pakan, Aksesori &amp; Katalog Web</p>
                   <span class="tim-badge__pill tabular-nums">Stok Terhubung ke Website</span>
                   <div class="tim-badge__foot">
                     <svg class="tim-badge__qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
                       <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/>
                     </svg>
-                    <span class="tim-badge__id">BCR-SH-01</span>
+                    <span class="tim-badge__id">BCR-AD-02</span>
                   </div>
                 </article>
               </div>
@@ -3873,7 +4111,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Senin</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
             <p class="jd-meta">
@@ -3884,7 +4122,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Selasa</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
             <p class="jd-meta">
@@ -3895,7 +4133,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Selasa</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
             <p class="jd-meta">
@@ -3906,7 +4144,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Rabu</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
             <p class="jd-meta">
@@ -3917,7 +4155,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Rabu</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
             <p class="jd-meta">
@@ -3928,7 +4166,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Kamis</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
             <p class="jd-meta">
@@ -3939,7 +4177,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Kamis</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
             <p class="jd-meta">
@@ -3950,7 +4188,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Jumat</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 13:00 WIB</p>
             <p class="jd-meta">
@@ -3961,7 +4199,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Jumat</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">13:30 – 19:00 WIB</p>
             <p class="jd-meta">
@@ -3972,7 +4210,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Sabtu</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">08:00 – 12:00 WIB</p>
             <p class="jd-meta">
@@ -3983,7 +4221,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Sabtu</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">13:00 – 18:00 WIB</p>
             <p class="jd-meta">
@@ -3994,7 +4232,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                   <article class="jd-card">
             <div class="jd-top">
               <h3 class="jd-day">Minggu</h3>
-              <span class="pk-status-pill">Aktif</span>
+              <svg class="jd-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             </div>
             <p class="jd-time tabular-nums">09:00 – 15:00 WIB</p>
             <p class="jd-meta">
@@ -4023,10 +4261,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
-          <a class="lk-map-float" href="https://maps.app.goo.gl/UTp15JMweZS8YYPX7" target="_blank" rel="noopener noreferrer">
-            <span>Buka Google Maps penuh</span>
-            <span aria-hidden="true">&nearr;</span>
-          </a>
         </div>
 
         <aside class="lk-info-card" aria-label="Informasi alamat dan jadwal BCR Petcare">
@@ -4088,16 +4322,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                       <strong>09:00–15:00 WIB</strong>
                     </div>
                                   </div>
-                <a class="lk-sched-link" href="#jadwal">Lihat jadwal tiap dokter &rarr;</a>
+                <a class="lk-box-action" href="#jadwal">
+                  <span>Lihat jadwal tiap dokter</span>
+                  <span class="lk-box-action__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </a>
                           </dd>
           </dl>
 
           <div class="lk-actions">
-            <a class="btn-sel btn-sel--violet" href="https://maps.app.goo.gl/UTp15JMweZS8YYPX7" target="_blank" rel="noopener noreferrer">
+            <a class="btn-sel btn-sel--violet lk-cta-arrow" href="https://maps.app.goo.gl/UTp15JMweZS8YYPX7" target="_blank" rel="noopener noreferrer">
               <span class="sel-h sel-h--tl" aria-hidden="true"></span><span class="sel-h sel-h--tr" aria-hidden="true"></span><span class="sel-h sel-h--bl" aria-hidden="true"></span><span class="sel-h sel-h--br" aria-hidden="true"></span>
-              <span>Petunjuk Arah &nearr;</span>
+              <span>Lihat Lokasi</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <a class="m-btn-2" href="#jadwal" data-static-link="/reservations/create" data-static-label="Reservasi Klinik"><span class="m-btn__label">Buat Reservasi</span></a>
           </div>
 
           <p class="lk-note">Reservasi &amp; check-in QR dilakukan langsung melalui website (tanpa WhatsApp).</p>
@@ -4143,28 +4380,33 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <span id="bi-detail-text">DP dibayar terlebih dahulu untuk mengamankan jadwal dan menerbitkan QR Code kehadiran.</span>
         <strong id="bi-detail-amount" class="tabular-nums">Rp 50.000</strong>
       </div>
-      <div class="bi-tickets" aria-label="Ilustrasi contoh aturan pembatalan dan reschedule">
-        <article class="bi-ticket bi-ticket--100">
-          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#134E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#E4F6F0"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(0 1 -1 0 230 26)" d="M0 0L96 0" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" stroke-dashoffset="3"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 66.5 43.859)" d="M18.891 44.141L12.305 44.141L12.305 19.32Q8.695 22.695 3.797 24.313L3.797 18.336Q6.375 17.492 9.398 15.137Q12.422 12.781 13.547 9.641L18.891 9.641ZM39.891 9.641Q44.883 9.641 47.695 13.203Q51.047 17.422 51.047 27.195Q51.047 36.945 47.672 41.211Q44.883 44.727 39.891 44.727Q34.875 44.727 31.805 40.871Q28.734 37.016 28.734 27.125Q28.734 17.422 32.109 13.156Q34.898 9.641 39.891 9.641ZM39.891 15.102Q38.695 15.102 37.758 15.863Q36.82 16.625 36.305 18.594Q35.625 21.148 35.625 27.195Q35.625 33.242 36.234 35.504Q36.844 37.766 37.77 38.516Q38.695 39.266 39.891 39.266Q41.086 39.266 42.023 38.504Q42.961 37.742 43.477 35.773Q44.156 33.242 44.156 27.195Q44.156 21.148 43.547 18.887Q42.938 16.625 42.012 15.863Q41.086 15.102 39.891 15.102ZM66.609 9.641Q71.602 9.641 74.414 13.203Q77.766 17.422 77.766 27.195Q77.766 36.945 74.391 41.211Q71.602 44.727 66.609 44.727Q61.594 44.727 58.523 40.871Q55.453 37.016 55.453 27.125Q55.453 17.422 58.828 13.156Q61.617 9.641 66.609 9.641ZM66.609 15.102Q65.414 15.102 64.477 15.863Q63.539 16.625 63.023 18.594Q62.344 21.148 62.344 27.195Q62.344 33.242 62.953 35.504Q63.563 37.766 64.488 38.516Q65.414 39.266 66.609 39.266Q67.805 39.266 68.742 38.504Q69.68 37.742 70.195 35.773Q70.875 33.242 70.875 27.195Q70.875 21.148 70.266 18.887Q69.656 16.625 68.73 15.863Q67.805 15.102 66.609 15.102ZM82.242 18.266Q82.242 13.648 84.27 11.422Q86.297 9.195 89.766 9.195Q93.352 9.195 95.379 11.41Q97.406 13.625 97.406 18.266Q97.406 22.883 95.379 25.109Q93.352 27.336 89.883 27.336Q86.297 27.336 84.27 25.121Q82.242 22.906 82.242 18.266ZM87.375 18.219Q87.375 21.57 88.148 22.719Q88.734 23.563 89.766 23.563Q90.82 23.563 91.406 22.719Q92.156 21.57 92.156 18.219Q92.156 14.867 91.406 13.742Q90.82 12.875 89.766 12.875Q88.734 12.875 88.148 13.719Q87.375 14.867 87.375 18.219ZM94.781 45.453L89.906 45.453L108.211 9.195L112.945 9.195ZM105.422 36.43Q105.422 31.813 107.449 29.586Q109.477 27.359 112.992 27.359Q116.531 27.359 118.559 29.586Q120.586 31.813 120.586 36.43Q120.586 41.07 118.559 43.297Q116.531 45.523 113.063 45.523Q109.477 45.523 107.449 43.297Q105.422 41.07 105.422 36.43ZM110.555 36.406Q110.555 39.758 111.328 40.883Q111.914 41.75 112.945 41.75Q114 41.75 114.563 40.906Q115.336 39.758 115.336 36.406Q115.336 33.055 114.586 31.906Q114 31.063 112.945 31.063Q111.891 31.063 111.328 31.906Q110.555 33.055 110.555 36.406Z" fill="#134E4A"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="#8FD4C1"/><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="none" stroke="#134E4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 262 67)" d="M0 7L7 14L20 0" fill="none" stroke="#134E4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-100"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
-          <div class="bi-ticket__copy">
-            <h3>H-2 atau lebih awal</h3>
-            <p>Refund penuh / reschedule gratis</p>
-          </div>
-        </article>
-        <article class="bi-ticket bi-ticket--50">
-          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#FEF3C7"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g opacity="0.38" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="#FDE68A"/><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="none" stroke="#92400E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 65.5 49.439)" d="M1.866 30.829L7.608 30.234Q7.854 32.183 9.064 33.321Q10.274 34.459 11.854 34.459Q13.658 34.459 14.909 32.993Q16.16 31.526 16.16 28.573Q16.16 25.805 14.919 24.42Q13.679 23.036 11.689 23.036Q9.208 23.036 7.239 25.23L2.563 24.554L5.517 8.906L20.754 8.906L20.754 14.3L9.885 14.3L8.982 19.406Q10.91 18.442 12.92 18.442Q16.755 18.442 19.421 21.231Q22.087 24.021 22.087 28.471Q22.087 32.183 19.934 35.095Q17.001 39.073 11.792 39.073Q7.629 39.073 5.004 36.838Q2.379 34.603 1.866 30.829ZM34.904 8.373Q39.272 8.373 41.733 11.49Q44.666 15.182 44.666 23.733Q44.666 32.265 41.713 35.997Q39.272 39.073 34.904 39.073Q30.516 39.073 27.829 35.7Q25.143 32.326 25.143 23.672Q25.143 15.182 28.096 11.449Q30.536 8.373 34.904 8.373ZM34.904 13.151Q33.858 13.151 33.038 13.818Q32.218 14.484 31.767 16.207Q31.172 18.442 31.172 23.733Q31.172 29.024 31.705 31.003Q32.238 32.982 33.048 33.639Q33.858 34.295 34.904 34.295Q35.95 34.295 36.771 33.628Q37.591 32.962 38.042 31.239Q38.637 29.024 38.637 23.733Q38.637 18.442 38.104 16.463Q37.57 14.484 36.76 13.818Q35.95 13.151 34.904 13.151ZM48.583 15.92Q48.583 11.88 50.357 9.932Q52.131 7.983 55.166 7.983Q58.304 7.983 60.078 9.921Q61.852 11.859 61.852 15.92Q61.852 19.96 60.078 21.908Q58.304 23.856 55.269 23.856Q52.131 23.856 50.357 21.918Q48.583 19.98 48.583 15.92ZM53.074 15.879Q53.074 18.812 53.751 19.816Q54.264 20.555 55.166 20.555Q56.089 20.555 56.602 19.816Q57.258 18.812 57.258 15.879Q57.258 12.946 56.602 11.962Q56.089 11.203 55.166 11.203Q54.264 11.203 53.751 11.941Q53.074 12.946 53.074 15.879ZM59.555 39.709L55.289 39.709L71.306 7.983L75.448 7.983ZM68.865 31.813Q68.865 27.773 70.639 25.825Q72.413 23.877 75.489 23.877Q78.586 23.877 80.36 25.825Q82.134 27.773 82.134 31.813Q82.134 35.874 80.36 37.822Q78.586 39.771 75.551 39.771Q72.413 39.771 70.639 37.822Q68.865 35.874 68.865 31.813ZM73.356 31.793Q73.356 34.726 74.033 35.71Q74.546 36.469 75.448 36.469Q76.371 36.469 76.863 35.73Q77.54 34.726 77.54 31.793Q77.54 28.86 76.884 27.855Q76.371 27.117 75.448 27.117Q74.525 27.117 74.033 27.855Q73.356 28.86 73.356 31.793Z" fill="#92400E"/></g><g opacity="0.4" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 244 56)" d="M0 18L36 18M18 0L18 36" fill="none" stroke="#92400E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-50"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
-          <div class="bi-ticket__copy">
-            <h3>H-1 sebelum jadwal</h3>
-            <p>Pengembalian sebagian DP</p>
-          </div>
-        </article>
-        <article class="bi-ticket bi-ticket--0">
-          <div class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#E9E5FF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#4C35B0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0.5" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="#F5F5FF"/><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="none" stroke="#4C35B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/></g><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 53 51.133)" d="M10.977 8.117Q15.137 8.117 17.48 11.086Q20.273 14.602 20.273 22.746Q20.273 30.871 17.461 34.426Q15.137 37.355 10.977 37.355Q6.797 37.355 4.238 34.143Q1.68 30.93 1.68 22.688Q1.68 14.602 4.492 11.047Q6.816 8.117 10.977 8.117ZM10.977 12.668Q9.98 12.668 9.199 13.303Q8.418 13.938 7.988 15.578Q7.422 17.707 7.422 22.746Q7.422 27.785 7.93 29.67Q8.438 31.555 9.209 32.18Q9.98 32.805 10.977 32.805Q11.973 32.805 12.754 32.17Q13.535 31.535 13.965 29.895Q14.531 27.785 14.531 22.746Q14.531 17.707 14.023 15.822Q13.516 13.938 12.744 13.303Q11.973 12.668 10.977 12.668ZM24.004 15.305Q24.004 11.457 25.693 9.602Q27.383 7.746 30.273 7.746Q33.262 7.746 34.951 9.592Q36.641 11.438 36.641 15.305Q36.641 19.152 34.951 21.008Q33.262 22.863 30.371 22.863Q27.383 22.863 25.693 21.018Q24.004 19.172 24.004 15.305ZM28.281 15.266Q28.281 18.059 28.926 19.016Q29.414 19.719 30.273 19.719Q31.152 19.719 31.641 19.016Q32.266 18.059 32.266 15.266Q32.266 12.473 31.641 11.535Q31.152 10.813 30.273 10.813Q29.414 10.813 28.926 11.516Q28.281 12.473 28.281 15.266ZM34.453 37.961L30.391 37.961L45.645 7.746L49.59 7.746ZM43.32 30.441Q43.32 26.594 45.01 24.738Q46.699 22.883 49.629 22.883Q52.578 22.883 54.268 24.738Q55.957 26.594 55.957 30.441Q55.957 34.309 54.268 36.164Q52.578 38.02 49.688 38.02Q46.699 38.02 45.01 36.164Q43.32 34.309 43.32 30.441ZM47.598 30.422Q47.598 33.215 48.242 34.152Q48.73 34.875 49.59 34.875Q50.469 34.875 50.938 34.172Q51.582 33.215 51.582 30.422Q51.582 27.629 50.957 26.672Q50.469 25.969 49.59 25.969Q48.711 25.969 48.242 26.672Q47.598 27.629 47.598 30.422Z" fill="#4C35B0"/></g><g opacity="0.45" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 222 58)" d="M0 0L32 32M32 0L0 32" fill="none" stroke="#4C35B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><defs><clipPath id="bt-clip-0"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></div>
-          <div class="bi-ticket__copy">
-            <h3>Hari H / tidak hadir</h3>
-            <p>Potongan stub · DP hangus</p>
-          </div>
-        </article>
+      <div class="bi-tickets-stage">
+        <div class="bi-tickets" role="group" aria-label="Ilustrasi interaktif contoh aturan pembatalan dan reschedule">
+          <button type="button" class="bi-ticket bi-ticket--100" data-bi-ticket="100" aria-pressed="false">
+            <span class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L308 0L308 42C298.059 42 290 50.059 290 60C290 69.941 298.059 78 308 78L308 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#134E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#E4F6F0"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L284 0L284 24C270.745 24 260 34.745 260 48C260 61.255 270.745 72 284 72L284 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(0 1 -1 0 230 26)" d="M0 0L96 0" fill="none" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" stroke-dashoffset="3"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 66.5 43.859)" d="M18.891 44.141L12.305 44.141L12.305 19.32Q8.695 22.695 3.797 24.313L3.797 18.336Q6.375 17.492 9.398 15.137Q12.422 12.781 13.547 9.641L18.891 9.641ZM39.891 9.641Q44.883 9.641 47.695 13.203Q51.047 17.422 51.047 27.195Q51.047 36.945 47.672 41.211Q44.883 44.727 39.891 44.727Q34.875 44.727 31.805 40.871Q28.734 37.016 28.734 27.125Q28.734 17.422 32.109 13.156Q34.898 9.641 39.891 9.641ZM39.891 15.102Q38.695 15.102 37.758 15.863Q36.82 16.625 36.305 18.594Q35.625 21.148 35.625 27.195Q35.625 33.242 36.234 35.504Q36.844 37.766 37.77 38.516Q38.695 39.266 39.891 39.266Q41.086 39.266 42.023 38.504Q42.961 37.742 43.477 35.773Q44.156 33.242 44.156 27.195Q44.156 21.148 43.547 18.887Q42.938 16.625 42.012 15.863Q41.086 15.102 39.891 15.102ZM66.609 9.641Q71.602 9.641 74.414 13.203Q77.766 17.422 77.766 27.195Q77.766 36.945 74.391 41.211Q71.602 44.727 66.609 44.727Q61.594 44.727 58.523 40.871Q55.453 37.016 55.453 27.125Q55.453 17.422 58.828 13.156Q61.617 9.641 66.609 9.641ZM66.609 15.102Q65.414 15.102 64.477 15.863Q63.539 16.625 63.023 18.594Q62.344 21.148 62.344 27.195Q62.344 33.242 62.953 35.504Q63.563 37.766 64.488 38.516Q65.414 39.266 66.609 39.266Q67.805 39.266 68.742 38.504Q69.68 37.742 70.195 35.773Q70.875 33.242 70.875 27.195Q70.875 21.148 70.266 18.887Q69.656 16.625 68.73 15.863Q67.805 15.102 66.609 15.102ZM82.242 18.266Q82.242 13.648 84.27 11.422Q86.297 9.195 89.766 9.195Q93.352 9.195 95.379 11.41Q97.406 13.625 97.406 18.266Q97.406 22.883 95.379 25.109Q93.352 27.336 89.883 27.336Q86.297 27.336 84.27 25.121Q82.242 22.906 82.242 18.266ZM87.375 18.219Q87.375 21.57 88.148 22.719Q88.734 23.563 89.766 23.563Q90.82 23.563 91.406 22.719Q92.156 21.57 92.156 18.219Q92.156 14.867 91.406 13.742Q90.82 12.875 89.766 12.875Q88.734 12.875 88.148 13.719Q87.375 14.867 87.375 18.219ZM94.781 45.453L89.906 45.453L108.211 9.195L112.945 9.195ZM105.422 36.43Q105.422 31.813 107.449 29.586Q109.477 27.359 112.992 27.359Q116.531 27.359 118.559 29.586Q120.586 31.813 120.586 36.43Q120.586 41.07 118.559 43.297Q116.531 45.523 113.063 45.523Q109.477 45.523 107.449 43.297Q105.422 41.07 105.422 36.43ZM110.555 36.406Q110.555 39.758 111.328 40.883Q111.914 41.75 112.945 41.75Q114 41.75 114.563 40.906Q115.336 39.758 115.336 36.406Q115.336 33.055 114.586 31.906Q114 31.063 112.945 31.063Q111.891 31.063 111.328 31.906Q110.555 33.055 110.555 36.406Z" fill="#134E4A"/></g><g class="bi-part bi-part--stamp"><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="#8FD4C1"/><path transform="matrix(1 0 0 1 248 50)" d="M48 24C48 37.255 37.255 48 24 48C10.745 48 0 37.255 0 24C0 10.745 10.745 0 24 0C37.255 0 48 10.745 48 24Z" fill="none" stroke="#134E4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-100)"><path transform="matrix(1 0 0 1 262 67)" d="M0 7L7 14L20 0" fill="none" stroke="#134E4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><defs><clipPath id="bt-clip-100"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></span>
+            <span class="bi-ticket__copy">
+              <h3>H-2 atau lebih awal</h3>
+              <p>Refund penuh / reschedule gratis</p>
+              <span class="bi-ticket__more"><span>Pengajuan H-2 atau lebih awal: DP dikembalikan penuh atau bebas pindah slot praktik lain.</span></span>
+            </span>
+          </button>
+          <button type="button" class="bi-ticket bi-ticket--50" data-bi-ticket="50" aria-pressed="false">
+            <span class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g class="bi-part bi-part--left"><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#FFFFFF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L170 0L158 26L178 50L162 78L176 102L168 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="#FEF3C7"/><path transform="matrix(1 0 0 1 28 26)" d="M0 0L142 0L132 22L150 42L136 66L148 86L142 96L0 96L0 72C13.255 72 24 61.255 24 48C24 34.745 13.255 24 0 24L0 0Z" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/></g><g clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 65.5 49.439)" d="M1.866 30.829L7.608 30.234Q7.854 32.183 9.064 33.321Q10.274 34.459 11.854 34.459Q13.658 34.459 14.909 32.993Q16.16 31.526 16.16 28.573Q16.16 25.805 14.919 24.42Q13.679 23.036 11.689 23.036Q9.208 23.036 7.239 25.23L2.563 24.554L5.517 8.906L20.754 8.906L20.754 14.3L9.885 14.3L8.982 19.406Q10.91 18.442 12.92 18.442Q16.755 18.442 19.421 21.231Q22.087 24.021 22.087 28.471Q22.087 32.183 19.934 35.095Q17.001 39.073 11.792 39.073Q7.629 39.073 5.004 36.838Q2.379 34.603 1.866 30.829ZM34.904 8.373Q39.272 8.373 41.733 11.49Q44.666 15.182 44.666 23.733Q44.666 32.265 41.713 35.997Q39.272 39.073 34.904 39.073Q30.516 39.073 27.829 35.7Q25.143 32.326 25.143 23.672Q25.143 15.182 28.096 11.449Q30.536 8.373 34.904 8.373ZM34.904 13.151Q33.858 13.151 33.038 13.818Q32.218 14.484 31.767 16.207Q31.172 18.442 31.172 23.733Q31.172 29.024 31.705 31.003Q32.238 32.982 33.048 33.639Q33.858 34.295 34.904 34.295Q35.95 34.295 36.771 33.628Q37.591 32.962 38.042 31.239Q38.637 29.024 38.637 23.733Q38.637 18.442 38.104 16.463Q37.57 14.484 36.76 13.818Q35.95 13.151 34.904 13.151ZM48.583 15.92Q48.583 11.88 50.357 9.932Q52.131 7.983 55.166 7.983Q58.304 7.983 60.078 9.921Q61.852 11.859 61.852 15.92Q61.852 19.96 60.078 21.908Q58.304 23.856 55.269 23.856Q52.131 23.856 50.357 21.918Q48.583 19.98 48.583 15.92ZM53.074 15.879Q53.074 18.812 53.751 19.816Q54.264 20.555 55.166 20.555Q56.089 20.555 56.602 19.816Q57.258 18.812 57.258 15.879Q57.258 12.946 56.602 11.962Q56.089 11.203 55.166 11.203Q54.264 11.203 53.751 11.941Q53.074 12.946 53.074 15.879ZM59.555 39.709L55.289 39.709L71.306 7.983L75.448 7.983ZM68.865 31.813Q68.865 27.773 70.639 25.825Q72.413 23.877 75.489 23.877Q78.586 23.877 80.36 25.825Q82.134 27.773 82.134 31.813Q82.134 35.874 80.36 37.822Q78.586 39.771 75.551 39.771Q72.413 39.771 70.639 37.822Q68.865 35.874 68.865 31.813ZM73.356 31.793Q73.356 34.726 74.033 35.71Q74.546 36.469 75.448 36.469Q76.371 36.469 76.863 35.73Q77.54 34.726 77.54 31.793Q77.54 28.86 76.884 27.855Q76.371 27.117 75.448 27.117Q74.525 27.117 74.033 27.855Q73.356 28.86 73.356 31.793Z" fill="#92400E"/></g></g><g class="bi-part bi-part--right"><g opacity="0.38" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="#FDE68A"/><path transform="matrix(1 0 0 1 188 14)" d="M14 0L136 0L136 42C126.059 42 118 50.059 118 60C118 69.941 126.059 78 136 78L136 120L10 120L18 102L4 78L20 50L0 26L12 0L14 0Z" fill="none" stroke="#92400E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/></g><g opacity="0.4" clip-path="url(#bt-clip-50)"><path transform="matrix(1 0 0 1 244 56)" d="M0 18L36 18M18 0L18 36" fill="none" stroke="#92400E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><defs><clipPath id="bt-clip-50"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></span>
+            <span class="bi-ticket__copy">
+              <h3>H-1 sebelum jadwal</h3>
+              <p>Pengembalian sebagian DP</p>
+              <span class="bi-ticket__more"><span>Pengajuan H-1 sebelum jadwal: pengembalian sebagian DP atau 1× reschedule sesuai ruang klinik.</span></span>
+            </span>
+          </button>
+          <button type="button" class="bi-ticket bi-ticket--0" data-bi-ticket="0" aria-pressed="false">
+            <span class="bi-ticket__canvas" aria-hidden="true"><svg class="bi-ticket__svg" width="340" height="150" viewBox="0 0 340 150" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><g class="bi-part bi-part--left"><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="#E9E5FF"/><path transform="matrix(1 0 0 1 16 14)" d="M0 0L118 0L108 24L124 48L112 72L126 96L114 120L0 120L0 78C9.941 78 18 69.941 18 60C18 50.059 9.941 42 0 42L0 0Z" fill="none" stroke="#4C35B0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 53 51.133)" d="M10.977 8.117Q15.137 8.117 17.48 11.086Q20.273 14.602 20.273 22.746Q20.273 30.871 17.461 34.426Q15.137 37.355 10.977 37.355Q6.797 37.355 4.238 34.143Q1.68 30.93 1.68 22.688Q1.68 14.602 4.492 11.047Q6.816 8.117 10.977 8.117ZM10.977 12.668Q9.98 12.668 9.199 13.303Q8.418 13.938 7.988 15.578Q7.422 17.707 7.422 22.746Q7.422 27.785 7.93 29.67Q8.438 31.555 9.209 32.18Q9.98 32.805 10.977 32.805Q11.973 32.805 12.754 32.17Q13.535 31.535 13.965 29.895Q14.531 27.785 14.531 22.746Q14.531 17.707 14.023 15.822Q13.516 13.938 12.744 13.303Q11.973 12.668 10.977 12.668ZM24.004 15.305Q24.004 11.457 25.693 9.602Q27.383 7.746 30.273 7.746Q33.262 7.746 34.951 9.592Q36.641 11.438 36.641 15.305Q36.641 19.152 34.951 21.008Q33.262 22.863 30.371 22.863Q27.383 22.863 25.693 21.018Q24.004 19.172 24.004 15.305ZM28.281 15.266Q28.281 18.059 28.926 19.016Q29.414 19.719 30.273 19.719Q31.152 19.719 31.641 19.016Q32.266 18.059 32.266 15.266Q32.266 12.473 31.641 11.535Q31.152 10.813 30.273 10.813Q29.414 10.813 28.926 11.516Q28.281 12.473 28.281 15.266ZM34.453 37.961L30.391 37.961L45.645 7.746L49.59 7.746ZM43.32 30.441Q43.32 26.594 45.01 24.738Q46.699 22.883 49.629 22.883Q52.578 22.883 54.268 24.738Q55.957 26.594 55.957 30.441Q55.957 34.309 54.268 36.164Q52.578 38.02 49.688 38.02Q46.699 38.02 45.01 36.164Q43.32 34.309 43.32 30.441ZM47.598 30.422Q47.598 33.215 48.242 34.152Q48.73 34.875 49.59 34.875Q50.469 34.875 50.938 34.172Q51.582 33.215 51.582 30.422Q51.582 27.629 50.957 26.672Q50.469 25.969 49.59 25.969Q48.711 25.969 48.242 26.672Q47.598 27.629 47.598 30.422Z" fill="#4C35B0"/></g></g><g class="bi-part bi-part--right"><g opacity="0.5" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="#F5F5FF"/><path transform="matrix(1 0 0 1 144 14)" d="M6 0L180 0L180 42C170.059 42 162 50.059 162 60C162 69.941 170.059 78 180 78L180 120L6 120L18 96L4 72L16 48L0 24L10 0L6 0Z" fill="none" stroke="#4C35B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/></g><g opacity="0.45" clip-path="url(#bt-clip-0)"><path transform="matrix(1 0 0 1 222 58)" d="M0 0L32 32M32 0L0 32" fill="none" stroke="#4C35B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g><defs><clipPath id="bt-clip-0"><path d="M0 0L340 0L340 150L0 150Z"/></clipPath></defs></svg></span>
+            <span class="bi-ticket__copy">
+              <h3>Hari H / tidak hadir</h3>
+              <p>Potongan stub · DP hangus</p>
+              <span class="bi-ticket__more"><span>Pembatalan mendadak di hari H atau tidak hadir memindai QR: potongan stub sehingga DP hangus.</span></span>
+            </span>
+          </button>
+        </div>
       </div>
       <p class="bi-note" id="bi-note">Catatan: nominal DP &amp; aturan batal adalah estimasi default sistem dan dikonfirmasi saat reservasi di klinik.</p>
     </div>
@@ -4211,171 +4453,121 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
                             <a class="pr-card" href="#prices" data-static-link="/products/1" data-static-label="Detail Produk" data-pr-cat="Makanan" style="--frame-col: #9ec2ff;">
             <div class="pr-media">
                               <img src="./images/products/01_dry_food.jpg" alt="Royal Canin Hair &amp; Skin Care 400g" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #8fd4c1" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Makanan</span>
               <h3 class="pr-name">Royal Canin Hair &amp; Skin Care 400g</h3>
                               <p class="pr-desc">Makanan kering kucing dewasa untuk menjaga kesehatan kulit dan...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 89.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 24</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/2" data-static-label="Detail Produk" data-pr-cat="Makanan" style="--frame-col: #9ec2ff;">
             <div class="pr-media">
                               <img src="./images/products/02_wet_food.jpg" alt="Whiskas Tuna Adult Wet Food Pouch 80g" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #8fd4c1" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Makanan</span>
               <h3 class="pr-name">Whiskas Tuna Adult Wet Food Pouch 80g</h3>
                               <p class="pr-desc">Makanan basah rasa tuna dengan nutrisi seimbang untuk kucing...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 9.500</span>
-                <span class="pr-stock tabular-nums ">Stok: 45</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/3" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #d8cffc;">
             <div class="pr-media">
                               <img src="./images/products/03_bentonite_litter.jpg" alt="Pasir Kucing Bentonite Lavender 10L" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #9ec2ff" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Pasir Kucing Bentonite Lavender 10L</h3>
                               <p class="pr-desc">Pasir gumpal cepat menyerap bau dengan aroma lavender lembut...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 65.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 18</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/4" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #f2b6df;">
             <div class="pr-media">
                               <img src="./images/products/04_collar_bell.jpg" alt="Kalung Lonceng Reflektif Anti-Hilang" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #9ec2ff" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Kalung Lonceng Reflektif Anti-Hilang</h3>
                               <p class="pr-desc">Kalung adjustable untuk kucing &amp; anjing kecil dengan lonceng...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 25.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 30</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/5" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #8fd4c1;">
             <div class="pr-media">
                               <img src="./images/products/05_slicker_brush.jpg" alt="Sisir Slicker Grooming Self-Cleaning" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #9ec2ff" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Sisir Slicker Grooming Self-Cleaning</h3>
                               <p class="pr-desc">Sisir bulu lembut dengan tombol pelepas bulu rontok sekali...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 48.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 14</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/6" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #8fd4c1;">
             <div class="pr-media">
                               <img src="./images/products/06_shampoo_aloe.jpg" alt="Shampo Kucing &amp; Anjing Anti-Kutu Aloe Vera 250ml" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #9ec2ff" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Shampo Kucing &amp; Anjing Anti-Kutu Aloe Vera 250ml</h3>
                               <p class="pr-desc">Shampo lembut bebas paraben untuk mengurangi gatal, kutu, dan...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 55.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 12</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/7" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #fcd34d;">
             <div class="pr-media">
                               <img src="./images/products/07_double_bowl.jpg" alt="Mangkuk Makan &amp; Minum Ganda Stainless Anti-Semut" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #fcd34d" aria-hidden="true"></span>
-                Stok Menipis
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Mangkuk Makan &amp; Minum Ganda Stainless Anti-Semut</h3>
                               <p class="pr-desc">Wadah makan dan minum ganda bahan stainless food-grade dengan...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 72.000</span>
-                <span class="pr-stock tabular-nums pr-stock--low">Stok: 4</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/8" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #f2b6df;">
             <div class="pr-media">
                               <img src="./images/products/08_feather_wand.jpg" alt="Mainan Tongkat Bulu &amp; Kring-Kring Interaktif" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #9ec2ff" aria-hidden="true"></span>
-                Stok Aman
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Mainan Tongkat Bulu &amp; Kring-Kring Interaktif</h3>
                               <p class="pr-desc">Mainan pancingan bulu warna-warni untuk melatih refleks dan aktivitas...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 22.000</span>
-                <span class="pr-stock tabular-nums ">Stok: 28</span>
               </div>
             </div>
           </a>
                             <a class="pr-card" href="#prices" data-static-link="/products/10" data-static-label="Detail Produk" data-pr-cat="Aksesoris" style="--frame-col: #fcd34d;">
             <div class="pr-media">
                               <img src="./images/products/09_astro_carrier.jpg" alt="Tas Gendong Pet Cargo Kapsul Astronot" width="480" height="360" loading="lazy" decoding="async">
-                            <span class="pr-ptag">
-                <span class="pr-ptag__dot" style="--dot-col: #fcd34d" aria-hidden="true"></span>
-                Stok Menipis
-              </span>
-            </div>
+                          </div>
             <div class="pr-body">
               <span class="pr-cat">Aksesoris</span>
               <h3 class="pr-name">Tas Gendong Pet Cargo Kapsul Astronot</h3>
                               <p class="pr-desc">Tas ransel transparan dengan ventilasi udara optimal untuk perjalanan...</p>
                             <div class="pr-foot">
                 <span class="pr-price tabular-nums">Rp 185.000</span>
-                <span class="pr-stock tabular-nums pr-stock--low">Stok: 5</span>
               </div>
             </div>
           </a>
               </div>
-
-      <aside class="pr-note">
-        <span>Konsultasi skrining AI tersedia gratis melalui akun BCR Petcare. Nominal tindakan &amp; layanan tambahan dokter dikonfirmasi langsung saat pemeriksaan di klinik.</span>
-        <a class="m-link" href="#prices" data-static-link="/products" data-static-label="Katalog Lengkap" style="color:var(--color-5); font-weight:600; white-space:nowrap;">Buka filter lengkap &rarr;</a>
-      </aside>
     </div>
   </section>
 
@@ -4474,33 +4666,35 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
       <div class="fq-list" data-8b-items=":scope > details">
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Apakah hasil skrining AI menggantikan dokter hewan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">Tidak. Hasil dari asisten BCR Petcare merupakan skrining awal dan panduan perawatan aman di rumah, bukan diagnosis medis resmi. Jika kondisi darurat atau tidak membaik, segera bawa ke dokter hewan.</p>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Hewan apa saja yang didukung oleh asisten BCR Petcare?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">Saat ini sistem skrining BCR Petcare dirancang khusus untuk keluhan kucing dan anjing, termasuk anak kucing maupun anak anjing.</p>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Apa arti label DARURAT, SEGERA, dan PANTAU?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">DARURAT berarti perlu dibawa ke dokter hewan segera saat itu juga. SEGERA berarti disarankan pemeriksaan dalam 24 jam. PANTAU berarti bisa diobservasi 1–2 hari di rumah sambil mengawasi tanda memburuk.</p>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Kapan QR Code check-in terbit dan bagaimana aturan batalnya?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
-          <p class="m-text">Konfigurasi default memakai DP Rp 50.000 dari estimasi Rp 150.000. Begitu DP terverifikasi, QR Code check-in langsung terbit otomatis. Contoh skema pembatalan &amp; reschedule H-2 / H-1 / Hari H tersedia di bagian <a class="m-link" href="#biaya">Rincian Biaya</a>.</p>
+          <p class="m-text">Konfigurasi default memakai DP Rp 50.000 dari estimasi Rp 150.000. Begitu DP terverifikasi, QR Code check-in langsung terbit otomatis. Contoh skema pembatalan &amp; reschedule H-2 / H-1 / Hari H dapat dicoba langsung di bagian Rincian Biaya.</p>
+          <div class="fq-ref-wrap"><a class="fq-ref" href="#biaya"><span class="fq-ref__glyph" aria-hidden="true">↳</span><span>Lihat Rincian Biaya</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Apakah riwayat chat konsultasi saya tersimpan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">Ya. Setelah masuk ke akun Anda, riwayat percakapan di /chat otomatis tersimpan ke database dan bisa Anda hapus atau mulai ulang kapan pun lewat tombol Chat Baru.</p>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Bagaimana cara melihat atau membeli perlengkapan gerai?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
           <p class="m-text">Produk yang tersedia di gerai tampil otomatis di bagian Produk Gerai di halaman ini dan dapat dibeli langsung di gerai BCR Petcare saat kunjungan klinik.</p>
         </details>
-        <details class="fq-item">
+        <details class="fq-item" name="faq-accordion">
           <summary><span class="m-text-3">Di mana alamat klinik dan kapan jadwal dokter ditampilkan?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
-          <p class="m-text">Alamat lengkap serta peta lokasi BCR Petcare &amp; Shop di Warujayeng, Tanjunganom, Kabupaten Nganjuk sudah tersedia di bagian <a class="m-link" href="#lokasi">Lokasi Klinik</a>, dan jadwal praktik aktif ditarik langsung dari sistem.</p>
+          <p class="m-text">Alamat lengkap serta peta lokasi BCR Petcare &amp; Shop di Warujayeng, Tanjunganom, Kabupaten Nganjuk sudah tersedia di halaman ini, dan jadwal praktik aktif ditarik langsung dari sistem.</p>
+          <div class="fq-ref-wrap"><a class="fq-ref" href="#lokasi"><span class="fq-ref__glyph" aria-hidden="true">↳</span><span>Lihat Lokasi Klinik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </details>
       </div>
     </div>
@@ -4524,15 +4718,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <dl class="ct-facts">
             <div class="ct-fact">
               <dt>Konsultasi AI</dt>
-              <dd><a class="m-link" href="#chat" data-static-link="/chat" data-static-label="Ruang Konsultasi AI">Aktif 24/7 melalui ruang chat BCR Petcare</a></dd>
+              <dd>Aktif 24/7 melalui formulir ini atau ruang chat akun Anda</dd>
             </div>
             <div class="ct-fact">
               <dt>Alamat Klinik</dt>
-              <dd>Jl. R.A. Kartini, Bulakrejo, Warujayeng, Kec. Tanjunganom, Nganjuk 64482 · <a class="m-link" href="#lokasi">Lihat peta &rarr;</a></dd>
+              <dd>Jl. R.A. Kartini, Bulakrejo, Warujayeng, Kec. Tanjunganom, Nganjuk 64482</dd>
             </div>
             <div class="ct-fact">
               <dt>Jam Operasional</dt>
-              <dd><a class="m-link" href="#jadwal">Sesuai jadwal praktik aktif di sistem</a></dd>
+              <dd>Sesuai jadwal praktik aktif di halaman ini</dd>
             </div>
             <div class="ct-fact">
               <dt>Kontak Resmi</dt>
@@ -4850,7 +5044,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   };
 
   /* Efficient scroll-linked driver: only updates while element is in viewport */
-  const mountBand = (sel, init) => {
+  const mountBand = (sel, init, progressFn) => {
     const box = document.querySelector(sel);
     const svg = box?.querySelector('svg');
     if (!box || !svg) return;
@@ -4868,7 +5062,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       raf = 0;
       const r = box.getBoundingClientRect();
       const vh = innerHeight || 800;
-      const p = clamp((vh * 0.92 - r.top) / (vh * 0.72 + r.height), 0, 1);
+      const p = progressFn ? progressFn(r, vh, box) : clamp((vh * 0.92 - r.top) / (vh * 0.72 + r.height), 0, 1);
       draw(p);
     };
     const queue = () => {
@@ -4907,9 +5101,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
   /* Band 2: Walking Cat (Kusut 0% -> Bersih & Ceria + Busa Sabun 100%) — now anchored to #tim hanging badges */
   const timGround = (x) => 168 + Math.sin(x / 185) * 13;
+  let timOnRibbonTip = null;
+  let lastTimTipX = 1540;
   mountBand('[data-cc-walker]', (svg) => {
     const pts = [];
-    for (let x = 1490; x >= -50; x -= 12) pts.push(`${x} ${timGround(x).toFixed(1)}`);
+    for (let x = 1540; x >= -100; x -= 12) pts.push(`${x} ${timGround(x).toFixed(1)}`);
     const fullPath = `M${pts.join('L')}`;
     const legMarkup = '<g class="cc-leg"><path fill="none" stroke="#232142" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="11" ry="5.5" fill="#ec7ea6" stroke="#232142" stroke-width="2"/></g>';
     const armMarkup = '<path class="cc-arm cc-arm--back" fill="none" stroke="#232142" stroke-width="4.5" stroke-linecap="round"/>';
@@ -5011,20 +5207,26 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       });
 
       glad.style.opacity = ramp(u, 0.72, 0.94).toFixed(3);
+      lastTimTipX = pt.x;
+      if (typeof timOnRibbonTip === 'function') timOnRibbonTip(pt.x, u);
     };
+  }, (_r, vh, box) => {
+    const stageRect = (box.closest('#tim-stage') || box).getBoundingClientRect();
+    return clamp((vh * 0.92 - stageRect.top) / Math.max(1, vh * 0.62), 0, 1);
   });
 
   /* Band 3: Surfing Dog Menenangkan Gelombang Menuju Section Konsultasi */
   mountBand('[data-cc-relief]', (svg) => {
     const pts = [];
     let ph = 0.6;
-    for (let x = 60; x <= 1360; x += 10) {
-      const t = clamp(x / 1360, 0, 1);
+    for (let x = -80; x <= 1520; x += 10) {
+      const t = clamp(x / 1440, 0, 1);
       ph += 10 * (0.0175 - 0.0085 * t);
       const y = 166 + Math.sin(ph) * 40 * (1 - t * 0.74) - t * t * 14;
       pts.push(`${x} ${y.toFixed(1)}`);
     }
-    svg.innerHTML = ribbonSvg(0.92, `M${pts.join('L')}`)
+    const waveD = `M${pts.join('L')}`;
+    svg.innerHTML = `<path class="cc-wave-fill" d="${waveD}L1520 234L-80 234Z"/>` + ribbonSvg(0.92, waveD)
       + `<g class="cc-rider">
           <path d="M4 134 Q60 120 116 134 Q60 150 4 134 Z" fill="#8fd4c1" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/>
           <ellipse cx="-12" cy="130" rx="6" ry="4" fill="#ffffff" stroke="#6e56cf" stroke-width="1.8"/>
@@ -5111,9 +5313,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       let scrollVel = 0;
       let seen = false;
       let raf = 0;
+      timStage.classList.add('is-ribbon-synced');
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeOutBack = (t) => 1 + 1.9 * Math.pow(t - 1, 3) + 0.9 * Math.pow(t - 1, 2);
+
       const state = badges.map((b, i) => ({
         b,
         body: b.querySelector('.tim-badge__body'),
+        svgX: 1200 - i * 320,
+        rv: 0,
+        prevRv: 0,
         a: 0,
         w: 0,
         shown: 999,
@@ -5122,28 +5331,72 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         reach: reach[i % 4],
       }));
 
+      const syncBadgeSvgX = () => {
+        if (!ribbonSvgEl) return;
+        const rRect = ribbonSvgEl.getBoundingClientRect();
+        if (!rRect.width) return;
+        const scaleX = 1440 / rRect.width;
+        state.forEach((s) => {
+          const bRect = s.b.getBoundingClientRect();
+          const cx = bRect.left + bRect.width / 2;
+          s.svgX = clamp((cx - rRect.left) * scaleX, 0, 1440);
+        });
+      };
+      syncBadgeSvgX();
+      if (typeof ResizeObserver !== 'undefined' && ribbonSvgEl) {
+        new ResizeObserver(() => {
+          syncRibbonAnchors();
+          syncBadgeSvgX();
+          applyScrollSway();
+        }).observe(ribbonSvgEl);
+      }
+      addEventListener('resize', () => {
+        syncBadgeSvgX();
+        applyScrollSway();
+      }, { passive: true });
+
       badges.forEach((b, i) => {
         b.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse' || !desktopMQ.matches) return;
+          if (e.pointerType !== 'mouse' || !desktopMQ.matches || state[i].rv < 0.2) return;
           state[i].w -= clamp(e.movementX || 0, -14, 14) * 0.016;
         }, { passive: true });
       });
 
       const applyScrollSway = () => {
         if (!desktopMQ.matches) {
-          badges.forEach((b) => { b.style.transform = ''; b.style.rotate = ''; });
+          state.forEach((s) => {
+            s.rv = 1;
+            s.b.classList.add('is-revealed');
+            s.b.style.opacity = '';
+            s.b.style.transform = '';
+            s.b.style.rotate = '';
+          });
           return;
         }
-        const rect = timStage.getBoundingClientRect();
-        const vh = innerHeight || 800;
-        const p = clamp((vh * 0.95 - rect.top) / Math.max(1, vh * 0.6), 0, 1);
-        const y = (1 - p) * 44;
-        state.forEach((s) => {
-          const rot = s.from + (s.to - s.from) * p;
+        const tipX = lastTimTipX;
+        state.forEach((s, i) => {
+          // Badge drops in strictly AFTER the leading ribbon tip crosses its strap position
+          const raw = clamp((s.svgX + 26 - tipX) / 138, 0, 1);
+          const op = clamp(raw * 1.55, 0, 1);
+          const dropY = (1 - easeOutCubic(raw)) * -36;
+          const sc = 0.88 + 0.12 * clamp(easeOutBack(raw), 0, 1.06);
+          const rot = s.from + (s.to - s.from) * easeOutCubic(raw);
+
+          // Kick a lively pendulum swing right as the Walking Cat hangs each card onto the ribbon
+          if (s.prevRv < 0.18 && raw >= 0.18) {
+            s.w += (i % 2 === 0 ? 1 : -1) * 1.15;
+          }
+          s.prevRv = raw;
+          s.rv = raw;
+
+          s.b.style.opacity = op.toFixed(3);
           s.b.style.rotate = `${rot.toFixed(2)}deg`;
-          s.b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+          s.b.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          s.b.classList.toggle('is-revealed', raw >= 0.25);
         });
       };
+
+      timOnRibbonTip = () => applyScrollSway();
 
       const tick = (now) => {
         raf = 0;
@@ -5186,6 +5439,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           lastScroll = scrollY;
           lastTime = performance.now();
           syncRibbonAnchors();
+          syncBadgeSvgX();
+          applyScrollSway();
           raf = requestAnimationFrame(tick);
         }
       }, { rootMargin: '160px 0px' }).observe(timStage);
@@ -5673,8 +5928,20 @@ motionKit.scene('contact-arch', () => {
   const kuisForm = document.getElementById('kuis-form');
   if (kuisForm) {
     const resultEl = document.getElementById('kuis-result');
+    const mascotEl = document.getElementById('kuis-mascot');
     const levelEl = document.getElementById('kuis-level');
+    const levelSubEl = document.getElementById('kuis-level-sub');
     const titleEl = document.getElementById('kuis-title');
+    const MASCOT_SVGS = {
+      cat_pantau: '<svg viewBox="0 0 88 76" fill="none"><path d="M22 30L18 11L36 22Q44 19 52 22L70 11L66 30C74 38 74 52 66 61C60 67 52 69 44 69C36 69 28 67 22 61C14 52 14 38 22 30Z" fill="#fff" stroke="#232142" stroke-width="3" stroke-linejoin="round"/><path d="M24 27L22 17L33 24Z" fill="#f2b6df"/><path d="M64 27L66 17L55 24Z" fill="#f2b6df"/><ellipse cx="33" cy="41" rx="3.4" ry="4.4" fill="#232142"/><ellipse cx="55" cy="41" rx="3.4" ry="4.4" fill="#232142"/><ellipse cx="26" cy="49" rx="4.5" ry="2.6" fill="#f2b6df" opacity=".75"/><ellipse cx="62" cy="49" rx="4.5" ry="2.6" fill="#f2b6df" opacity=".75"/><path d="M41 46H47L44 49.5Z" fill="#ec7ea6"/><path d="M37 53Q40.5 57 44 53Q47.5 57 51 53" stroke="#232142" stroke-width="2.2" stroke-linecap="round"/><path d="M30 66Q44 73 58 66" stroke="#6e56cf" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="69" r="4.5" fill="#8fd4c1" stroke="#232142" stroke-width="1.8"/></svg>',
+      cat_happy: '<svg viewBox="0 0 88 76" fill="none"><path d="M22 30L18 11L36 22Q44 19 52 22L70 11L66 30C74 38 74 52 66 61C60 67 52 69 44 69C36 69 28 67 22 61C14 52 14 38 22 30Z" fill="#fff" stroke="#232142" stroke-width="3" stroke-linejoin="round"/><path d="M24 27L22 17L33 24Z" fill="#f2b6df"/><path d="M64 27L66 17L55 24Z" fill="#f2b6df"/><path d="M29 42Q33 36 37 42M51 42Q55 36 59 42" stroke="#232142" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="26" cy="49" rx="4.5" ry="2.6" fill="#f2b6df" opacity=".8"/><ellipse cx="62" cy="49" rx="4.5" ry="2.6" fill="#f2b6df" opacity=".8"/><path d="M38 51Q44 60 50 51Z" fill="#ec7ea6" stroke="#232142" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 18L14 23L19 25L14 27L12 32L10 27L5 25L10 23Z" fill="#8fd4c1" stroke="#232142" stroke-width="1.3"/><path d="M77 14L79 19L84 21L79 23L77 28L75 23L70 21L75 19Z" fill="#fcd34d" stroke="#232142" stroke-width="1.3"/></svg>',
+      cat_segera: '<svg viewBox="0 0 88 76" fill="none"><g transform="rotate(-6 40 44)"><path d="M18 32L14 14L32 24Q40 21 48 24L64 14L60 32C68 40 68 54 60 62C54 68 46 70 39 70C32 70 24 68 18 62C10 54 10 40 18 32Z" fill="#fff" stroke="#232142" stroke-width="3" stroke-linejoin="round"/><path d="M20 29L18 19L29 26Z" fill="#f2b6df"/><path d="M58 29L60 19L49 26Z" fill="#f2b6df"/><ellipse cx="30" cy="43" rx="3.2" ry="4" fill="#232142"/><ellipse cx="50" cy="43" rx="3.2" ry="4" fill="#232142"/><circle cx="40" cy="54" r="3" fill="#f2b6df" stroke="#232142" stroke-width="1.8"/></g><circle cx="71" cy="21" r="11" fill="#6e56cf" stroke="#232142" stroke-width="2.2"/><path d="M68 18.2C68 16.4 69.3 15.2 71 15.2C72.7 15.2 74 16.3 74 17.9C74 19.3 73 20.1 71.7 20.7C71.1 21 71 21.6 71 22.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="71" cy="26.2" r="1.4" fill="#fff"/></svg>',
+      cat_darurat: '<svg viewBox="0 0 88 76" fill="none"><path d="M18 32L14 14L32 24Q40 21 48 24L64 14L60 32C68 40 68 54 60 62C54 68 46 70 39 70C32 70 24 68 18 62C10 54 10 40 18 32Z" fill="#fff" stroke="#232142" stroke-width="3" stroke-linejoin="round"/><path d="M20 29L18 19L29 26Z" fill="#f2b6df"/><path d="M58 29L60 19L49 26Z" fill="#f2b6df"/><path d="M24 38L34 42M54 38L44 42" stroke="#232142" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="46" rx="3" ry="3.8" fill="#232142"/><ellipse cx="49" cy="46" rx="3" ry="3.8" fill="#232142"/><path d="M32 58Q39 53 46 58" stroke="#232142" stroke-width="2.5" stroke-linecap="round"/><circle cx="71" cy="21" r="11" fill="#be123c" stroke="#232142" stroke-width="2.2"/><path d="M71 14.5V22" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="71" cy="26.3" r="1.6" fill="#fff"/></svg>',
+      dog_pantau: '<svg viewBox="0 0 88 76" fill="none"><path d="M17 26C7 29 5 50 12 56C18 60 22 46 22 34Z" fill="#d8cffc" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><path d="M61 26C71 29 73 50 66 56C60 60 56 46 56 34Z" fill="#6e56cf" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="39" cy="41" rx="22" ry="25" fill="#fffbeb" stroke="#232142" stroke-width="3"/><ellipse cx="30" cy="36" rx="7" ry="7" fill="#e9e5ff"/><path d="M26 40Q30 44 34 40M44 40Q48 44 52 40" stroke="#232142" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="39" cy="48" rx="4.5" ry="3" fill="#232142"/><path d="M32 55Q39 60 46 55" stroke="#232142" stroke-width="2.2" stroke-linecap="round"/><circle cx="71" cy="21" r="11" fill="#8fd4c1" stroke="#232142" stroke-width="2.2"/><path d="M66.2 21.3L69.6 24.7L76 17.8" stroke="#134e4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      dog_happy: '<svg viewBox="0 0 88 76" fill="none"><path d="M21 25C10 28 8 49 15 55C21 59 25 45 25 33Z" fill="#d8cffc" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 25C78 28 80 49 73 55C67 59 63 45 63 33Z" fill="#6e56cf" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="44" cy="40" rx="23" ry="25" fill="#fffbeb" stroke="#232142" stroke-width="3"/><ellipse cx="35" cy="35" rx="7.5" ry="7.5" fill="#e9e5ff"/><ellipse cx="35" cy="37" rx="3.2" ry="4" fill="#232142"/><ellipse cx="53" cy="37" rx="3.2" ry="4" fill="#232142"/><ellipse cx="44" cy="46" rx="4.5" ry="3" fill="#232142"/><path d="M37 52Q44 63 51 52Z" fill="#ec7ea6" stroke="#232142" stroke-width="1.8" stroke-linejoin="round"/><path d="M29 63Q44 72 59 63L44 73Z" fill="#8fd4c1" stroke="#232142" stroke-width="2" stroke-linejoin="round"/></svg>',
+      dog_segera: '<svg viewBox="0 0 88 76" fill="none"><path d="M17 26C7 29 5 50 12 56C18 60 22 46 22 34Z" fill="#d8cffc" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><path d="M61 26C71 29 73 50 66 56C60 60 56 46 56 34Z" fill="#6e56cf" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="39" cy="41" rx="22" ry="25" fill="#fffbeb" stroke="#232142" stroke-width="3"/><ellipse cx="30" cy="36" rx="7" ry="7" fill="#e9e5ff"/><ellipse cx="30" cy="38" rx="3.1" ry="4" fill="#232142"/><ellipse cx="48" cy="38" rx="3.1" ry="4" fill="#232142"/><ellipse cx="39" cy="47" rx="4.5" ry="3" fill="#232142"/><path d="M34 55H44" stroke="#232142" stroke-width="2.4" stroke-linecap="round"/><rect x="57" y="10" width="27" height="19" rx="9" fill="#6e56cf" stroke="#232142" stroke-width="2.2"/><circle cx="65" cy="19.5" r="2" fill="#fff"/><circle cx="70.5" cy="19.5" r="2" fill="#fff"/><circle cx="76" cy="19.5" r="2" fill="#fff"/></svg>',
+      dog_darurat: '<svg viewBox="0 0 88 76" fill="none"><path d="M17 26C7 29 5 50 12 56C18 60 22 46 22 34Z" fill="#d8cffc" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><path d="M61 26C71 29 73 50 66 56C60 60 56 46 56 34Z" fill="#6e56cf" stroke="#232142" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="39" cy="41" rx="22" ry="25" fill="#fffbeb" stroke="#232142" stroke-width="3"/><ellipse cx="30" cy="36" rx="7" ry="7" fill="#e9e5ff"/><path d="M25 33L34 36M53 33L44 36" stroke="#232142" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="30" cy="41" rx="3" ry="3.8" fill="#232142"/><ellipse cx="48" cy="41" rx="3" ry="3.8" fill="#232142"/><ellipse cx="39" cy="48" rx="4.5" ry="3" fill="#232142"/><path d="M32 57Q39 52 46 57" stroke="#232142" stroke-width="2.4" stroke-linecap="round"/><circle cx="71" cy="21" r="11" fill="#be123c" stroke="#232142" stroke-width="2.2"/><path d="M71 14.5V22" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="71" cy="26.3" r="1.6" fill="#fff"/></svg>',
+    };
     const descEl = document.getElementById('kuis-desc');
     const ctaEl = document.getElementById('kuis-cta');
     const ctaLabel = ctaEl.querySelector('.m-btn__label');
@@ -5691,9 +5958,13 @@ motionKit.scene('contact-arch', () => {
       const lama = fd.get('lama') || 'hari-ini';
       const petLower = String(pet).toLowerCase();
 
+      const spKey = petLower === 'anjing' ? 'dog' : 'cat';
+      const mascotName = petLower === 'anjing' ? 'Boba' : 'Mochi';
       if (kondisi === 'darurat') {
         resultEl.dataset.level = 'darurat';
         levelEl.textContent = 'DARURAT — SEGERA KE KLINIK';
+        if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_darurat`];
+        if (levelSubEl) levelSubEl.textContent = `${mascotName} siaga · butuh pemeriksaan langsung`;
         titleEl.textContent = `Jangan tunggu, bawa ${petLower}mu ke dokter hewan sekarang`;
         descEl.textContent = `Tanda sesak, kejang, perdarahan, atau dugaan keracunan perlu penanganan fisik langsung. Kamu juga bisa segera mencatat reservasi darurat.`;
         ctaEl.href = reserveUrl;
@@ -5702,6 +5973,8 @@ motionKit.scene('contact-arch', () => {
       } else if (kondisi === 'rutin') {
         resultEl.dataset.level = 'rutin';
         levelEl.textContent = 'RUTIN & PERAWATAN';
+        if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_happy`];
+        if (levelSubEl) levelSubEl.textContent = `${mascotName} ceria · cek berkala & kebutuhan harian`;
         titleEl.textContent = `Pilih jadwal pemeriksaan atau kebutuhan harian ${petLower}`;
         descEl.textContent = `Untuk cek kesehatan rutin, vaksin, grooming, atau perlengkapan harian, kamu bisa langsung melihat produk gerai atau menjadwalkan kunjungan.`;
         ctaEl.href = catalogUrl;
@@ -5710,6 +5983,8 @@ motionKit.scene('contact-arch', () => {
       } else if (lama === 'lebih-3') {
         resultEl.dataset.level = 'segera';
         levelEl.textContent = 'SEGERA — PERIKSA 24 JAM';
+        if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_segera`];
+        if (levelSubEl) levelSubEl.textContent = `${mascotName} menyarankan cek dokter ≤ 24 jam`;
         titleEl.textContent = `Keluhan ${petLower} sudah lebih dari 3 hari`;
         descEl.textContent = `Gejala yang menetap sebaiknya diperiksa dokter hewan dalam 24 jam. Mulai skrining AI sekarang supaya ringkasan keluhannya siap dibawa.`;
         ctaEl.href = chatUrl;
@@ -5718,14 +5993,29 @@ motionKit.scene('contact-arch', () => {
       } else {
         resultEl.dataset.level = 'pantau';
         levelEl.textContent = 'PANTAU & SKRINING';
+        if (mascotEl) mascotEl.innerHTML = MASCOT_SVGS[`${spKey}_pantau`];
+        if (levelSubEl) levelSubEl.textContent = `Bersama ${mascotName} · pantau & skrining awal`;
         titleEl.textContent = `Mulai skrining AI dan pantau kondisi ${petLower}mu`;
         descEl.textContent = `Ceritakan gejala ${petLower}mu secara lengkap di ruang chat AI agar kamu tahu langkah aman di rumah serta tanda bahaya yang wajib diwaspadai.`;
         ctaEl.href = chatUrl;
         ctaLabel.textContent = 'Mulai Skrining AI';
         prefillMessage = `${pet} saya mengalami keluhan muntah/diare/lesu/gatal/bersin sejak ${lama === '1-3-hari' ? '1–3 hari lalu' : 'hari ini'}.`;
       }
-      kenyal(levelEl);
+      if (mascotEl) {
+        mascotEl.setAttribute('aria-label', `Sapa maskot ${mascotName}`);
+        mascotEl.title = `Klik maskot ${mascotName}!`;
+      }
+      kenyal(mascotEl || levelEl);
     };
+
+    if (mascotEl) {
+      mascotEl.addEventListener('click', () => {
+        mascotEl.classList.remove('is-pop');
+        void mascotEl.offsetWidth;
+        mascotEl.classList.add('is-pop');
+        burst(mascotEl);
+      });
+    }
 
     kuisForm.addEventListener('change', updateKuis);
     ctaEl.addEventListener('click', () => {
@@ -5738,16 +6028,6 @@ motionKit.scene('contact-arch', () => {
       updateKuis();
     });
     updateKuis();
-  }
-
-  /* 3. #ban Pause / Play button (WCAG 2.2.2) */
-  const ban = document.getElementById('ban');
-  const banToggle = document.getElementById('ban-toggle');
-  if (ban && banToggle) {
-    banToggle.addEventListener('click', () => {
-      const paused = ban.classList.toggle('is-paused');
-      banToggle.textContent = paused ? 'Putar animasi' : 'Jeda animasi';
-    });
   }
 
   /* 4. #biaya tabs & proportional bar interaction */
@@ -5795,6 +6075,15 @@ motionKit.scene('contact-arch', () => {
     });
     segA.addEventListener('click', () => { focusSeg = 'a'; renderBiaya(); });
     segB.addEventListener('click', () => { focusSeg = 'b'; renderBiaya(); });
+    const ticketBtns = [...biayaSection.querySelectorAll('[data-bi-ticket]')];
+    ticketBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const opening = btn.getAttribute('aria-pressed') !== 'true';
+        ticketBtns.forEach((b) => b.setAttribute('aria-pressed', String(opening && b === btn)));
+        kenyal(btn);
+        if (opening) burst(btn.querySelector('.bi-ticket__canvas') || btn);
+      });
+    });
     renderBiaya();
   }
 
@@ -5904,6 +6193,18 @@ motionKit.scene('contact-arch', () => {
       burst(mascot);
     });
     say(ANSWERS[0]);
+  }
+
+  /* 6b. #faq exclusive accordion fallback (native name="faq-accordion" handles modern browsers) */
+  if (!Object.hasOwn(HTMLDetailsElement.prototype, 'name')) {
+    document.addEventListener('toggle', (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open || !details.hasAttribute('name')) return;
+      const name = CSS.escape(details.getAttribute('name'));
+      for (const other of document.querySelectorAll(`details[name="${name}"]`)) {
+        if (other !== details) other.open = false;
+      }
+    }, { capture: true });
   }
 
   /* 7. #prices inline category filter chips */
