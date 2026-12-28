@@ -1471,7 +1471,7 @@ function PosView({
 }
 
 /* =========================================================================
-   Dashboard View (Ringkasan Kinerja Gerai)
+   Dashboard View (Ringkasan Kinerja)
    ========================================================================= */
 function KpiTile({
   i,
@@ -1646,7 +1646,7 @@ function Gauge({ score, healthyLabel }: { score: number; healthyLabel: string })
 
   return (
     <div className="relative mx-auto mt-0.5 w-full max-w-[290px]">
-      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Skor kesiapan stok gerai ${score} dari 100`}>
+      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Skor kesiapan stok ${score} dari 100`}>
         <defs>
           <linearGradient id={`${id}g`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" style={{ stopColor: "var(--cb-c2)" }} />
@@ -1912,7 +1912,7 @@ function Heatmap({ matrix }: { matrix: number[][] }) {
     <div ref={cardRef} className="relative">
       <header className="mb-3.5 flex min-h-8 items-center gap-2.5">
         <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-          Jam Sibuk Kasir <InfoDot text="Kepadatan transaksi gerai per hari & jam dalam 4 minggu terakhir." />
+          Jam Sibuk Kasir <InfoDot text="Kepadatan transaksi per hari & jam dalam 4 minggu terakhir." />
         </h2>
         <div className="cb-faint ml-auto flex items-center gap-1 text-[11px]" aria-hidden="true">
           <span className="mx-[3px]">0</span>
@@ -2099,7 +2099,7 @@ function DashboardView({
         <p className="cb-faint flex items-center gap-1.5 text-[12.5px]">
           <Clock size={15} aria-hidden="true" />
           {posEnabled ? (
-            <>Operasional Gerai · Shift Saya: <b className="text-[var(--cb-text)]">{analytics.shiftCount} struk ({money(analytics.shiftSales)})</b></>
+            <>Operasional · Shift Saya: <b className="text-[var(--cb-text)]">{analytics.shiftCount} struk ({money(analytics.shiftSales)})</b></>
           ) : (
             <>Manajemen BCR Petcare &amp; Shop · Modul POS dinonaktifkan sesuai konfigurasi TA</>
           )}
@@ -2240,7 +2240,7 @@ function DashboardView({
             <KpiTile
               i={3}
               tone="coral"
-              label="Total Produk Gerai"
+              label="Total Produk"
               tip="Jumlah produk aksesori & makanan yang tercatat di inventaris."
               value={analytics.totalProductsCount}
               format={num}
@@ -2253,10 +2253,10 @@ function DashboardView({
           </section>
         )}
 
-        <Land i={1} className="cb-ocean col-span-12 flex flex-col p-5 max-sm:p-4 md:grid md:grid-cols-2 md:items-center md:gap-x-6 xl:col-span-4 xl:flex" label="Kesiapan stok gerai">
+        <Land i={1} className="cb-ocean col-span-12 flex flex-col p-5 max-sm:p-4 md:grid md:grid-cols-2 md:items-center md:gap-x-6 xl:col-span-4 xl:flex" label="Kesiapan stok">
           <header className="mb-3.5 flex min-h-8 items-center md:col-span-2">
             <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-              Kesiapan Stok Gerai <InfoDot text="Persentase produk dengan stok aman di atas batas menipis." />
+              Kesiapan Stok <InfoDot text="Persentase produk dengan stok aman di atas batas menipis." />
             </h2>
           </header>
           <Gauge score={stockScore} healthyLabel={`${healthyStock}/${analytics.totalProductsCount} produk aman`} />
@@ -2599,7 +2599,7 @@ function ProductsView({
       {shown.length === 0 ? (
         <div className="cb-pane cb-muted grid place-items-center gap-2 px-4 py-14 text-center">
           <b className="font-semibold text-[var(--cb-text)]">Tidak ada produk yang cocok</b>
-          <span className="text-xs">Ubah kata kunci pencarian atau tambahkan produk baru ke katalog gerai.</span>
+          <span className="text-xs">Ubah kata kunci pencarian atau tambahkan produk baru ke katalog.</span>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -3308,7 +3308,7 @@ function DeleteProductSheet({
             </div>
           </div>
           <p className="cb-muted text-[13.5px] leading-relaxed">
-            Produk ini akan dihapus dari katalog kasir dan daftar gerai BCR Petcare. Riwayat transaksi penjualan lama yang sudah tercatat tetap aman.
+            Produk ini akan dihapus dari katalog kasir dan daftar produk BCR Petcare. Riwayat transaksi penjualan lama yang sudah tercatat tetap aman.
           </p>
         </div>
       )}
@@ -5642,7 +5642,7 @@ export default function AdminWorkspace({ initialData }: { initialData: AdminBoot
                       transition={{ duration: 0.35, ease: BACK }}
                     >
                       <div className="flex items-center justify-between border-b border-[var(--cb-line)] px-4 py-3.5">
-                        <b className="text-sm font-bold">Notifikasi Gerai</b>
+                        <b className="text-sm font-bold">Notifikasi</b>
                         <button type="button" className="text-[12.5px] font-semibold text-[var(--cb-primary-ink)] hover:underline" onClick={() => setUnread(new Set())}>
                           Tandai dibaca
                         </button>

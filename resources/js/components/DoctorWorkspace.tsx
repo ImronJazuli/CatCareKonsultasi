@@ -2057,14 +2057,14 @@ function DoctorsView({
         </div>
       </section>
 
-      <section className="cb-pane grid gap-3.5 p-5" aria-label="Referensi produk gerai untuk rekomendasi dokter">
+      <section className="cb-pane grid gap-3.5 p-5" aria-label="Referensi produk untuk rekomendasi dokter">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-[16px] font-semibold">Stok Produk Gerai (Referensi Resep &amp; Saran)</h2>
+            <h2 className="text-[16px] font-semibold">Stok Produk (Referensi Resep &amp; Saran)</h2>
             <p className="cb-faint text-xs">Dokter dapat merekomendasikan produk di bawah langsung pada catatan konsultasi pasien.</p>
           </div>
           <label className="relative w-full sm:w-64">
-            <span className="sr-only">Cari referensi produk gerai</span>
+            <span className="sr-only">Cari referensi produk</span>
             <Search size={16} className="cb-faint pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input id="doctor-product-ref-search" name="product_ref_search" type="search" autoComplete="off" className="cb-input cb-input-pill cb-input-search" placeholder="Cari vitamin, shampo, pakan..." value={prodQ} onChange={(e) => setProdQ(e.target.value)} />
           </label>
@@ -2359,7 +2359,7 @@ function ConsultationSheet({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="grid gap-1">
-                <span className="cb-muted text-xs font-semibold">Rekomendasi Produk Gerai</span>
+                <span className="cb-muted text-xs font-semibold">Rekomendasi Produk</span>
                 <select id="cons-product" name="recommended_product_id" className="cb-input" value={productId} onChange={(e) => setProductId(e.target.value)}>
                   <option value="">Tidak ada rekomendasi</option>
                   {products.map((p) => (
@@ -3237,7 +3237,7 @@ function MedicalRecordFormSheet({
 
         <div className="grid gap-2 border-t border-[var(--cb-line)] pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold">Resep Obat (Non-Stok Gerai)</span>
+            <span className="text-xs font-bold">Resep Obat (Non-Stok Produk)</span>
             <button
               type="button"
               onClick={() => setRxList((prev) => [...prev, { medicine_name: "", dosage: "", frequency: "", duration: "", instructions: "" }])}

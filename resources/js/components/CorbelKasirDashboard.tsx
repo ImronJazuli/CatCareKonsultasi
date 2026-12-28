@@ -1197,7 +1197,7 @@ function PosView({
 }
 
 /* =========================================================================
-   Dashboard View (Ringkasan Kinerja Gerai untuk Kasir)
+   Dashboard View (Ringkasan Kinerja untuk Kasir)
    ========================================================================= */
 function KpiTile({
   i,
@@ -1370,7 +1370,7 @@ function Gauge({ score, healthyLabel }: { score: number; healthyLabel: string })
 
   return (
     <div className="relative mx-auto mt-0.5 w-full max-w-[290px]">
-      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Skor kesiapan stok gerai ${score} dari 100`}>
+      <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`Skor kesiapan stok ${score} dari 100`}>
         <defs>
           <linearGradient id={`${id}g`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" style={{ stopColor: "var(--cb-c2)" }} />
@@ -1636,7 +1636,7 @@ function Heatmap({ matrix }: { matrix: number[][] }) {
     <div ref={cardRef} className="relative">
       <header className="mb-3.5 flex min-h-8 items-center gap-2.5">
         <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-          Jam Sibuk Kasir <InfoDot text="Kepadatan transaksi gerai per hari & jam dalam 4 minggu terakhir." />
+          Jam Sibuk Kasir <InfoDot text="Kepadatan transaksi per hari & jam dalam 4 minggu terakhir." />
         </h2>
         <div className="cb-faint ml-auto flex items-center gap-1 text-[11px]" aria-hidden="true">
           <span className="mx-[3px]">0</span>
@@ -1810,7 +1810,7 @@ function DashboardView({
       <motion.div className="flex flex-wrap items-center justify-between gap-2.5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <p className="cb-faint flex items-center gap-1.5 text-[12.5px]">
           <Clock size={15} aria-hidden="true" />
-          Operasional Gerai · Shift Saya: <b className="text-[var(--cb-text)]">{analytics.shiftCount} struk ({money(analytics.shiftSales)})</b>
+          Operasional · Shift Saya: <b className="text-[var(--cb-text)]">{analytics.shiftCount} struk ({money(analytics.shiftSales)})</b>
         </p>
         <div className="flex gap-2">
           <button type="button" className="cb-btn" onClick={onRefresh} disabled={refreshing}>
@@ -1886,10 +1886,10 @@ function DashboardView({
           </KpiTile>
         </section>
 
-        <Land i={1} className="cb-ocean col-span-12 flex flex-col p-5 max-sm:p-4 md:grid md:grid-cols-2 md:items-center md:gap-x-6 xl:col-span-4 xl:flex" label="Kesiapan stok gerai">
+        <Land i={1} className="cb-ocean col-span-12 flex flex-col p-5 max-sm:p-4 md:grid md:grid-cols-2 md:items-center md:gap-x-6 xl:col-span-4 xl:flex" label="Kesiapan stok">
           <header className="mb-3.5 flex min-h-8 items-center md:col-span-2">
             <h2 className="flex items-center gap-1.5 text-[15px] font-semibold">
-              Kesiapan Stok Gerai <InfoDot text="Persentase produk dengan stok aman di atas batas menipis." />
+              Kesiapan Stok <InfoDot text="Persentase produk dengan stok aman di atas batas menipis." />
             </h2>
           </header>
           <Gauge score={stockScore} healthyLabel={`${healthyStock}/${analytics.totalProductsCount} produk aman`} />

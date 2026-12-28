@@ -6,7 +6,7 @@
             <img src="{{ asset('images/stickers/FoodBowl.svg') }}" alt="" width="44" height="44" class="cc-mascot cc-mascot--alt w-11 h-11 object-contain shrink-0 hidden sm:block" aria-hidden="true" />
             <div>
                 <h1 class="text-xl sm:text-2xl font-bold text-[#232142] tracking-tight" data-cc-motion="rise" data-cc-split="lines">
-                    Katalog Produk Gerai BCR Petcare
+                    Katalog Produk BCR Petcare
                 </h1>
                 <p class="text-sm text-[#55527a]">
                     Stok terkini makanan dan aksesoris kucing maupun anjing. Obat medis hanya diberikan melalui resep dokter saat pemeriksaan.

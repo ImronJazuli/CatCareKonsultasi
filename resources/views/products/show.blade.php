@@ -3,7 +3,7 @@
 
     <x-slot name="header">
         <div>
-            <p class="text-xs font-semibold text-[#6e56cf]">Katalog Produk Gerai · {{ $product->category }}</p>
+            <p class="text-xs font-semibold text-[#6e56cf]">Katalog Produk · {{ $product->category }}</p>
             <h1 class="text-xl sm:text-2xl font-bold text-[#232142] tracking-tight" data-cc-motion="rise" data-cc-split="lines">
                 {{ $product->name }}
             </h1>
@@ -61,7 +61,7 @@
                         </strong>
                     </div>
                     <div class="rounded-2xl bg-[#E4F6F0] p-4">
-                        <span class="block text-xs text-[#134e4a]">Pembelian di Gerai</span>
+                        <span class="block text-xs text-[#134e4a]">Pembelian Langsung</span>
                         <p class="mt-1 text-xs font-semibold text-[#134e4a] leading-snug">
                             Tunai, QRIS, E-Wallet, atau M-Banking lewat kasir klinik.
                         </p>

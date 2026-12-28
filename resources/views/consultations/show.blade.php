@@ -55,7 +55,7 @@
                 @endif
                 @if ($consultation->recommendedProduct)
                     <div class="rounded-2xl bg-[#E4F6F0] border border-[#8fd4c1] p-3.5 text-xs text-[#134e4a]">
-                        <strong>Rekomendasi Produk Gerai:</strong> {{ $consultation->recommendedProduct->name }}
+                        <strong>Rekomendasi Produk:</strong> {{ $consultation->recommendedProduct->name }}
                         @if ($consultation->recommended_dosage) &mdash; {{ $consultation->recommended_dosage }} @endif
                     </div>
                 @endif

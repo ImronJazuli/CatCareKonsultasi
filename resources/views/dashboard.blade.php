@@ -63,7 +63,7 @@
                     <div class="space-y-2">
                         <h2 class="text-lg sm:text-xl font-bold text-[#232142]">Jelajahi perlengkapan kucing &amp; anjing</h2>
                         <p class="text-sm text-[#55527a] leading-relaxed">
-                            Lihat koleksi makanan dan aksesoris tersedia dengan foto studio serta status stok langsung di gerai.
+                            Lihat koleksi makanan dan aksesoris tersedia dengan foto studio serta status stok terkini.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -71,7 +71,7 @@
                             Katalog aktif: <strong class="text-[#232142]">{{ $featuredProducts->count() }}+</strong> produk
                         </span>
                         <a href="{{ route('products.catalog') }}" class="inline-flex items-center px-5 min-h-[42px] rounded-full bg-[#e9e5ff] text-[#4c35b0] hover:bg-[#d8cffc] text-xs font-bold transition">
-                            Lihat Produk Gerai &rarr;
+                            Lihat Produk &rarr;
                         </a>
                     </div>
                 </section>
@@ -215,15 +215,15 @@
             </div>
         @endif
 
-        {{-- Rekomendasi Perlengkapan Gerai (Sinkron Tegal Mentari 4:3 Cards) --}}
+        {{-- Rekomendasi Perlengkapan (Sinkron Tegal Mentari 4:3 Cards) --}}
         @if ($featuredProducts->isNotEmpty())
             <section class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <img src="{{ asset('images/stickers/FoodBowl.svg') }}" alt="" width="38" height="38" class="cc-mascot w-9 h-9 object-contain shrink-0 hidden sm:block" aria-hidden="true" />
                         <div>
-                            <h2 class="text-lg font-bold text-[#232142]">Rekomendasi Perlengkapan Gerai</h2>
-                            <p class="text-xs sm:text-sm text-[#55527a]">Makanan &amp; aksesoris kucing maupun anjing dengan stok langsung di gerai.</p>
+                            <h2 class="text-lg font-bold text-[#232142]">Rekomendasi Perlengkapan</h2>
+                            <p class="text-xs sm:text-sm text-[#55527a]">Makanan &amp; aksesoris kucing maupun anjing dengan stok terkini.</p>
                         </div>
                     </div>
                     <a href="{{ route('products.catalog') }}" class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold bg-[#e9e5ff] text-[#4c35b0] hover:bg-[#d8cffc] transition shrink-0">

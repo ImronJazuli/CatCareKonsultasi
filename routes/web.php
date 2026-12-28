@@ -113,7 +113,7 @@ Route::get('/dashboard', function (Request $request) {
             ->with(['pet', 'doctor'])
             ->where('customer_id', $user->id)
             ->whereNotIn('status', [Reservation::STATUS_CANCELLED, Reservation::STATUS_COMPLETED])
-            ->orderByRaw("CASE WHEN dp_paid_at IS NOT NULL THEN 0 ELSE 1 END")
+            ->orderByRaw('CASE WHEN dp_paid_at IS NOT NULL THEN 0 ELSE 1 END')
             ->orderBy('scheduled_at')
             ->first();
     }
@@ -253,7 +253,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 
-            // Rute POS & Transaksi Gerai (diblokir saat pos_enabled = false)
+            // Rute POS & Transaksi Produk (diblokir saat pos_enabled = false)
             Route::middleware('pos.enabled')->group(function () {
                 Route::get('/pos', [PosController::class, 'index'])->name('pos.index');
                 Route::post('/pos', [PosController::class, 'store'])->name('pos.store');
