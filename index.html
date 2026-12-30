@@ -3119,7 +3119,9 @@ section[id] { scroll-margin-top: var(--navigation-height, 76px); }
 :root[data-theme="dark"] #biaya .bi-ticket--0 .bi-ticket__svg path[fill="#4C35B0"] { fill: #d8cffc; }
 :root[data-theme="dark"] #biaya .bi-ticket--0 .bi-ticket__svg path[stroke="#4C35B0"] { stroke: #a391f7; }
 :root[data-theme="dark"] #lokasi .lk-map-card { background: #1d1b21; border-color: #363342; }
-:root[data-theme="dark"] #lokasi .lk-map-card iframe { filter: invert(0.92) hue-rotate(180deg) saturate(0.8); }
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) and (max-resolution: 1.49dppx) {
+  :root[data-theme="dark"] #lokasi .lk-map-card iframe { filter: invert(0.92) hue-rotate(180deg) saturate(0.8); }
+}
 :root[data-theme="dark"] #lokasi .lk-map-float { background: rgba(29, 27, 33, 0.94); color: #f4f2f7; border-color: #3f3b4d; }
 :root[data-theme="dark"] #lokasi .lk-map-float:hover { background: #2a2732; border-color: #a391f7; box-shadow: 0 0 18px -4px rgba(163, 145, 247, 0.55); }
 :root[data-theme="dark"] #lokasi .lk-info-card { background: #1d1b21; border-color: #363342; }
